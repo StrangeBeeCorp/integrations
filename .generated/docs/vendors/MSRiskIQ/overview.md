@@ -2,22 +2,29 @@
 
 ### Enrich observables with intelligence
 
-#### [RiskIQ Reputation v1.0](https://github.com/TheHive-Project/Cortex-Analyzers/blob/master/analyzers/MSRiskIQ)
-RiskIQ Illuminate Reputation Score for an indicator.
+#### [RiskIQ Certificates v1.0](https://github.com/TheHive-Project/Cortex-Analyzers/blob/master/analyzers/MSRiskIQ)
+RiskIQ: SSL/TLS certificates associated with an indicator.
 
 - **Author:** RiskIQ
 - **License:** AGPL-V3
 - **Data Types:** `domain`, `fqdn`, `ip`
 
-#### [RiskIQ Malware v1.0](https://github.com/TheHive-Project/Cortex-Analyzers/blob/master/analyzers/MSRiskIQ)
-RiskIQ: malware hashes from various sources associated with an IOC.
+#### [RiskIQ Subdomains v1.0](https://github.com/TheHive-Project/Cortex-Analyzers/blob/master/analyzers/MSRiskIQ)
+RiskIQ: subdomains observed historically in pDNS records.
+
+- **Author:** RiskIQ
+- **License:** AGPL-V3
+- **Data Types:** `fqdn`, `domain`
+
+#### [RiskIQ HostpairParents v1.0](https://github.com/TheHive-Project/Cortex-Analyzers/blob/master/analyzers/MSRiskIQ)
+RiskIQ: hosts with a parent web component relationship to an IOC.
 
 - **Author:** RiskIQ
 - **License:** AGPL-V3
 - **Data Types:** `domain`, `fqdn`, `ip`
 
-#### [RiskIQ Summary v1.0](https://github.com/TheHive-Project/Cortex-Analyzers/blob/master/analyzers/MSRiskIQ)
-RiskIQ Illuminate and PassiveTotal datasets with records for an indicator.
+#### [RiskIQ Cookies v1.0](https://github.com/TheHive-Project/Cortex-Analyzers/blob/master/analyzers/MSRiskIQ)
+RiskIQ: cookies observed during crawls on a hostname.
 
 - **Author:** RiskIQ
 - **License:** AGPL-V3
@@ -30,22 +37,22 @@ RiskIQ: Illuminate / PassiveTotal projects that contain an artifact which matche
 - **License:** AGPL-V3
 - **Data Types:** `domain`, `fqdn`, `ip`
 
-#### [RiskIQ HostpairChildren v1.0](https://github.com/TheHive-Project/Cortex-Analyzers/blob/master/analyzers/MSRiskIQ)
-RiskIQ: hosts with a child web component relationship to an IOC.
+#### [RiskIQ Artifacts v1.0](https://github.com/TheHive-Project/Cortex-Analyzers/blob/master/analyzers/MSRiskIQ)
+RiskIQ: Illuminate / PassiveTotal project artifacts that match an indicator.
 
 - **Author:** RiskIQ
 - **License:** AGPL-V3
 - **Data Types:** `domain`, `fqdn`, `ip`
 
-#### [RiskIQ Components v1.0](https://github.com/TheHive-Project/Cortex-Analyzers/blob/master/analyzers/MSRiskIQ)
-RiskIQ: web components observed during crawls on a hostname.
+#### [RiskIQ Trackers v1.0](https://github.com/TheHive-Project/Cortex-Analyzers/blob/master/analyzers/MSRiskIQ)
+RiskIQ: trackers observed during a crawl on a host.
 
 - **Author:** RiskIQ
 - **License:** AGPL-V3
 - **Data Types:** `domain`, `fqdn`, `ip`
 
-#### [RiskIQ Whois v1.0](https://github.com/TheHive-Project/Cortex-Analyzers/blob/master/analyzers/MSRiskIQ)
-RiskIQ Whois lookup for an indicator.
+#### [RiskIQ Summary v1.0](https://github.com/TheHive-Project/Cortex-Analyzers/blob/master/analyzers/MSRiskIQ)
+RiskIQ Illuminate and PassiveTotal datasets with records for an indicator.
 
 - **Author:** RiskIQ
 - **License:** AGPL-V3
@@ -65,36 +72,29 @@ RiskIQ: OSINT articles that reference an indicator.
 - **License:** AGPL-V3
 - **Data Types:** `domain`, `fqdn`, `ip`
 
-#### [RiskIQ Artifacts v1.0](https://github.com/TheHive-Project/Cortex-Analyzers/blob/master/analyzers/MSRiskIQ)
-RiskIQ: Illuminate / PassiveTotal project artifacts that match an indicator.
+#### [RiskIQ Malware v1.0](https://github.com/TheHive-Project/Cortex-Analyzers/blob/master/analyzers/MSRiskIQ)
+RiskIQ: malware hashes from various sources associated with an IOC.
 
 - **Author:** RiskIQ
 - **License:** AGPL-V3
 - **Data Types:** `domain`, `fqdn`, `ip`
 
-#### [RiskIQ Subdomains v1.0](https://github.com/TheHive-Project/Cortex-Analyzers/blob/master/analyzers/MSRiskIQ)
-RiskIQ: subdomains observed historically in pDNS records.
-
-- **Author:** RiskIQ
-- **License:** AGPL-V3
-- **Data Types:** `fqdn`, `domain`
-
-#### [RiskIQ Cookies v1.0](https://github.com/TheHive-Project/Cortex-Analyzers/blob/master/analyzers/MSRiskIQ)
-RiskIQ: cookies observed during crawls on a hostname.
+#### [RiskIQ HostpairChildren v1.0](https://github.com/TheHive-Project/Cortex-Analyzers/blob/master/analyzers/MSRiskIQ)
+RiskIQ: hosts with a child web component relationship to an IOC.
 
 - **Author:** RiskIQ
 - **License:** AGPL-V3
 - **Data Types:** `domain`, `fqdn`, `ip`
 
-#### [RiskIQ HostpairParents v1.0](https://github.com/TheHive-Project/Cortex-Analyzers/blob/master/analyzers/MSRiskIQ)
-RiskIQ: hosts with a parent web component relationship to an IOC.
+#### [RiskIQ Components v1.0](https://github.com/TheHive-Project/Cortex-Analyzers/blob/master/analyzers/MSRiskIQ)
+RiskIQ: web components observed during crawls on a hostname.
 
 - **Author:** RiskIQ
 - **License:** AGPL-V3
 - **Data Types:** `domain`, `fqdn`, `ip`
 
-#### [RiskIQ Certificates v1.0](https://github.com/TheHive-Project/Cortex-Analyzers/blob/master/analyzers/MSRiskIQ)
-RiskIQ: SSL/TLS certificates associated with an indicator.
+#### [RiskIQ Reputation v1.0](https://github.com/TheHive-Project/Cortex-Analyzers/blob/master/analyzers/MSRiskIQ)
+RiskIQ Illuminate Reputation Score for an indicator.
 
 - **Author:** RiskIQ
 - **License:** AGPL-V3
@@ -107,8 +107,8 @@ RiskIQ: PDNS resolutions for an IOC.
 - **License:** AGPL-V3
 - **Data Types:** `domain`, `fqdn`, `ip`
 
-#### [RiskIQ Trackers v1.0](https://github.com/TheHive-Project/Cortex-Analyzers/blob/master/analyzers/MSRiskIQ)
-RiskIQ: trackers observed during a crawl on a host.
+#### [RiskIQ Whois v1.0](https://github.com/TheHive-Project/Cortex-Analyzers/blob/master/analyzers/MSRiskIQ)
+RiskIQ Whois lookup for an indicator.
 
 - **Author:** RiskIQ
 - **License:** AGPL-V3

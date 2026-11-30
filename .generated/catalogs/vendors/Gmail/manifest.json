@@ -53,6 +53,21 @@
         "integration_type": null
       },
       {
+        "name": "Gmail BlockSender",
+        "version": "1.0",
+        "author": "David Strassegger, @oscd_initiative",
+        "license": "MIT",
+        "description": "Move emails from a given sender to trash",
+        "dataTypes": [
+          "thehive:case_artifact"
+        ],
+        "file": ".upstream/cortex/responders/Gmail/Gmail_BlockSender.json",
+        "url": "https://raw.githubusercontent.com/StrangeBeeCorp/integrations/refs/heads/main/.upstream/cortex/responders/Gmail/Gmail_BlockSender.json",
+        "github_url": "https://github.com/StrangeBeeCorp/integrations/blob/main/.upstream/cortex/responders/Gmail/Gmail_BlockSender.json",
+        "upstream_url": "https://github.com/TheHive-Project/Cortex-Analyzers/blob/master/responders/Gmail",
+        "integration_type": null
+      },
+      {
         "name": "Gmail DeleteMessage",
         "version": "1.0",
         "author": "David Strassegger, @oscd_initiative",
@@ -79,21 +94,6 @@
         "file": ".upstream/cortex/responders/Gmail/Gmail_UnblockDomain.json",
         "url": "https://raw.githubusercontent.com/StrangeBeeCorp/integrations/refs/heads/main/.upstream/cortex/responders/Gmail/Gmail_UnblockDomain.json",
         "github_url": "https://github.com/StrangeBeeCorp/integrations/blob/main/.upstream/cortex/responders/Gmail/Gmail_UnblockDomain.json",
-        "upstream_url": "https://github.com/TheHive-Project/Cortex-Analyzers/blob/master/responders/Gmail",
-        "integration_type": null
-      },
-      {
-        "name": "Gmail BlockSender",
-        "version": "1.0",
-        "author": "David Strassegger, @oscd_initiative",
-        "license": "MIT",
-        "description": "Move emails from a given sender to trash",
-        "dataTypes": [
-          "thehive:case_artifact"
-        ],
-        "file": ".upstream/cortex/responders/Gmail/Gmail_BlockSender.json",
-        "url": "https://raw.githubusercontent.com/StrangeBeeCorp/integrations/refs/heads/main/.upstream/cortex/responders/Gmail/Gmail_BlockSender.json",
-        "github_url": "https://github.com/StrangeBeeCorp/integrations/blob/main/.upstream/cortex/responders/Gmail/Gmail_BlockSender.json",
         "upstream_url": "https://github.com/TheHive-Project/Cortex-Analyzers/blob/master/responders/Gmail",
         "integration_type": null
       }
