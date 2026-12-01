@@ -2,8 +2,15 @@
 
 ### Enrich observables with intelligence
 
-#### [PassiveTotal Enrichment v2.0](https://github.com/TheHive-Project/Cortex-Analyzers/blob/master/analyzers/MSRiskIQPassiveTotal)
-PassiveTotal Enrichment Lookup.
+#### [PassiveTotal Ssl Certificate History v2.0](https://github.com/TheHive-Project/Cortex-Analyzers/blob/master/analyzers/MSRiskIQPassiveTotal)
+PassiveTotal SSL Certificate History Lookup.
+
+- **Author:** CERT-BDF
+- **License:** AGPL-V3
+- **Data Types:** `hash`, `ip`
+
+#### [PassiveTotal Malware v2.0](https://github.com/TheHive-Project/Cortex-Analyzers/blob/master/analyzers/MSRiskIQPassiveTotal)
+PassiveTotal Malware Lookup.
 
 - **Author:** CERT-BDF
 - **License:** AGPL-V3
@@ -16,17 +23,17 @@ PassiveTotal Whois Details Lookup.
 - **License:** AGPL-V3
 - **Data Types:** `domain`, `fqdn`, `ip`
 
+#### [PassiveTotal Unique Resolutions v2.0](https://github.com/TheHive-Project/Cortex-Analyzers/blob/master/analyzers/MSRiskIQPassiveTotal)
+PassiveTotal Unique Resolutions Lookup.
+
+- **Author:** CERT-BDF
+- **License:** AGPL-V3
+- **Data Types:** `domain`, `fqdn`, `ip`
+
 #### [PassiveTotal Trackers v2.0](https://github.com/TheHive-Project/Cortex-Analyzers/blob/master/analyzers/MSRiskIQPassiveTotal)
 PassiveTotal Trackers Lookup.
 
 - **Author:** Brandon Dixon (9bplus)
-- **License:** AGPL-V3
-- **Data Types:** `domain`, `fqdn`, `ip`
-
-#### [PassiveTotal Passive Dns v2.1](https://github.com/TheHive-Project/Cortex-Analyzers/blob/master/analyzers/MSRiskIQPassiveTotal)
-PassiveTotal Passive DNS Lookup.
-
-- **Author:** CERT-BDF
 - **License:** AGPL-V3
 - **Data Types:** `domain`, `fqdn`, `ip`
 
@@ -37,8 +44,15 @@ PassiveTotal Components Lookup.
 - **License:** AGPL-V3
 - **Data Types:** `domain`, `fqdn`, `ip`
 
-#### [PassiveTotal Malware v2.0](https://github.com/TheHive-Project/Cortex-Analyzers/blob/master/analyzers/MSRiskIQPassiveTotal)
-PassiveTotal Malware Lookup.
+#### [PassiveTotal Ssl Certificate Details v2.0](https://github.com/TheHive-Project/Cortex-Analyzers/blob/master/analyzers/MSRiskIQPassiveTotal)
+PassiveTotal SSL Certificate Details Lookup.
+
+- **Author:** CERT-BDF
+- **License:** AGPL-V3
+- **Data Types:** `hash`, `ip`
+
+#### [PassiveTotal Passive Dns v2.1](https://github.com/TheHive-Project/Cortex-Analyzers/blob/master/analyzers/MSRiskIQPassiveTotal)
+PassiveTotal Passive DNS Lookup.
 
 - **Author:** CERT-BDF
 - **License:** AGPL-V3
@@ -58,23 +72,9 @@ PassiveTotal OSINT Lookup.
 - **License:** AGPL-V3
 - **Data Types:** `domain`, `fqdn`, `ip`
 
-#### [PassiveTotal Unique Resolutions v2.0](https://github.com/TheHive-Project/Cortex-Analyzers/blob/master/analyzers/MSRiskIQPassiveTotal)
-PassiveTotal Unique Resolutions Lookup.
+#### [PassiveTotal Enrichment v2.0](https://github.com/TheHive-Project/Cortex-Analyzers/blob/master/analyzers/MSRiskIQPassiveTotal)
+PassiveTotal Enrichment Lookup.
 
 - **Author:** CERT-BDF
 - **License:** AGPL-V3
 - **Data Types:** `domain`, `fqdn`, `ip`
-
-#### [PassiveTotal Ssl Certificate History v2.0](https://github.com/TheHive-Project/Cortex-Analyzers/blob/master/analyzers/MSRiskIQPassiveTotal)
-PassiveTotal SSL Certificate History Lookup.
-
-- **Author:** CERT-BDF
-- **License:** AGPL-V3
-- **Data Types:** `hash`, `ip`
-
-#### [PassiveTotal Ssl Certificate Details v2.0](https://github.com/TheHive-Project/Cortex-Analyzers/blob/master/analyzers/MSRiskIQPassiveTotal)
-PassiveTotal SSL Certificate Details Lookup.
-
-- **Author:** CERT-BDF
-- **License:** AGPL-V3
-- **Data Types:** `hash`, `ip`
