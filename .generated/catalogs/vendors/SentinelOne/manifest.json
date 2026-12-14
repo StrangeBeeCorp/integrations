@@ -22,17 +22,19 @@
   "integrations": {
     "analyzers": [
       {
-        "name": "SentinelOne DNSReverseLookup",
+        "name": "SentinelOne DeepVisibility DNSQuery",
         "version": "1.0",
-        "author": "Fabien Bloume, StrangeBee",
+        "author": "Joe Vasquez",
         "license": "AGPL-V3",
-        "description": "Query SentinelOne for DNS names that resolved to a given IP address. Returns the domains and the hosts that made the DNS queries. Supports both SDL (Security Data Lake) API and legacy Deep Visibility API.",
+        "description": "Query Sentinel One Deep Visibility API v2.1 for hosts that have requested DNS lookups for a domain/URL/FQDN.",
         "dataTypes": [
-          "ip"
+          "url",
+          "domain",
+          "fqdn"
         ],
-        "file": ".upstream/cortex/analyzers/SentinelOne/SentinelOne_DNSReverseLookup.json",
-        "url": "https://raw.githubusercontent.com/StrangeBeeCorp/integrations/refs/heads/main/.upstream/cortex/analyzers/SentinelOne/SentinelOne_DNSReverseLookup.json",
-        "github_url": "https://github.com/StrangeBeeCorp/integrations/blob/main/.upstream/cortex/analyzers/SentinelOne/SentinelOne_DNSReverseLookup.json",
+        "file": ".upstream/cortex/analyzers/SentinelOne/SentinelOne_DeepVisibility_DNSQuery.json",
+        "url": "https://raw.githubusercontent.com/StrangeBeeCorp/integrations/refs/heads/main/.upstream/cortex/analyzers/SentinelOne/SentinelOne_DeepVisibility_DNSQuery.json",
+        "github_url": "https://github.com/StrangeBeeCorp/integrations/blob/main/.upstream/cortex/analyzers/SentinelOne/SentinelOne_DeepVisibility_DNSQuery.json",
         "upstream_url": "https://github.com/TheHive-Project/Cortex-Analyzers/blob/master/analyzers/SentinelOne",
         "integration_type": null
       },
@@ -54,19 +56,17 @@
         "integration_type": null
       },
       {
-        "name": "SentinelOne DeepVisibility DNSQuery",
+        "name": "SentinelOne DNSReverseLookup",
         "version": "1.0",
-        "author": "Joe Vasquez",
+        "author": "Fabien Bloume, StrangeBee",
         "license": "AGPL-V3",
-        "description": "Query Sentinel One Deep Visibility API v2.1 for hosts that have requested DNS lookups for a domain/URL/FQDN.",
+        "description": "Query SentinelOne for DNS names that resolved to a given IP address. Returns the domains and the hosts that made the DNS queries. Supports both SDL (Security Data Lake) API and legacy Deep Visibility API.",
         "dataTypes": [
-          "url",
-          "domain",
-          "fqdn"
+          "ip"
         ],
-        "file": ".upstream/cortex/analyzers/SentinelOne/SentinelOne_DeepVisibility_DNSQuery.json",
-        "url": "https://raw.githubusercontent.com/StrangeBeeCorp/integrations/refs/heads/main/.upstream/cortex/analyzers/SentinelOne/SentinelOne_DeepVisibility_DNSQuery.json",
-        "github_url": "https://github.com/StrangeBeeCorp/integrations/blob/main/.upstream/cortex/analyzers/SentinelOne/SentinelOne_DeepVisibility_DNSQuery.json",
+        "file": ".upstream/cortex/analyzers/SentinelOne/SentinelOne_DNSReverseLookup.json",
+        "url": "https://raw.githubusercontent.com/StrangeBeeCorp/integrations/refs/heads/main/.upstream/cortex/analyzers/SentinelOne/SentinelOne_DNSReverseLookup.json",
+        "github_url": "https://github.com/StrangeBeeCorp/integrations/blob/main/.upstream/cortex/analyzers/SentinelOne/SentinelOne_DNSReverseLookup.json",
         "upstream_url": "https://github.com/TheHive-Project/Cortex-Analyzers/blob/master/analyzers/SentinelOne",
         "integration_type": null
       }
