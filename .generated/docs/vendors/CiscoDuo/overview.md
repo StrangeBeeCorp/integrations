@@ -2,15 +2,15 @@
 
 ### Trigger automated responses
 
-#### [DuoLockUserAccount v1.0](https://github.com/TheHive-Project/Cortex-Analyzers/blob/master/responders/CiscoDuo)
-Lock User Account in Duo Security via AdminAPI (The user will not be able to log in)
+#### [DuoUnlockUserAccount v1.0](https://github.com/TheHive-Project/Cortex-Analyzers/blob/master/responders/CiscoDuo)
+Unlock User Account in Duo Security via AdminAPI (The user must complete secondary authentication)
 
 - **Author:** Sven Kutzer / Gyorgy Acs, @oscd_initiative
 - **License:** AGPL-V3
 - **Data Types:** `thehive:case_artifact`
 
-#### [DuoUnlockUserAccount v1.0](https://github.com/TheHive-Project/Cortex-Analyzers/blob/master/responders/CiscoDuo)
-Unlock User Account in Duo Security via AdminAPI (The user must complete secondary authentication)
+#### [DuoLockUserAccount v1.0](https://github.com/TheHive-Project/Cortex-Analyzers/blob/master/responders/CiscoDuo)
+Lock User Account in Duo Security via AdminAPI (The user will not be able to log in)
 
 - **Author:** Sven Kutzer / Gyorgy Acs, @oscd_initiative
 - **License:** AGPL-V3
