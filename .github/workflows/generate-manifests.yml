@@ -36,25 +36,25 @@ concurrency:
 
 jobs:
   sync-and-generate:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
     permissions:
       contents: write
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v6
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
 
       - name: Set up Python
-        uses: actions/setup-python@v6
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version: '3.x'
+          python-version: '3.15.3'
 
       - name: Install dependencies
         run: |
-          python -m pip install --upgrade pip
-          pip install pyyaml jsonschema
+          python -m pip install pip==26.3.1
+          pip install -r scripts/requirements.txt
 
       - name: Validate vendor metadata
         run: |
@@ -81,7 +81,7 @@ jobs:
         continue-on-error: false
 
       - name: Checkout Cortex-Analyzers upstream
-        uses: actions/checkout@v6
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: TheHive-Project/Cortex-Analyzers
           path: upstream-cortex-analyzers
@@ -599,7 +599,7 @@ jobs:
 
       - name: Upload artifacts
         if: steps.git-check.outputs.changed == 'true'
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: integration-manifests-${{ github.run_number }}
           path: |
