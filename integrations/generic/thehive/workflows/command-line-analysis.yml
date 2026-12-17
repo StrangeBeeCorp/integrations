@@ -1,9 +1,17 @@
 version: v1.0.0
 spec_version: chocolate-v2.0.0
-id: playbook-01a07b39-1637-771d-9263-aba813af36e0
+id: playbook-01a13078-4228-71ca-93de-7e8eb6dd586a
 name: Command Line Analysis
-organisation: ~942084232
+description: "Decodes Base64-encoded PowerShell commands found in the command-line observables of an alert and adds the extracted IOCs (IP, URL, domain, hash) as observables."
 timeout: 10m0s
+variables:
+  input:
+    - id: 484d4760-d74d-4927-82e2-3e11a263bd89
+      name: TheHiveAlert
+      type: string
+    - id: 41336ad6-4c4f-4076-a3e8-bc3c5fe039c5
+      name: alert_id
+      type: string
 workflow_start: start--new-playbook--bd7096d6-201e-46ce-993f-a1c99b55ddd6
 workflow:
   0c857c79-c296-4247-b075-4f01b82089d0:
@@ -15,12 +23,10 @@ workflow:
       version: v1.0.0
       type: strangebee
       parameters:
-        Proxy: disabled
-        Server Verification: default
         action: create_observable_in_alert
-        authentication: bearer_token
-        base_url: '{{ $global["01a03e0a-ef44-73c0-b013-dbadd5f4c448"] }}'
-        bearer_token: '{{ $secret["01a024b0-50c1-7ad8-add6-485a1c769236"] }}'
+        auth_type: bearer_token
+        base_url: https://thehive.example.com
+        bearer_token: <THEHIVE_API_KEY>
         create_observable_in_alert__alertId: '{{ $steps["31721baf-87b1-4dd8-a12c-5072d7ed0cf0"].body._id }}'
         create_observable_in_alert__data: >-
           {{
@@ -35,29 +41,25 @@ workflow:
         create_observable_in_alert__message: Extracted from command line via regex
         create_observable_in_alert__sighted: no_change
         editor_mode: form
-        mTLS: disabled
-        manual_status_handling: 'false'
+        manual_status_handling: false
+        proxy_mode: disabled
+        ssl_mtls: disabled
+        ssl_verification: default
     ui:
       position:
-        x: 709.4137550000002
-        'y': 723.0036100000001
+        x: 702
+        'y': 717
       variableInputs:
         command.parameters.base_url:
           wireDoc:
             nodes:
-              - type: context
-                expression:
-                  nodes:
-                    - key: global["01a03e0a-ef44-73c0-b013-dbadd5f4c448"]
-                      type: variable
+              - type: text
+                value: https://thehive.example.com
         command.parameters.bearer_token:
           wireDoc:
             nodes:
-              - type: context
-                expression:
-                  nodes:
-                    - key: secret["01a024b0-50c1-7ad8-add6-485a1c769236"]
-                      type: variable
+              - type: text
+                value: <THEHIVE_API_KEY>
         command.parameters.create_observable_in_alert__data:
           wireDoc:
             nodes:
@@ -120,8 +122,8 @@ workflow:
           flow.set("b64_decode",decoded)
     ui:
       position:
-        x: 232.42000000000002
-        'y': 602.92
+        x: 234
+        'y': 613
       variableInputs: {}
   0e244b75-e8f5-492d-8a1f-c3ed5f3dd836:
     id: 0e244b75-e8f5-492d-8a1f-c3ed5f3dd836
@@ -140,11 +142,11 @@ workflow:
             value: >-
               {{
               $steps["5f0f112a-b6b0-4458-b44a-218e8974e722"]["ee1a38ff-22d9-41cf-9a0f-ad728d1fb813"].data
-              | capture("-Enc\\s+(?P<b64>[A-Za-z0-9+/]{20,}={0,2})") | .b64 }}
+              | capture("(?i)[-/]e(?:c|n(?:c(?:o(?:d(?:e(?:d(?:c(?:o(?:m(?:m(?:a(?:n(?:d)?)?)?)?)?)?)?)?)?)?)?)?)?\\s+(?P<b64>[A-Za-z0-9+/]{20,}={0,2})") | .b64 }}
     ui:
       position:
-        x: 234.00000000000006
-        'y': 501.6400000000001
+        x: 234
+        'y': 537
       variableInputs:
         command.parameters.variables:
           wireDocs:
@@ -157,7 +159,7 @@ workflow:
                       - type: text
                         value: >-
                           .data |
-                          capture("-Enc\\s+(?P<b64>[A-Za-z0-9+/]{20,}={0,2})") |
+                          capture("(?i)[-/]e(?:c|n(?:c(?:o(?:d(?:e(?:d(?:c(?:o(?:m(?:m(?:a(?:n(?:d)?)?)?)?)?)?)?)?)?)?)?)?)?\\s+(?P<b64>[A-Za-z0-9+/]{20,}={0,2})") |
                           .b64
   31721baf-87b1-4dd8-a12c-5072d7ed0cf0:
     id: 31721baf-87b1-4dd8-a12c-5072d7ed0cf0
@@ -169,36 +171,30 @@ workflow:
       version: v1.0.0
       type: strangebee
       parameters:
-        Proxy: disabled
-        Server Verification: default
         action: get_alert
-        authentication: bearer_token
-        base_url: '{{ $global["01a03e0a-ef44-73c0-b013-dbadd5f4c448"] }}'
-        bearer_token: '{{ $secret["01a024b0-50c1-7ad8-add6-485a1c769236"] }}'
+        auth_type: bearer_token
+        base_url: https://thehive.example.com
+        bearer_token: <THEHIVE_API_KEY>
         get_alert__alertId: '{{ $input.payload.alert_id }}'
-        mTLS: disabled
         manual_status_handling: false
+        proxy_mode: disabled
+        ssl_mtls: disabled
+        ssl_verification: default
     ui:
       position:
-        x: 456.94000000000005
-        'y': 23.680000000000007
+        x: 468
+        'y': 157
       variableInputs:
         command.parameters.base_url:
           wireDoc:
             nodes:
-              - type: context
-                expression:
-                  nodes:
-                    - key: global["01a03e0a-ef44-73c0-b013-dbadd5f4c448"]
-                      type: variable
+              - type: text
+                value: https://thehive.example.com
         command.parameters.bearer_token:
           wireDoc:
             nodes:
-              - type: context
-                expression:
-                  nodes:
-                    - key: secret["01a024b0-50c1-7ad8-add6-485a1c769236"]
-                      type: variable
+              - type: text
+                value: <THEHIVE_API_KEY>
         command.parameters.get_alert__alertId:
           wireDoc:
             nodes:
@@ -222,8 +218,8 @@ workflow:
       body: 0c857c79-c296-4247-b075-4f01b82089d0
     ui:
       position:
-        x: 708.9277075
-        'y': 606.282635
+        x: 702
+        'y': 613
       variableInputs:
         foreach.foreach:
           wireDoc:
@@ -249,12 +245,10 @@ workflow:
       version: v1.0.0
       type: strangebee
       parameters:
-        Proxy: disabled
-        Server Verification: default
         action: create_observable_in_alert
-        authentication: bearer_token
-        base_url: '{{ $global["01a03e0a-ef44-73c0-b013-dbadd5f4c448"] }}'
-        bearer_token: '{{ $secret["01a024b0-50c1-7ad8-add6-485a1c769236"] }}'
+        auth_type: bearer_token
+        base_url: https://thehive.example.com
+        bearer_token: <THEHIVE_API_KEY>
         create_observable_in_alert__alertId: '{{ $steps["31721baf-87b1-4dd8-a12c-5072d7ed0cf0"].body._id }}'
         create_observable_in_alert__data: >-
           {{
@@ -269,29 +263,25 @@ workflow:
         create_observable_in_alert__message: Extracted from decoded PowerShell command
         create_observable_in_alert__sighted: no_change
         editor_mode: form
-        mTLS: disabled
-        manual_status_handling: 'false'
+        manual_status_handling: false
+        proxy_mode: disabled
+        ssl_mtls: disabled
+        ssl_verification: default
     ui:
       position:
-        x: 476.54819499999996
-        'y': 927.1479549999998
+        x: 468
+        'y': 869
       variableInputs:
         command.parameters.base_url:
           wireDoc:
             nodes:
-              - type: context
-                expression:
-                  nodes:
-                    - key: global["01a03e0a-ef44-73c0-b013-dbadd5f4c448"]
-                      type: variable
+              - type: text
+                value: https://thehive.example.com
         command.parameters.bearer_token:
           wireDoc:
             nodes:
-              - type: context
-                expression:
-                  nodes:
-                    - key: secret["01a024b0-50c1-7ad8-add6-485a1c769236"]
-                      type: variable
+              - type: text
+                value: <THEHIVE_API_KEY>
         command.parameters.create_observable_in_alert__data:
           wireDoc:
             nodes:
@@ -337,34 +327,54 @@ workflow:
       version: v1.0.0
       type: strangebee
       parameters:
-        script: >-
+        script: |-
           import re
 
-
-          cmd =
-          flow.get('$steps["0d87781c-739f-40e6-8e84-add53fa70554"].b64_decode')
-          or ""
-
+          cmd = flow.get('$steps["0d87781c-739f-40e6-8e84-add53fa70554"].b64_decode') or ""
 
           patterns = {
               "ip":     r'\b(?:(?:25[0-5]|2[0-4]\d|[01]?\d\d?)\.){3}(?:25[0-5]|2[0-4]\d|[01]?\d\d?)\b',
-              "url":    r'https?://[^\s"\'<>]+',
+              "url":    r'(?i)https?://[^\s"\'<>]+',
               "domain": r'\b(?:[a-zA-Z0-9](?:[a-zA-Z0-9\-]{0,61}[a-zA-Z0-9])?\.)+[a-zA-Z]{2,}\b',
               "hash":   r'\b[a-fA-F0-9]{64}\b|\b[a-fA-F0-9]{40}\b|\b[a-fA-F0-9]{32}\b',
           }
 
+          # A "domain" match ending with one of these extensions is a file name
+          FILE_EXTS = {
+              '.exe', '.dll', '.ps1', '.psm1', '.psd1', '.bat', '.cmd', '.sys', '.vbs', '.vbe',
+              '.js', '.jse', '.wsf', '.hta', '.msi', '.scr', '.cpl', '.ocx', '.drv', '.lnk',
+              '.bin', '.dat', '.tmp', '.log', '.txt', '.csv', '.ini', '.cfg', '.xml', '.json',
+              '.zip', '.rar', '.7z', '.gz', '.tar', '.cab', '.iso', '.img', '.jar', '.py',
+              '.sh', '.php', '.doc', '.docx', '.docm', '.xls', '.xlsx', '.xlsm', '.pdf',
+              '.rtf', '.png', '.jpg',
+          }
 
-          FILE_EXTS = {'.exe', '.dll', '.ps1', '.bat', '.cmd', '.sys', '.vbs',
-          '.js', '.msi'}
+          def clean_url(u):
+              while u and (u[-1] in ".,;]" or (u[-1] == ")" and u.count(")") > u.count("("))):
+                  u = u[:-1]
+              return u
+
+          urls = [clean_url(u) for u in re.findall(patterns["url"], cmd)]
+          urls = [u for u in urls if re.match(r'(?i)https?://[^/:?#]+', u)]
+
+          # Hosts of extracted URLs are always kept as domains, whatever their case
+          url_hosts = {re.match(r'(?i)https?://([^/:?#]+)', u).group(1).lower() for u in urls}
+
+          def is_domain(match):
+              if match.lower() in url_hosts:
+                  return True
+              labels = match.split(".")
+              # Mixed-case label = .NET / PowerShell type (Net.WebClient, System.IO.File)
+              if any(l != l.lower() and l != l.upper() for l in labels):
+                  return False
+              return "." + labels[-1].lower() not in FILE_EXTS
 
 
           seen = set()
-
           iocs = []
-
           for dtype, pattern in patterns.items():
-              for match in re.findall(pattern, cmd):
-                  if dtype == "domain" and any(match.lower().endswith(e) for e in FILE_EXTS):
+              for match in (urls if dtype == "url" else re.findall(pattern, cmd)):
+                  if dtype == "domain" and not is_domain(match):
                       continue
                   key = f"{dtype}:{match}"
                   if key not in seen:
@@ -374,8 +384,8 @@ workflow:
           flow.set("iocs", iocs)
     ui:
       position:
-        x: 471.15999999999997
-        'y': 724.3000000000001
+        x: 468
+        'y': 717
       variableInputs: {}
   41035bf3-1836-4350-81da-67d81ade597c:
     id: 41035bf3-1836-4350-81da-67d81ade597c
@@ -386,40 +396,34 @@ workflow:
       version: v1.0.0
       type: strangebee
       parameters:
-        Proxy: disabled
-        Server Verification: default
         action: create_comment_in_alert
-        authentication: bearer_token
-        base_url: '{{ $global["01a03e0a-ef44-73c0-b013-dbadd5f4c448"] }}'
-        bearer_token: '{{ $secret["01a024b0-50c1-7ad8-add6-485a1c769236"] }}'
+        auth_type: bearer_token
+        base_url: https://thehive.example.com
+        bearer_token: <THEHIVE_API_KEY>
         create_comment_in_alert__alertId: '{{ $steps["31721baf-87b1-4dd8-a12c-5072d7ed0cf0"].body._id }}'
         create_comment_in_alert__message: >-
           Base64 encoded command line detected : {{
           $steps["0d87781c-739f-40e6-8e84-add53fa70554"].b64_decode }}
         editor_mode: form
-        mTLS: disabled
-        manual_status_handling: 'false'
+        manual_status_handling: false
+        proxy_mode: disabled
+        ssl_mtls: disabled
+        ssl_verification: default
     ui:
       position:
-        x: -11.060000000000002
-        'y': 724.3
+        x: 0
+        'y': 717
       variableInputs:
         command.parameters.base_url:
           wireDoc:
             nodes:
-              - type: context
-                expression:
-                  nodes:
-                    - key: global["01a03e0a-ef44-73c0-b013-dbadd5f4c448"]
-                      type: variable
+              - type: text
+                value: https://thehive.example.com
         command.parameters.bearer_token:
           wireDoc:
             nodes:
-              - type: context
-                expression:
-                  nodes:
-                    - key: secret["01a024b0-50c1-7ad8-add6-485a1c769236"]
-                      type: variable
+              - type: text
+                value: <THEHIVE_API_KEY>
         command.parameters.create_comment_in_alert__alertId:
           wireDoc:
             nodes:
@@ -444,46 +448,86 @@ workflow:
     id: 5de1a4e2-b1f2-4391-8630-e692fef1c95a
     name: Set Command Line Array
     type: action
-    on_success: b10693d0-3910-4d75-9866-81b2cf165b44
+    on_success: 5f0f112a-b6b0-4458-b44a-218e8974e722
     command:
       command: strangebee.variable.new
       version: v1.0.0
       type: strangebee
       parameters:
         variables:
-          - id: 8ee41b75-5197-4f57-9697-8e1d75b6d507
+          - id: 1e242e7a-f988-43ab-861c-da86ed7f337f
             name: CommandLineArray
             type: array
-            value: ''
+            value: >-
+              {{ $steps["87719176-dad5-4d20-a797-fc672593d9ca"].body| [.[] |
+              select(.dataType == "command-line")] }}
     ui:
       position:
-        x: 455.6450876923077
-        'y': 188.69154673076923
+        x: 468
+        'y': 309
       variableInputs:
         command.parameters.variables:
           wireDocs:
-            - nodes: []
+            - nodes:
+                - type: context
+                  expression:
+                    nodes:
+                      - key: steps["87719176-dad5-4d20-a797-fc672593d9ca"].body
+                        type: variable
+                      - type: text
+                        value: '| [.[] | select(.dataType == "command-line")]'
+  5f0f112a-b6b0-4458-b44a-218e8974e722:
+    id: 5f0f112a-b6b0-4458-b44a-218e8974e722
+    name: For Each Command Line
+    type: foreach
+    foreach:
+      foreach: $steps["5de1a4e2-b1f2-4391-8630-e692fef1c95a"]["1e242e7a-f988-43ab-861c-da86ed7f337f"]
+      key_variable: idx
+      key_variable_id: adbb9175-0627-475f-be28-72459912ac84
+      value_variable: item
+      value_variable_id: ee1a38ff-22d9-41cf-9a0f-ad728d1fb813
+      body: 62907ebe-ef59-4709-b231-a42cce3f3d33
+    ui:
+      position:
+        x: 468
+        'y': 385
+      variableInputs:
+        foreach.foreach:
+          wireDoc:
+            nodes:
+              - key: steps["5de1a4e2-b1f2-4391-8630-e692fef1c95a"]["1e242e7a-f988-43ab-861c-da86ed7f337f"]
+                type: variable
+        foreach.key_variable:
+          wireDoc:
+            nodes:
+              - type: text
+                value: idx
+        foreach.value_variable:
+          wireDoc:
+            nodes:
+              - type: text
+                value: item
   62907ebe-ef59-4709-b231-a42cce3f3d33:
     id: 62907ebe-ef59-4709-b231-a42cce3f3d33
     name: If Base64 Encoded
     type: if-condition
     condition: >-
-      $steps["b10693d0-3910-4d75-9866-81b2cf165b44"]["53b22c14-0f49-4abb-a3a9-fbf65054b9dd"].data
-      | test("-Enc\\s+[A-Za-z0-9+/]{20,}={0,2}")
+      $steps["5f0f112a-b6b0-4458-b44a-218e8974e722"]["ee1a38ff-22d9-41cf-9a0f-ad728d1fb813"].data
+      | test("(?i)[-/]e(?:c|n(?:c(?:o(?:d(?:e(?:d(?:c(?:o(?:m(?:m(?:a(?:n(?:d)?)?)?)?)?)?)?)?)?)?)?)?)?\\s+[A-Za-z0-9+/]{20,}={0,2}")
     on_true: 0e244b75-e8f5-492d-8a1f-c3ed5f3dd836
     on_false: 9673a43c-6478-4e2c-9239-a662e4c15ee5
     ui:
       position:
-        x: 453.7800000000002
-        'y': 387.4027834848258
+        x: 468
+        'y': 461
       variableInputs:
         condition:
           wireDoc:
             nodes:
-              - key: steps["b10693d0-3910-4d75-9866-81b2cf165b44"]["53b22c14-0f49-4abb-a3a9-fbf65054b9dd"]
+              - key: steps["5f0f112a-b6b0-4458-b44a-218e8974e722"]["ee1a38ff-22d9-41cf-9a0f-ad728d1fb813"]
                 type: variable
               - type: text
-                value: .data | test("-Enc\\s+[A-Za-z0-9+/]{20,}={0,2}")
+                value: .data | test("(?i)[-/]e(?:c|n(?:c(?:o(?:d(?:e(?:d(?:c(?:o(?:m(?:m(?:a(?:n(?:d)?)?)?)?)?)?)?)?)?)?)?)?)?\\s+[A-Za-z0-9+/]{20,}={0,2}")
   7a6dff56-9d50-4ecb-a8cd-9e59673da929:
     id: 7a6dff56-9d50-4ecb-a8cd-9e59673da929
     name: For Each Decoded IOC
@@ -497,8 +541,8 @@ workflow:
       body: 3ad6fed0-5376-4fad-b304-13f1181ee05d
     ui:
       position:
-        x: 472.45638999999994
-        'y': 826.1466275
+        x: 468
+        'y': 793
       variableInputs:
         foreach.foreach:
           wireDoc:
@@ -525,14 +569,11 @@ workflow:
       version: v1.0.0
       type: strangebee
       parameters:
-        Proxy: disabled
-        Server Verification: default
         action: post_query
-        authentication: bearer_token
-        base_url: '{{ $global["01a03e0a-ef44-73c0-b013-dbadd5f4c448"] }}'
-        bearer_token: '{{ $secret["01a024b0-50c1-7ad8-add6-485a1c769236"] }}'
+        auth_type: bearer_token
+        base_url: https://thehive.example.com
+        bearer_token: <THEHIVE_API_KEY>
         editor_mode: form
-        mTLS: disabled
         manual_status_handling: false
         post_query__query: |-
           [
@@ -544,27 +585,24 @@ workflow:
                       "_name": "observables"
                   }
           ]
+        proxy_mode: disabled
+        ssl_mtls: disabled
+        ssl_verification: default
     ui:
       position:
-        x: 456.6968775
-        'y': 112.157655
+        x: 468
+        'y': 233
       variableInputs:
         command.parameters.base_url:
           wireDoc:
             nodes:
-              - type: context
-                expression:
-                  nodes:
-                    - key: global["01a03e0a-ef44-73c0-b013-dbadd5f4c448"]
-                      type: variable
+              - type: text
+                value: https://thehive.example.com
         command.parameters.bearer_token:
           wireDoc:
             nodes:
-              - type: context
-                expression:
-                  nodes:
-                    - key: secret["01a024b0-50c1-7ad8-add6-485a1c769236"]
-                      type: variable
+              - type: text
+                value: <THEHIVE_API_KEY>
         command.parameters.post_query__query:
           wireDoc:
             nodes:
@@ -599,36 +637,55 @@ workflow:
       version: v1.0.0
       type: strangebee
       parameters:
-        script: >-
+        script: |-
           import re
-
           import json
 
-
-          cmd =
-          flow.get('$steps["b10693d0-3910-4d75-9866-81b2cf165b44"]["53b22c14-0f49-4abb-a3a9-fbf65054b9dd"]').get("data")
-          or ""
-
+          cmd = flow.get('$steps["5f0f112a-b6b0-4458-b44a-218e8974e722"]["ee1a38ff-22d9-41cf-9a0f-ad728d1fb813"]').get("data") or ""
 
           patterns = {
               "ip":     r'\b(?:(?:25[0-5]|2[0-4]\d|[01]?\d\d?)\.){3}(?:25[0-5]|2[0-4]\d|[01]?\d\d?)\b',
-              "url":    r'https?://[^\s"\'<>]+',
+              "url":    r'(?i)https?://[^\s"\'<>]+',
               "domain": r'\b(?:[a-zA-Z0-9](?:[a-zA-Z0-9\-]{0,61}[a-zA-Z0-9])?\.)+[a-zA-Z]{2,}\b',
               "hash":   r'\b[a-fA-F0-9]{64}\b|\b[a-fA-F0-9]{40}\b|\b[a-fA-F0-9]{32}\b',
           }
 
+          # A "domain" match ending with one of these extensions is a file name
+          FILE_EXTS = {
+              '.exe', '.dll', '.ps1', '.psm1', '.psd1', '.bat', '.cmd', '.sys', '.vbs', '.vbe',
+              '.js', '.jse', '.wsf', '.hta', '.msi', '.scr', '.cpl', '.ocx', '.drv', '.lnk',
+              '.bin', '.dat', '.tmp', '.log', '.txt', '.csv', '.ini', '.cfg', '.xml', '.json',
+              '.zip', '.rar', '.7z', '.gz', '.tar', '.cab', '.iso', '.img', '.jar', '.py',
+              '.sh', '.php', '.doc', '.docx', '.docm', '.xls', '.xlsx', '.xlsm', '.pdf',
+              '.rtf', '.png', '.jpg',
+          }
 
-          FILE_EXTS = {'.exe', '.dll', '.ps1', '.bat', '.cmd', '.sys', '.vbs',
-          '.js', '.msi'}
+          def clean_url(u):
+              while u and (u[-1] in ".,;]" or (u[-1] == ")" and u.count(")") > u.count("("))):
+                  u = u[:-1]
+              return u
+
+          urls = [clean_url(u) for u in re.findall(patterns["url"], cmd)]
+          urls = [u for u in urls if re.match(r'(?i)https?://[^/:?#]+', u)]
+
+          # Hosts of extracted URLs are always kept as domains, whatever their case
+          url_hosts = {re.match(r'(?i)https?://([^/:?#]+)', u).group(1).lower() for u in urls}
+
+          def is_domain(match):
+              if match.lower() in url_hosts:
+                  return True
+              labels = match.split(".")
+              # Mixed-case label = .NET / PowerShell type (Net.WebClient, System.IO.File)
+              if any(l != l.lower() and l != l.upper() for l in labels):
+                  return False
+              return "." + labels[-1].lower() not in FILE_EXTS
 
 
           seen = set()
-
           iocs = []
-
           for dtype, pattern in patterns.items():
-              for match in re.findall(pattern, cmd):
-                  if dtype == "domain" and any(match.lower().endswith(e) for e in FILE_EXTS):
+              for match in (urls if dtype == "url" else re.findall(pattern, cmd)):
+                  if dtype == "domain" and not is_domain(match):
                       continue
                   key = f"{dtype}:{match}"
                   if key not in seen:
@@ -638,40 +695,9 @@ workflow:
           flow.set("iocs", iocs)
     ui:
       position:
-        x: 708.3199999999999
-        'y': 503.22
+        x: 702
+        'y': 537
       variableInputs: {}
-  b10693d0-3910-4d75-9866-81b2cf165b44:
-    id: b10693d0-3910-4d75-9866-81b2cf165b44
-    name: For Each Command Line
-    type: foreach
-    foreach:
-      foreach: $steps["5de1a4e2-b1f2-4391-8630-e692fef1c95a"]["8ee41b75-5197-4f57-9697-8e1d75b6d507"]
-      key_variable: idx
-      key_variable_id: 19fee10b-c149-46a9-9b1d-55b4d788894c
-      value_variable: item
-      value_variable_id: 53b22c14-0f49-4abb-a3a9-fbf65054b9dd
-      body: 62907ebe-ef59-4709-b231-a42cce3f3d33
-    ui:
-      position:
-        x: 453.2487721039158
-        'y': 276.54852516391605
-      variableInputs:
-        foreach.foreach:
-          wireDoc:
-            nodes:
-              - key: steps["5de1a4e2-b1f2-4391-8630-e692fef1c95a"]["8ee41b75-5197-4f57-9697-8e1d75b6d507"]
-                type: variable
-        foreach.key_variable:
-          wireDoc:
-            nodes:
-              - type: text
-                value: idx
-        foreach.value_variable:
-          wireDoc:
-            nodes:
-              - type: text
-                value: item
   f7eedfd1-22c7-4cd4-840a-9b679c7260a5:
     id: f7eedfd1-22c7-4cd4-840a-9b679c7260a5
     name: Create Observable for Decoded Command
@@ -681,12 +707,10 @@ workflow:
       version: v1.0.0
       type: strangebee
       parameters:
-        Proxy: disabled
-        Server Verification: default
         action: create_observable_in_alert
-        authentication: bearer_token
-        base_url: '{{ $global["01a03e0a-ef44-73c0-b013-dbadd5f4c448"] }}'
-        bearer_token: '{{ $secret["01a024b0-50c1-7ad8-add6-485a1c769236"] }}'
+        auth_type: bearer_token
+        base_url: https://thehive.example.com
+        bearer_token: <THEHIVE_API_KEY>
         create_observable_in_alert__alertId: '{{ $steps["31721baf-87b1-4dd8-a12c-5072d7ed0cf0"].body._id }}'
         create_observable_in_alert__data: '{{ $steps["0d87781c-739f-40e6-8e84-add53fa70554"].b64_decode }}'
         create_observable_in_alert__dataType: command-line
@@ -698,29 +722,25 @@ workflow:
           }}
         create_observable_in_alert__sighted: no_change
         editor_mode: form
-        mTLS: disabled
-        manual_status_handling: 'false'
+        manual_status_handling: false
+        proxy_mode: disabled
+        ssl_mtls: disabled
+        ssl_verification: default
     ui:
       position:
-        x: 230.83999999999997
-        'y': 725.8800000000001
+        x: 234
+        'y': 717
       variableInputs:
         command.parameters.base_url:
           wireDoc:
             nodes:
-              - type: context
-                expression:
-                  nodes:
-                    - key: global["01a03e0a-ef44-73c0-b013-dbadd5f4c448"]
-                      type: variable
+              - type: text
+                value: https://thehive.example.com
         command.parameters.bearer_token:
           wireDoc:
             nodes:
-              - type: context
-                expression:
-                  nodes:
-                    - key: secret["01a024b0-50c1-7ad8-add6-485a1c769236"]
-                      type: variable
+              - type: text
+                value: <THEHIVE_API_KEY>
         command.parameters.create_comment_in_alert__alertId:
           wireDoc:
             nodes:
@@ -780,10 +800,9 @@ workflow:
     on_success: 31721baf-87b1-4dd8-a12c-5072d7ed0cf0
     ui:
       position:
-        x: 458.52
-        'y': -107.44
-created_by: lucas.burte@strangebee.com
-created: '2026-09-07T09:35:33.943466Z'
-modified_by: martin.bridenne@strangebee.com
-modified: '2026-09-22T08:31:24.178157Z'
-revoked: false
+        x: 468
+        'y': 0
+created_by: admin@thehive.local
+created: '2026-10-12T14:15:50.056118Z'
+modified_by: admin@thehive.local
+modified: '2026-10-12T14:19:02.644201Z'

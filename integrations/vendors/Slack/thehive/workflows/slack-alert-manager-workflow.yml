@@ -2,7 +2,7 @@ version: v1.0.0
 spec_version: chocolate-v2.0.0
 id: playbook-01a07c23-dfc8-7d81-ad51-b9392ca4435a
 name: Slack Alert Manager
-organisation: ~942084232
+description: "Posts each new TheHive alert to Slack, then polls for 9 cycles (about 3 minutes) to triage it from emoji reactions (critical, false positive, acknowledge) and copy thread replies as alert comments. The polling loop is a ForEach over range(1;10), standing in for a While node, which TheHive Flow does not provide."
 timeout: 1h0m0s
 variables:
   input:
@@ -15,44 +15,39 @@ workflow:
     id: 0307ae94-ef69-467c-b907-def6775b748f
     name: Update Alert - Severity Critical
     type: action
+    on_success: b22ecf0c-ef12-41e7-a22e-7149c5d5e5f0
     command:
       command: strangebee.integration.thehive.v1
       version: v1.0.0
       type: strangebee
       parameters:
-        Proxy: disabled
-        Server Verification: default
+        proxy_mode: disabled
+        ssl_verification: default
         action: update_alert
-        authentication: bearer_token
-        base_url: '{{ $global["01a03e0a-ef44-73c0-b013-dbadd5f4c448"] }}'
-        bearer_token: '{{ $secret["01a024b0-50c1-7ad8-add6-485a1c769236"] }}'
+        auth_type: bearer_token
+        base_url: 'https://thehive.example.com'
+        bearer_token: '<THEHIVE_API_KEY>'
         editor_mode: form
-        mTLS: disabled
+        ssl_mtls: disabled
         manual_status_handling: false
         update_alert__alertId: '{{ $input["3c77345a-f5ac-467c-be5e-0a80da3c25fe"].details._id }}'
         update_alert__follow: no_change
         update_alert__severity: 4
     ui:
       position:
-        x: 204
-        'y': 851
+        x: 182.9472
+        'y': 903.072
       variableInputs:
         command.parameters.base_url:
           wireDoc:
             nodes:
-              - type: context
-                expression:
-                  nodes:
-                    - key: global["01a03e0a-ef44-73c0-b013-dbadd5f4c448"]
-                      type: variable
+              - type: text
+                value: 'https://thehive.example.com'
         command.parameters.bearer_token:
           wireDoc:
             nodes:
-              - type: context
-                expression:
-                  nodes:
-                    - key: secret["01a024b0-50c1-7ad8-add6-485a1c769236"]
-                      type: variable
+              - type: text
+                value: '<THEHIVE_API_KEY>'
         command.parameters.update_alert__alertId:
           wireDoc:
             nodes:
@@ -67,44 +62,39 @@ workflow:
     id: 0836526c-5035-450a-bc40-ba04709eec19
     name: Update Alert - False Positive
     type: action
+    on_success: 2e13ae5b-d225-47e0-8aec-627a3e812639
     command:
       command: strangebee.integration.thehive.v1
       version: v1.0.0
       type: strangebee
       parameters:
-        Proxy: disabled
-        Server Verification: default
+        proxy_mode: disabled
+        ssl_verification: default
         action: update_alert
-        authentication: bearer_token
-        base_url: '{{ $global["01a03e0a-ef44-73c0-b013-dbadd5f4c448"] }}'
-        bearer_token: '{{ $secret["01a024b0-50c1-7ad8-add6-485a1c769236"] }}'
+        auth_type: bearer_token
+        base_url: 'https://thehive.example.com'
+        bearer_token: '<THEHIVE_API_KEY>'
         editor_mode: form
-        mTLS: disabled
+        ssl_mtls: disabled
         manual_status_handling: false
-        update_alert__alertId: '{{ $input["3c77345a-f5ac-467c-be5e-0a80da3c25fe"]._id }}'
+        update_alert__alertId: '{{ $input["3c77345a-f5ac-467c-be5e-0a80da3c25fe"].details._id }}'
         update_alert__follow: no_change
         update_alert__status: FalsePositive
     ui:
       position:
-        x: 772
-        'y': 851
+        x: 749.8688000000001
+        'y': 909.4912
       variableInputs:
         command.parameters.base_url:
           wireDoc:
             nodes:
-              - type: context
-                expression:
-                  nodes:
-                    - key: global["01a03e0a-ef44-73c0-b013-dbadd5f4c448"]
-                      type: variable
+              - type: text
+                value: 'https://thehive.example.com'
         command.parameters.bearer_token:
           wireDoc:
             nodes:
-              - type: context
-                expression:
-                  nodes:
-                    - key: secret["01a024b0-50c1-7ad8-add6-485a1c769236"]
-                      type: variable
+              - type: text
+                value: '<THEHIVE_API_KEY>'
         command.parameters.update_alert__status:
           wireDoc:
             nodes:
@@ -119,7 +109,42 @@ workflow:
                     - key: input["3c77345a-f5ac-467c-be5e-0a80da3c25fe"]
                       type: variable
                     - type: text
-                      value: ._id
+                      value: .details._id
+  2e13ae5b-d225-47e0-8aec-627a3e812639:
+    id: 2e13ae5b-d225-47e0-8aec-627a3e812639
+    name: Comment - false positive via Slack
+    type: action
+    command:
+      command: strangebee.integration.thehive.v1
+      version: v1.0.0
+      type: strangebee
+      parameters:
+        proxy_mode: disabled
+        ssl_verification: default
+        action: create_comment_in_alert
+        auth_type: bearer_token
+        base_url: https://thehive.example.com
+        bearer_token: <THEHIVE_API_KEY>
+        create_comment_in_alert__alertId: '{{ $input["3c77345a-f5ac-467c-be5e-0a80da3c25fe"].details._id }}'
+        create_comment_in_alert__message: 'Marked as False Positive from the Slack :x: reaction'
+        editor_mode: form
+        ssl_mtls: disabled
+        manual_status_handling: false
+    ui:
+      variableInputs:
+        command.parameters.create_comment_in_alert__alertId:
+          wireDoc:
+            nodes:
+            - type: context
+              expression:
+                nodes:
+                - key: input["3c77345a-f5ac-467c-be5e-0a80da3c25fe"]
+                  type: variable
+                - type: text
+                  value: .details._id
+      position:
+        x: 749.8688
+        'y': 985.4912
   234afd9b-a38c-4a85-a8fd-0daa277ae93f:
     id: 234afd9b-a38c-4a85-a8fd-0daa277ae93f
     name: Comment - acknowledged via Slack
@@ -129,40 +154,34 @@ workflow:
       version: v1.0.0
       type: strangebee
       parameters:
-        Proxy: disabled
-        Server Verification: default
+        proxy_mode: disabled
+        ssl_verification: default
         action: create_comment_in_alert
-        authentication: bearer_token
-        base_url: '{{ $global["01a03e0a-ef44-73c0-b013-dbadd5f4c448"] }}'
-        bearer_token: '{{ $secret["01a024b0-50c1-7ad8-add6-485a1c769236"] }}'
+        auth_type: bearer_token
+        base_url: 'https://thehive.example.com'
+        bearer_token: '<THEHIVE_API_KEY>'
         create_comment_in_alert__alertId: '{{ $input["3c77345a-f5ac-467c-be5e-0a80da3c25fe"].details._id }}'
         create_comment_in_alert__message: >-
           Acknowledged via Slack by user : {{
           $steps["fc3b3d9f-5874-4550-b173-80ba55741c9e"].body.user.real_name }}
         editor_mode: form
-        mTLS: disabled
+        ssl_mtls: disabled
         manual_status_handling: false
     ui:
       position:
-        x: 346
-        'y': 1003
+        x: 418.55199999999996
+        'y': 1085.5632
       variableInputs:
         command.parameters.base_url:
           wireDoc:
             nodes:
-              - type: context
-                expression:
-                  nodes:
-                    - key: global["01a03e0a-ef44-73c0-b013-dbadd5f4c448"]
-                      type: variable
+              - type: text
+                value: 'https://thehive.example.com'
         command.parameters.bearer_token:
           wireDoc:
             nodes:
-              - type: context
-                expression:
-                  nodes:
-                    - key: secret["01a024b0-50c1-7ad8-add6-485a1c769236"]
-                      type: variable
+              - type: text
+                value: '<THEHIVE_API_KEY>'
         command.parameters.create_comment_in_alert__alertId:
           wireDoc:
             nodes:
@@ -187,7 +206,7 @@ workflow:
                       value: .user.real_name
   2426e4a1-34c8-48a4-8bc8-b8deddcdf029:
     id: 2426e4a1-34c8-48a4-8bc8-b8deddcdf029
-    name: For Each
+    name: For Each (While)
     type: foreach
     foreach:
       foreach: range(1;10)
@@ -198,8 +217,8 @@ workflow:
       body: c3d85645-f6c6-4a1c-9a22-5035a8379e6a
     ui:
       position:
-        x: 802.6666666666666
-        'y': 281
+        x: 690.6666666666666
+        'y': 309
       variableInputs:
         foreach.foreach:
           wireDoc:
@@ -221,106 +240,91 @@ workflow:
     name: If "exclamation" reaction and severity not yet critical
     type: if-condition
     condition: >-
-      ($steps["e0b96ab0-017b-4d67-8a70-cbcd591786e3"]["8910187f-e9c7-4e70-9218-f4af527b50dd"].name
-      == "exclamation") and
-      ($steps["7f3a9c1e-2b4d-4a6f-8c3e-9d1b5a7f2e6c"].body.severity != 4)
+      ($steps["e0b96ab0-017b-4d67-8a70-cbcd591786e3"]["8910187f-e9c7-4e70-9218-f4af527b50dd"].name == "exclamation")
+      and ($steps["7f3a9c1e-2b4d-4a6f-8c3e-9d1b5a7f2e6c"].body.severity != 4)
+      and ($steps["b2c4e6a8-2f1a-4abc-9def-a1b2c3d4e5f6"].body | any((.message // "") == "Severity set to Critical from the Slack :exclamation: reaction") | not)
     on_true: 0307ae94-ef69-467c-b907-def6775b748f
     ui:
       position:
-        x: 346
-        'y': 775
+        x: 234
+        'y': 803
       variableInputs:
         condition:
           wireDoc:
             nodes:
-              - type: text
-                value: (
-              - key: steps["e0b96ab0-017b-4d67-8a70-cbcd591786e3"]["8910187f-e9c7-4e70-9218-f4af527b50dd"]
-                type: variable
-              - type: text
-                value: .name == "exclamation") and (
-              - key: steps["7f3a9c1e-2b4d-4a6f-8c3e-9d1b5a7f2e6c"].body
-                type: variable
-              - type: text
-                value: .severity != 4)
+            - type: text
+              value: (
+            - key: steps["e0b96ab0-017b-4d67-8a70-cbcd591786e3"]["8910187f-e9c7-4e70-9218-f4af527b50dd"]
+              type: variable
+            - type: text
+              value: .name == "exclamation") and (
+            - key: steps["7f3a9c1e-2b4d-4a6f-8c3e-9d1b5a7f2e6c"].body
+              type: variable
+            - type: text
+              value: .severity != 4) and (
+            - key: steps["b2c4e6a8-2f1a-4abc-9def-a1b2c3d4e5f6"].body
+              type: variable
+            - type: text
+              value: ' | any((.message // "") == "Severity set to Critical from the Slack :exclamation: reaction") | not)'
   369c34f4-e7d7-48f2-adfe-cd2fa6e1db50:
     id: 369c34f4-e7d7-48f2-adfe-cd2fa6e1db50
     name: If "x" reaction and not already False Positive
     type: if-condition
     condition: >-
-      ($steps["e0b96ab0-017b-4d67-8a70-cbcd591786e3"]["8910187f-e9c7-4e70-9218-f4af527b50dd"].name
-      == "x") and ($steps["7f3a9c1e-2b4d-4a6f-8c3e-9d1b5a7f2e6c"].body.status !=
-      "FalsePositive")
+      ($steps["e0b96ab0-017b-4d67-8a70-cbcd591786e3"]["8910187f-e9c7-4e70-9218-f4af527b50dd"].name == "x")
+      and ($steps["7f3a9c1e-2b4d-4a6f-8c3e-9d1b5a7f2e6c"].body.status != "FalsePositive")
+      and ($steps["b2c4e6a8-2f1a-4abc-9def-a1b2c3d4e5f6"].body | any((.message // "") == "Marked as False Positive from the Slack :x: reaction") | not)
     on_true: 0836526c-5035-450a-bc40-ba04709eec19
     ui:
       position:
-        x: 914
-        'y': 775
+        x: 802
+        'y': 803
       variableInputs:
         condition:
           wireDoc:
             nodes:
-              - type: text
-                value: (
-              - key: steps["e0b96ab0-017b-4d67-8a70-cbcd591786e3"]["8910187f-e9c7-4e70-9218-f4af527b50dd"]
-                type: variable
-              - type: text
-                value: .name == "x") and (
-              - key: steps["7f3a9c1e-2b4d-4a6f-8c3e-9d1b5a7f2e6c"].body
-                type: variable
-              - type: text
-                value: .status != "FalsePositive")
+            - type: text
+              value: (
+            - key: steps["e0b96ab0-017b-4d67-8a70-cbcd591786e3"]["8910187f-e9c7-4e70-9218-f4af527b50dd"]
+              type: variable
+            - type: text
+              value: .name == "x") and (
+            - key: steps["7f3a9c1e-2b4d-4a6f-8c3e-9d1b5a7f2e6c"].body
+              type: variable
+            - type: text
+              value: .status != "FalsePositive") and (
+            - key: steps["b2c4e6a8-2f1a-4abc-9def-a1b2c3d4e5f6"].body
+              type: variable
+            - type: text
+              value: ' | any((.message // "") == "Marked as False Positive from the Slack :x: reaction") | not)'
   3d781a50-1355-405a-909b-a07b98cc0fa9:
     id: 3d781a50-1355-405a-909b-a07b98cc0fa9
     name: Slack Get Replies
     type: action
-    on_success: 74111d71-4453-4d3e-8ccf-ad6289b83742
+    on_success: d4e6f8a0-3b5c-4dab-9012-c3d4e5f6a7b8
     command:
       command: strangebee.integration.slack.2.0.0
       version: v1.0.0
       type: strangebee
       parameters:
-        Proxy: disabled
-        Server Verification: default
+        proxy_mode: disabled
+        ssl_verification: default
         action: get_thread_replies
-        authentication: bearer_token
+        auth_type: bearer_token
         base_url: https://slack.com/api
-        bearer_token: '{{ $secret["01a06d11-1d17-74d3-bfaf-a358a40cdae8"] }}'
+        bearer_token: '<SLACK_BOT_TOKEN>'
         get_thread_replies__query_params:
           - name: channel
             value: '{{ $steps["ab91afe4-1fca-4c89-8393-a86d308b1a07"].body.channel }}'
           - name: ts
             value: '{{ $steps["ab91afe4-1fca-4c89-8393-a86d308b1a07"].body.ts }}'
-        mTLS: disabled
+        ssl_mtls: disabled
         manual_status_handling: false
     ui:
       position:
-        x: 1148
-        'y': 775
+        x: 1036
+        'y': 803
       variableInputs:
-        command.parameters.base_url:
-          wireDoc:
-            nodes:
-              - type: text
-                value: https://slack.com/api
-        command.parameters.bearer_token:
-          wireDoc:
-            nodes:
-              - type: context
-                expression:
-                  nodes:
-                    - key: secret["01a06d11-1d17-74d3-bfaf-a358a40cdae8"]
-                      type: variable
-        command.parameters.post_message__text:
-          wireDoc:
-            nodes:
-              - type: text
-                value: 'New alert created in TheHive : '
-        command.parameters.post_message__channel:
-          wireDoc:
-            nodes:
-              - type: text
-                value: C0BTXCXHH6V
         command.parameters.get_thread_replies__query_params:
           wireDocs:
             - nodes:
@@ -339,6 +343,16 @@ workflow:
                         type: variable
                       - type: text
                         value: .ts
+        command.parameters.base_url:
+          wireDoc:
+            nodes:
+              - type: text
+                value: https://slack.com/api
+        command.parameters.bearer_token:
+          wireDoc:
+            nodes:
+              - type: text
+                value: '<SLACK_BOT_TOKEN>'
   57ed6553-5bd3-4f02-bcfd-85efd7f1fda6:
     id: 57ed6553-5bd3-4f02-bcfd-85efd7f1fda6
     name: If "hand" reaction
@@ -349,8 +363,8 @@ workflow:
     on_true: c3d5f7b9-4a2e-4bcd-8ef0-b2c3d4e5f6a7
     ui:
       position:
-        x: 630
-        'y': 775
+        x: 518
+        'y': 803
       variableInputs:
         condition:
           wireDoc:
@@ -359,48 +373,6 @@ workflow:
                 type: variable
               - type: text
                 value: .name == "hand"
-  74111d71-4453-4d3e-8ccf-ad6289b83742:
-    id: 74111d71-4453-4d3e-8ccf-ad6289b83742
-    name: For Each Thread Reply
-    type: foreach
-    foreach:
-      foreach: >-
-        ($steps["3d781a50-1355-405a-909b-a07b98cc0fa9"].body.messages // []) |
-        [.[] | select(.ts !=
-        $steps["ab91afe4-1fca-4c89-8393-a86d308b1a07"].body.ts)]
-      key_variable: idx
-      key_variable_id: cf20734c-0bdb-4ee4-902e-e511c4ccfda4
-      value_variable: item
-      value_variable_id: 47e1272f-c52a-4c11-b17a-ed00a937f731
-      body: a3b4c5d6-7e8f-4091-a213-c4d5e6f7a8b9
-    ui:
-      position:
-        x: 1148
-        'y': 851
-      variableInputs:
-        foreach.foreach:
-          wireDoc:
-            nodes:
-              - type: text
-                value: (
-              - key: steps["3d781a50-1355-405a-909b-a07b98cc0fa9"].body
-                type: variable
-              - type: text
-                value: '.messages // []) | [.[] | select(.ts != '
-              - key: steps["ab91afe4-1fca-4c89-8393-a86d308b1a07"].body
-                type: variable
-              - type: text
-                value: .ts)]
-        foreach.key_variable:
-          wireDoc:
-            nodes:
-              - type: text
-                value: idx
-        foreach.value_variable:
-          wireDoc:
-            nodes:
-              - type: text
-                value: item
   7f3a9c1e-2b4d-4a6f-8c3e-9d1b5a7f2e6c:
     id: 7f3a9c1e-2b4d-4a6f-8c3e-9d1b5a7f2e6c
     name: Get Alert (Fresh State)
@@ -411,36 +383,30 @@ workflow:
       version: v1.0.0
       type: strangebee
       parameters:
-        Proxy: disabled
-        Server Verification: default
+        proxy_mode: disabled
+        ssl_verification: default
         action: get_alert
-        authentication: bearer_token
-        base_url: '{{ $global["01a03e0a-ef44-73c0-b013-dbadd5f4c448"] }}'
-        bearer_token: '{{ $secret["01a024b0-50c1-7ad8-add6-485a1c769236"] }}'
+        auth_type: bearer_token
+        base_url: 'https://thehive.example.com'
+        bearer_token: '<THEHIVE_API_KEY>'
         get_alert__alertId: '{{ $input["3c77345a-f5ac-467c-be5e-0a80da3c25fe"].details._id }}'
-        mTLS: disabled
+        ssl_mtls: disabled
         manual_status_handling: false
     ui:
       position:
-        x: 802.6666666666666
-        'y': 433
+        x: 690.6666666666666
+        'y': 461
       variableInputs:
         command.parameters.base_url:
           wireDoc:
             nodes:
-              - type: context
-                expression:
-                  nodes:
-                    - key: global["01a03e0a-ef44-73c0-b013-dbadd5f4c448"]
-                      type: variable
+              - type: text
+                value: 'https://thehive.example.com'
         command.parameters.bearer_token:
           wireDoc:
             nodes:
-              - type: context
-                expression:
-                  nodes:
-                    - key: secret["01a024b0-50c1-7ad8-add6-485a1c769236"]
-                      type: variable
+              - type: text
+                value: '<THEHIVE_API_KEY>'
         command.parameters.get_alert__alertId:
           wireDoc:
             nodes:
@@ -456,60 +422,54 @@ workflow:
     name: If Reply Not Already Logged
     type: if-condition
     condition: >-
-      ($steps["b2c4e6a8-2f1a-4abc-9def-a1b2c3d4e5f6"].body | [.[] |
-      select(.message |
-      contains($steps["74111d71-4453-4d3e-8ccf-ad6289b83742"]["47e1272f-c52a-4c11-b17a-ed00a937f731"].text))]
-      | length) == 0
+      ($steps["b2c4e6a8-2f1a-4abc-9def-a1b2c3d4e5f6"].body | any((.message // "") | startswith("Slack thread reply (ts " + $steps["d4e6f8a0-3b5c-4dab-9012-c3d4e5f6a7b8"]["f2a3b4c5-6d7e-4f80-9102-b3c4d5e6f7a8"].ts + "):")) | not)
     on_true: acb65564-24ea-4f13-bbf1-94c0f56cc28e
     ui:
       position:
-        x: 1100.1668773704173
-        'y': 958.8887484197219
+        x: 1036
+        'y': 955
       variableInputs:
         condition:
           wireDoc:
             nodes:
-              - type: text
-                value: (
-              - key: steps["b2c4e6a8-2f1a-4abc-9def-a1b2c3d4e5f6"].body
-                type: variable
-              - type: text
-                value: ' | [.[] | select(.message | contains('
-              - key: steps["74111d71-4453-4d3e-8ccf-ad6289b83742"]["47e1272f-c52a-4c11-b17a-ed00a937f731"]
-                type: variable
-              - type: text
-                value: .text))] | length) == 0
+            - type: text
+              value: (
+            - key: steps["b2c4e6a8-2f1a-4abc-9def-a1b2c3d4e5f6"].body
+              type: variable
+            - type: text
+              value: ' | any((.message // "") | startswith("Slack thread reply (ts " + '
+            - key: steps["d4e6f8a0-3b5c-4dab-9012-c3d4e5f6a7b8"]["f2a3b4c5-6d7e-4f80-9102-b3c4d5e6f7a8"]
+              type: variable
+            - type: text
+              value: .ts + "):")) | not)
   ab91afe4-1fca-4c89-8393-a86d308b1a07:
     id: ab91afe4-1fca-4c89-8393-a86d308b1a07
     name: Slack Send Message
     type: action
-    on_success: 2426e4a1-34c8-48a4-8bc8-b8deddcdf029
+    on_success: c2262f8d-2647-40fd-b8c5-9a96b1e2b6c8
     command:
       command: strangebee.integration.slack.2.0.0
       version: v1.0.0
       type: strangebee
       parameters:
-        Proxy: disabled
-        Server Verification: default
+        proxy_mode: disabled
+        ssl_verification: default
         action: post_message
-        authentication: bearer_token
+        auth_type: bearer_token
         base_url: https://slack.com/api
-        bearer_token: '{{ $secret["01a06d11-1d17-74d3-bfaf-a358a40cdae8"] }}'
+        bearer_token: '<SLACK_BOT_TOKEN>'
         editor_mode: form
-        mTLS: disabled
+        ssl_mtls: disabled
         manual_status_handling: false
-        post_message__channel: '{{ $secret["01a08031-7d78-7f88-a7c0-2f969e175a2a"] }}'
+        post_message__channel: '<SLACK_CHANNEL_ID>'
         post_message__mrkdwn: 'true'
         post_message__text: >-
-          New alert created in TheHive : {{
-          $input["3c77345a-f5ac-467c-be5e-0a80da3c25fe"].details.title }} ,
-          Severity : {{
-          $input["3c77345a-f5ac-467c-be5e-0a80da3c25fe"].details.severity }}
+          New alert created in TheHive : {{ $input["3c77345a-f5ac-467c-be5e-0a80da3c25fe"].details.title | gsub("&"; "&amp;") | gsub("<"; "&lt;") | gsub(">"; "&gt;") }} , Severity : {{ $input["3c77345a-f5ac-467c-be5e-0a80da3c25fe"].details.severity }}
         post_message__unfurl_links: no_change
     ui:
       position:
-        x: 802.6666666666666
-        'y': 205
+        x: 690.6666666666666
+        'y': 157
       variableInputs:
         command.parameters.base_url:
           wireDoc:
@@ -519,40 +479,34 @@ workflow:
         command.parameters.bearer_token:
           wireDoc:
             nodes:
-              - type: context
-                expression:
-                  nodes:
-                    - key: secret["01a06d11-1d17-74d3-bfaf-a358a40cdae8"]
-                      type: variable
-        command.parameters.post_message__text:
-          wireDoc:
-            nodes:
               - type: text
-                value: 'New alert created in TheHive : '
-              - type: context
-                expression:
-                  nodes:
-                    - key: input["3c77345a-f5ac-467c-be5e-0a80da3c25fe"]
-                      type: variable
-                    - type: text
-                      value: .details.title
-              - type: text
-                value: ' , Severity : '
-              - type: context
-                expression:
-                  nodes:
-                    - key: input["3c77345a-f5ac-467c-be5e-0a80da3c25fe"]
-                      type: variable
-                    - type: text
-                      value: .details.severity
+                value: '<SLACK_BOT_TOKEN>'
         command.parameters.post_message__channel:
           wireDoc:
             nodes:
-              - type: context
-                expression:
-                  nodes:
-                    - key: secret["01a08031-7d78-7f88-a7c0-2f969e175a2a"]
-                      type: variable
+              - type: text
+                value: '<SLACK_CHANNEL_ID>'
+        command.parameters.post_message__text:
+          wireDoc:
+            nodes:
+            - type: text
+              value: 'New alert created in TheHive : '
+            - type: context
+              expression:
+                nodes:
+                - key: input["3c77345a-f5ac-467c-be5e-0a80da3c25fe"]
+                  type: variable
+                - type: text
+                  value: .details.title | gsub("&"; "&amp;") | gsub("<"; "&lt;") | gsub(">"; "&gt;")
+            - type: text
+              value: ' , Severity : '
+            - type: context
+              expression:
+                nodes:
+                - key: input["3c77345a-f5ac-467c-be5e-0a80da3c25fe"]
+                  type: variable
+                - type: text
+                  value: .details.severity
   acb65564-24ea-4f13-bbf1-94c0f56cc28e:
     id: acb65564-24ea-4f13-bbf1-94c0f56cc28e
     name: Comment - new thread reply
@@ -562,41 +516,33 @@ workflow:
       version: v1.0.0
       type: strangebee
       parameters:
+        proxy_mode: disabled
+        ssl_verification: default
         action: create_comment_in_alert
         auth_type: bearer_token
-        base_url: '{{ $global["01a03e0a-ef44-73c0-b013-dbadd5f4c448"] }}'
-        bearer_token: '{{ $secret["01a024b0-50c1-7ad8-add6-485a1c769236"] }}'
+        base_url: 'https://thehive.example.com'
+        bearer_token: '<THEHIVE_API_KEY>'
         create_comment_in_alert__alertId: '{{ $input["3c77345a-f5ac-467c-be5e-0a80da3c25fe"].details._id }}'
         create_comment_in_alert__message: >-
-          Slack thread reply: {{
-          $steps["74111d71-4453-4d3e-8ccf-ad6289b83742"]["47e1272f-c52a-4c11-b17a-ed00a937f731"].text
-          }}
+          Slack thread reply (ts {{ $steps["d4e6f8a0-3b5c-4dab-9012-c3d4e5f6a7b8"]["f2a3b4c5-6d7e-4f80-9102-b3c4d5e6f7a8"].ts }}): {{ $steps["d4e6f8a0-3b5c-4dab-9012-c3d4e5f6a7b8"]["f2a3b4c5-6d7e-4f80-9102-b3c4d5e6f7a8"].text }}
         editor_mode: form
-        manual_status_handling: false
-        proxy_mode: disabled
         ssl_mtls: disabled
-        ssl_verification: default
+        manual_status_handling: false
     ui:
       position:
-        x: 1054.7534766118836
-        'y': 1064.1201011378005
+        x: 987.5168
+        'y': 1063.096
       variableInputs:
         command.parameters.base_url:
           wireDoc:
             nodes:
-              - type: context
-                expression:
-                  nodes:
-                    - key: global["01a03e0a-ef44-73c0-b013-dbadd5f4c448"]
-                      type: variable
+              - type: text
+                value: 'https://thehive.example.com'
         command.parameters.bearer_token:
           wireDoc:
             nodes:
-              - type: context
-                expression:
-                  nodes:
-                    - key: secret["01a024b0-50c1-7ad8-add6-485a1c769236"]
-                      type: variable
+              - type: text
+                value: '<THEHIVE_API_KEY>'
         command.parameters.create_comment_in_alert__alertId:
           wireDoc:
             nodes:
@@ -610,15 +556,24 @@ workflow:
         command.parameters.create_comment_in_alert__message:
           wireDoc:
             nodes:
-              - type: text
-                value: 'Slack thread reply: '
-              - type: context
-                expression:
-                  nodes:
-                    - key: steps["74111d71-4453-4d3e-8ccf-ad6289b83742"]["47e1272f-c52a-4c11-b17a-ed00a937f731"]
-                      type: variable
-                    - type: text
-                      value: .text
+            - type: text
+              value: 'Slack thread reply (ts '
+            - type: context
+              expression:
+                nodes:
+                - key: steps["d4e6f8a0-3b5c-4dab-9012-c3d4e5f6a7b8"]["f2a3b4c5-6d7e-4f80-9102-b3c4d5e6f7a8"]
+                  type: variable
+                - type: text
+                  value: .ts
+            - type: text
+              value: '): '
+            - type: context
+              expression:
+                nodes:
+                - key: steps["d4e6f8a0-3b5c-4dab-9012-c3d4e5f6a7b8"]["f2a3b4c5-6d7e-4f80-9102-b3c4d5e6f7a8"]
+                  type: variable
+                - type: text
+                  value: .text
   b2c4e6a8-2f1a-4abc-9def-a1b2c3d4e5f6:
     id: b2c4e6a8-2f1a-4abc-9def-a1b2c3d4e5f6
     name: Get Alert Comments
@@ -629,14 +584,14 @@ workflow:
       version: v1.0.0
       type: strangebee
       parameters:
-        Proxy: disabled
-        Server Verification: default
+        proxy_mode: disabled
+        ssl_verification: default
         action: post_query
-        authentication: bearer_token
-        base_url: '{{ $global["01a03e0a-ef44-73c0-b013-dbadd5f4c448"] }}'
-        bearer_token: '{{ $secret["01a024b0-50c1-7ad8-add6-485a1c769236"] }}'
+        auth_type: bearer_token
+        base_url: 'https://thehive.example.com'
+        bearer_token: '<THEHIVE_API_KEY>'
         editor_mode: form
-        mTLS: disabled
+        ssl_mtls: disabled
         manual_status_handling: false
         post_query__query: |-
           [
@@ -650,25 +605,19 @@ workflow:
           ]
     ui:
       position:
-        x: 802.6666666666666
-        'y': 585
+        x: 690.6666666666666
+        'y': 613
       variableInputs:
         command.parameters.base_url:
           wireDoc:
             nodes:
-              - type: context
-                expression:
-                  nodes:
-                    - key: global["01a03e0a-ef44-73c0-b013-dbadd5f4c448"]
-                      type: variable
+              - type: text
+                value: 'https://thehive.example.com'
         command.parameters.bearer_token:
           wireDoc:
             nodes:
-              - type: context
-                expression:
-                  nodes:
-                    - key: secret["01a024b0-50c1-7ad8-add6-485a1c769236"]
-                      type: variable
+              - type: text
+                value: '<THEHIVE_API_KEY>'
         command.parameters.post_query__query:
           wireDoc:
             nodes:
@@ -693,28 +642,107 @@ workflow:
                               "_name": "comments"
                           }
                   ]
+  b22ecf0c-ef12-41e7-a22e-7149c5d5e5f0:
+    id: b22ecf0c-ef12-41e7-a22e-7149c5d5e5f0
+    name: Comment - critical via Slack
+    type: action
+    command:
+      command: strangebee.integration.thehive.v1
+      version: v1.0.0
+      type: strangebee
+      parameters:
+        proxy_mode: disabled
+        ssl_verification: default
+        action: create_comment_in_alert
+        auth_type: bearer_token
+        base_url: https://thehive.example.com
+        bearer_token: <THEHIVE_API_KEY>
+        create_comment_in_alert__alertId: '{{ $input["3c77345a-f5ac-467c-be5e-0a80da3c25fe"].details._id }}'
+        create_comment_in_alert__message: 'Severity set to Critical from the Slack :exclamation: reaction'
+        editor_mode: form
+        ssl_mtls: disabled
+        manual_status_handling: false
+    ui:
+      variableInputs:
+        command.parameters.create_comment_in_alert__alertId:
+          wireDoc:
+            nodes:
+            - type: context
+              expression:
+                nodes:
+                - key: input["3c77345a-f5ac-467c-be5e-0a80da3c25fe"]
+                  type: variable
+                - type: text
+                  value: .details._id
+      position:
+        x: 182.9472
+        'y': 1071
+  c2262f8d-2647-40fd-b8c5-9a96b1e2b6c8:
+    id: c2262f8d-2647-40fd-b8c5-9a96b1e2b6c8
+    name: If Slack Accepted the Message
+    type: if-condition
+    condition: $steps["ab91afe4-1fca-4c89-8393-a86d308b1a07"].body.ok == true
+    on_true: 2426e4a1-34c8-48a4-8bc8-b8deddcdf029
+    ui:
+      variableInputs:
+        condition:
+          wireDoc:
+            nodes:
+            - key: steps["ab91afe4-1fca-4c89-8393-a86d308b1a07"].body
+              type: variable
+            - type: text
+              value: .ok == true
+      position:
+        x: 690.6666666666666
+        'y': 233
+  bcc7862d-3780-447e-991c-d159782cba54:
+    id: bcc7862d-3780-447e-991c-d159782cba54
+    name: Send Email - Critical Alert
+    type: action
+    command:
+      command: strangebee.message.email
+      version: v1.0.0
+      type: strangebee
+      parameters:
+        body_format: text
+        from: N/A
+        to: N/A
+    ui:
+      position:
+        x: 179.7376
+        'y': 995.12
+      variableInputs:
+        command.parameters.from:
+          wireDoc:
+            nodes:
+              - type: text
+                value: N/A
+        command.parameters.to:
+          wireDoc:
+            nodes:
+              - type: text
+                value: N/A
   c3d5f7b9-4a2e-4bcd-8ef0-b2c3d4e5f6a7:
     id: c3d5f7b9-4a2e-4bcd-8ef0-b2c3d4e5f6a7
     name: If Not Already Acknowledged
     type: if-condition
     condition: >-
-      ($steps["b2c4e6a8-2f1a-4abc-9def-a1b2c3d4e5f6"].body | [.[] |
-      select(.message | test("Acknowledged via Slack"))] | length) == 0
+      ($steps["b2c4e6a8-2f1a-4abc-9def-a1b2c3d4e5f6"].body | any((.message // "") | startswith("Acknowledged via Slack by user : ")) | not)
     on_true: fc3b3d9f-5874-4550-b173-80ba55741c9e
     ui:
       position:
-        x: 488
-        'y': 851
+        x: 465.8688
+        'y': 898.2575999999999
       variableInputs:
         condition:
           wireDoc:
             nodes:
-              - type: text
-                value: (
-              - key: steps["b2c4e6a8-2f1a-4abc-9def-a1b2c3d4e5f6"].body
-                type: variable
-              - type: text
-                value: ' | [.[] | select(.message | test("Acknowledged via Slack"))] | length) == 0'
+            - type: text
+              value: (
+            - key: steps["b2c4e6a8-2f1a-4abc-9def-a1b2c3d4e5f6"].body
+              type: variable
+            - type: text
+              value: ' | any((.message // "") | startswith("Acknowledged via Slack by user : ")) | not)'
   c3d85645-f6c6-4a1c-9a22-5035a8379e6a:
     id: c3d85645-f6c6-4a1c-9a22-5035a8379e6a
     name: Sleep
@@ -728,8 +756,50 @@ workflow:
         duration: 20s
     ui:
       position:
-        x: 802.6666666666666
-        'y': 357
+        x: 690.6666666666666
+        'y': 385
+  d4e6f8a0-3b5c-4dab-9012-c3d4e5f6a7b8:
+    id: d4e6f8a0-3b5c-4dab-9012-c3d4e5f6a7b8
+    name: For Each Thread Reply
+    type: foreach
+    foreach:
+      foreach: >-
+        ($steps["3d781a50-1355-405a-909b-a07b98cc0fa9"].body.messages // []) |
+        [.[] | select(.ts !=
+        $steps["ab91afe4-1fca-4c89-8393-a86d308b1a07"].body.ts)]
+      key_variable: idx
+      key_variable_id: e1f2a3b4-5c6d-4e7f-8091-a2b3c4d5e6f7
+      value_variable: item
+      value_variable_id: f2a3b4c5-6d7e-4f80-9102-b3c4d5e6f7a8
+      body: a3b4c5d6-7e8f-4091-a213-c4d5e6f7a8b9
+    ui:
+      position:
+        x: 1036
+        'y': 879
+      variableInputs:
+        foreach.foreach:
+          wireDoc:
+            nodes:
+              - type: text
+                value: (
+              - key: steps["3d781a50-1355-405a-909b-a07b98cc0fa9"].body
+                type: variable
+              - type: text
+                value: '.messages // []) | [.[] | select(.ts != '
+              - key: steps["ab91afe4-1fca-4c89-8393-a86d308b1a07"].body
+                type: variable
+              - type: text
+                value: .ts)]
+        foreach.key_variable:
+          wireDoc:
+            nodes:
+              - type: text
+                value: idx
+        foreach.value_variable:
+          wireDoc:
+            nodes:
+              - type: text
+                value: item
   e0b96ab0-017b-4d67-8a70-cbcd591786e3:
     id: e0b96ab0-017b-4d67-8a70-cbcd591786e3
     name: For Each Reaction
@@ -749,8 +819,8 @@ workflow:
         - 369c34f4-e7d7-48f2-adfe-cd2fa6e1db50
     ui:
       position:
-        x: 802.6666666666666
-        'y': 661
+        x: 690.6666666666666
+        'y': 689
       variableInputs:
         foreach.foreach:
           wireDoc:
@@ -779,23 +849,23 @@ workflow:
       version: v1.0.0
       type: strangebee
       parameters:
-        Proxy: disabled
-        Server Verification: default
+        proxy_mode: disabled
+        ssl_verification: default
         action: get_reactions
-        authentication: bearer_token
+        auth_type: bearer_token
         base_url: https://slack.com/api
-        bearer_token: '{{ $secret["01a06d11-1d17-74d3-bfaf-a358a40cdae8"] }}'
+        bearer_token: '<SLACK_BOT_TOKEN>'
         get_reactions__query_params:
           - name: channel
             value: '{{ $steps["ab91afe4-1fca-4c89-8393-a86d308b1a07"].body.channel }}'
           - name: timestamp
             value: '{{ $steps["ab91afe4-1fca-4c89-8393-a86d308b1a07"].body.ts }}'
-        mTLS: disabled
+        ssl_mtls: disabled
         manual_status_handling: false
     ui:
       position:
-        x: 802.6666666666666
-        'y': 509
+        x: 690.6666666666666
+        'y': 537
       variableInputs:
         command.parameters.base_url:
           wireDoc:
@@ -805,11 +875,8 @@ workflow:
         command.parameters.bearer_token:
           wireDoc:
             nodes:
-              - type: context
-                expression:
-                  nodes:
-                    - key: secret["01a06d11-1d17-74d3-bfaf-a358a40cdae8"]
-                      type: variable
+              - type: text
+                value: '<SLACK_BOT_TOKEN>'
         command.parameters.get_reactions__query_params:
           wireDocs:
             - nodes:
@@ -838,24 +905,24 @@ workflow:
       version: v1.0.0
       type: strangebee
       parameters:
-        Proxy: disabled
-        Server Verification: default
+        proxy_mode: disabled
+        ssl_verification: default
         action: get_user_info
-        authentication: bearer_token
+        auth_type: bearer_token
         base_url: https://slack.com/api
-        bearer_token: '{{ $secret["01a06d11-1d17-74d3-bfaf-a358a40cdae8"] }}'
+        bearer_token: '<SLACK_BOT_TOKEN>'
         get_user_info__query_params:
           - name: user
             value: >-
               {{
               $steps["e0b96ab0-017b-4d67-8a70-cbcd591786e3"]["8910187f-e9c7-4e70-9218-f4af527b50dd"].users[0]
               }}
-        mTLS: disabled
+        ssl_mtls: disabled
         manual_status_handling: false
     ui:
       position:
-        x: 346
-        'y': 927
+        x: 418.552
+        'y': 1001.5392
       variableInputs:
         command.parameters.base_url:
           wireDoc:
@@ -865,11 +932,8 @@ workflow:
         command.parameters.bearer_token:
           wireDoc:
             nodes:
-              - type: context
-                expression:
-                  nodes:
-                    - key: secret["01a06d11-1d17-74d3-bfaf-a358a40cdae8"]
-                      type: variable
+              - type: text
+                value: '<SLACK_BOT_TOKEN>'
         command.parameters.get_user_info__query_params:
           wireDocs:
             - nodes:
@@ -886,10 +950,9 @@ workflow:
     on_success: ab91afe4-1fca-4c89-8393-a86d308b1a07
     ui:
       position:
-        x: 802.6666666666666
+        x: 690.6666666666666
         'y': 0
-created_by: lucas.burte@strangebee.com
+created_by: admin@thehive.local
 created: '2026-09-07T13:52:00.968885Z'
-modified_by: lucas.burte@strangebee.com
-modified: '2026-10-07T11:17:22.370709Z'
-revoked: false
+modified_by: admin@thehive.local
+modified: '2026-09-08T08:45:35.668127Z'

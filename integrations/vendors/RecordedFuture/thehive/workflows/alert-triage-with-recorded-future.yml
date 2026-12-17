@@ -1,10 +1,9 @@
 version: v1.0.0
 spec_version: chocolate-v2.0.0
-id: playbook-01a08bdf-0d1d-7e2c-ae33-ad5c08405e65
-name: Alert Triage - Recorded Future
-organisation: ~942084232
+id: playbook-01a1307e-18cc-7eff-ade0-dff253305647
+name: Alert Triage
+description: "Turns an Elastic Security alert received by webhook into a TheHive alert, enriches its IPs and hashes with Recorded Future and, when an indicator is malicious, raises the severity, escalates the alert to a case and comments it."
 timeout: 10m0s
-description: Lorem Ipsum
 variables:
   input:
     - id: 65b11c1d-bf38-4a47-bb40-428732c1db01
@@ -22,16 +21,16 @@ workflow:
       version: v1.0.0
       type: strangebee
       parameters:
-        Proxy: disabled
-        Server Verification: default
         action: create_alert
-        authentication: bearer_token
-        base_url: '{{ $global["01a03e0a-ef44-73c0-b013-dbadd5f4c448"] }}'
-        bearer_token: '{{ $secret["01a024b0-50c1-7ad8-add6-485a1c769236"] }}'
+        auth_type: bearer_token
+        base_url: https://thehive.example.com
+        bearer_token: <THEHIVE_API_KEY>
         create_alert__body: '{{ $steps["cae7a2aa-b33e-4c61-b60b-f36cda75993e"].thehiveAlert }}'
         editor_mode: raw
-        mTLS: disabled
         manual_status_handling: false
+        proxy_mode: disabled
+        ssl_mtls: disabled
+        ssl_verification: default
     ui:
       position:
         x: 400.99999999999994
@@ -40,24 +39,13 @@ workflow:
         command.parameters.base_url:
           wireDoc:
             nodes:
-              - type: context
-                expression:
-                  nodes:
-                    - key: global["01a03e0a-ef44-73c0-b013-dbadd5f4c448"]
-                      type: variable
+              - type: text
+                value: https://thehive.example.com
         command.parameters.bearer_token:
           wireDoc:
             nodes:
-              - type: context
-                expression:
-                  nodes:
-                    - key: secret["01a024b0-50c1-7ad8-add6-485a1c769236"]
-                      type: variable
-        command.parameters.x_organisation:
-          wireDoc:
-            nodes:
               - type: text
-                value: Matrix
+                value: <THEHIVE_API_KEY>
         command.parameters.create_alert__body:
           wireDoc:
             nodes:
@@ -77,9 +65,9 @@ workflow:
       parameters:
         action: create_comment_in_case
         auth_type: bearer_token
-        base_url: '{{ $global["01a03e0a-ef44-73c0-b013-dbadd5f4c448"] }}'
-        bearer_token: '{{ $secret["01a024b0-50c1-7ad8-add6-485a1c769236"] }}'
-        create_comment_in_case__caseId: '{{ $steps["b1d26c8e-c00c-4ad1-bd06-cf153dcc4c2f"].body._id }}'
+        base_url: https://thehive.example.com
+        bearer_token: <THEHIVE_API_KEY>
+        create_comment_in_case__caseId: '{{ $steps["4e464533-059e-45fe-b69b-c23586f1e958"].body._id }}'
         create_comment_in_case__message: >-
           Malicious indicators : {{
           $steps["627e10fb-1d2d-45cf-9637-db95495fca46"].RecordedFutureIpReport
@@ -99,22 +87,16 @@ workflow:
         x: 518
         'y': 917
       variableInputs:
-        command.parameters.base_url:
+        command.parameters.create_comment_in_case__caseId:
           wireDoc:
             nodes:
               - type: context
                 expression:
                   nodes:
-                    - key: global["01a03e0a-ef44-73c0-b013-dbadd5f4c448"]
+                    - key: steps["4e464533-059e-45fe-b69b-c23586f1e958"].body
                       type: variable
-        command.parameters.bearer_token:
-          wireDoc:
-            nodes:
-              - type: context
-                expression:
-                  nodes:
-                    - key: secret["01a024b0-50c1-7ad8-add6-485a1c769236"]
-                      type: variable
+                    - type: text
+                      value: ._id
         command.parameters.update_alert__alertId:
           wireDoc:
             nodes:
@@ -123,16 +105,16 @@ workflow:
                   nodes:
                     - key: steps["5307d63f-c47c-4d31-a739-f5fdaba1b273"]["2bf721bf-3fab-491b-ba04-cba52076a353"]
                       type: variable
-        command.parameters.create_comment_in_case__caseId:
+        command.parameters.base_url:
           wireDoc:
             nodes:
-              - type: context
-                expression:
-                  nodes:
-                    - key: steps["b1d26c8e-c00c-4ad1-bd06-cf153dcc4c2f"].body
-                      type: variable
-                    - type: text
-                      value: ._id
+              - type: text
+                value: https://thehive.example.com
+        command.parameters.bearer_token:
+          wireDoc:
+            nodes:
+              - type: text
+                value: <THEHIVE_API_KEY>
         command.parameters.create_comment_in_case__message:
           wireDoc:
             nodes:
@@ -181,6 +163,61 @@ workflow:
                     nodes:
                       - key: steps["aa686157-1643-45e2-975e-398f89be5940"].body
                         type: variable
+  4e464533-059e-45fe-b69b-c23586f1e958:
+    id: 4e464533-059e-45fe-b69b-c23586f1e958
+    name: Escalate alert to case
+    type: action
+    on_success: 3267308b-6ee2-4d65-a50a-c1f3c25cfcc7
+    command:
+      command: strangebee.integration.thehive.v1
+      version: v1.0.0
+      type: strangebee
+      parameters:
+        action: escalate_alert_to_case
+        auth_type: bearer_token
+        base_url: https://thehive.example.com
+        bearer_token: <THEHIVE_API_KEY>
+        editor_mode: form
+        escalate_alert_to_case__alertId: >-
+          {{
+          $steps["5307d63f-c47c-4d31-a739-f5fdaba1b273"]["2bf721bf-3fab-491b-ba04-cba52076a353"]
+          }}
+        escalate_alert_to_case__flag: no_change
+        headers:
+          - name: Content-Type
+            value: application/json
+        manual_status_handling: false
+        proxy_mode: disabled
+        ssl_mtls: disabled
+        ssl_verification: default
+    ui:
+      position:
+        x: 518
+        'y': 841
+      variableInputs:
+        command.parameters.base_url:
+          wireDoc:
+            nodes:
+              - type: text
+                value: https://thehive.example.com
+        command.parameters.bearer_token:
+          wireDoc:
+            nodes:
+              - type: text
+                value: <THEHIVE_API_KEY>
+        command.parameters.escalate_alert_to_case__alertId:
+          wireDoc:
+            nodes:
+              - type: context
+                expression:
+                  nodes:
+                    - key: steps["5307d63f-c47c-4d31-a739-f5fdaba1b273"]["2bf721bf-3fab-491b-ba04-cba52076a353"]
+                      type: variable
+        command.parameters.headers:
+          wireDocs:
+            - nodes:
+                - type: text
+                  value: application/json
   5307d63f-c47c-4d31-a739-f5fdaba1b273:
     id: 5307d63f-c47c-4d31-a739-f5fdaba1b273
     name: Set TheHive Alert ID
@@ -217,7 +254,7 @@ workflow:
     type: if-condition
     condition: >-
       $steps["627e10fb-1d2d-45cf-9637-db95495fca46"].RecordedFutureIpReport +
-      $steps["627e10fb-1d2d-45cf-9637-db95495fca46"].RecordedFutureHashReport 
+      $steps["627e10fb-1d2d-45cf-9637-db95495fca46"].RecordedFutureHashReport
         | map(select(. != null))
         | map(.data.results[0].risk.score)
         | any(. >= 65)
@@ -238,7 +275,7 @@ workflow:
                 type: variable
               - type: text
                 value: |2-
-                   
+
                     | map(select(. != null))
                     | map(.data.results[0].risk.score)
                     | any(. >= 65)
@@ -296,37 +333,24 @@ workflow:
       version: v1.0.0
       type: strangebee
       parameters:
-        Proxy: disabled
-        Server Verification: default
         action: enrich_indicators
-        api_key: '{{ $secret["01a0816c-c961-7a00-aae9-612062874a3b"] }}'
-        authentication: none
+        api_key: <RECORDED_FUTURE_API_KEY>
+        auth_type: none
         base_url: https://api.recordedfuture.com
         editor_mode: form
         enrich_indicators__ip: >-
           ["{{
           $steps["627e10fb-1d2d-45cf-9637-db95495fca46"]["12a1f827-3df3-458a-b1d3-3a68f86f8602"].data
           }}"]
-        mTLS: disabled
-        manual_status_handling: true
+        manual_status_handling: false
+        proxy_mode: disabled
+        ssl_mtls: disabled
+        ssl_verification: default
     ui:
       position:
         x: 0
         'y': 765
       variableInputs:
-        command.parameters.api_key:
-          wireDoc:
-            nodes:
-              - type: context
-                expression:
-                  nodes:
-                    - key: secret["01a0816c-c961-7a00-aae9-612062874a3b"]
-                      type: variable
-        command.parameters.base_url:
-          wireDoc:
-            nodes:
-              - type: text
-                value: https://api.recordedfuture.com
         command.parameters.enrich_indicators__ip:
           wireDoc:
             nodes:
@@ -341,18 +365,6 @@ workflow:
                       value: .data
               - type: text
                 value: '"]'
-        command.parameters.enrich_indicators__url:
-          wireDoc:
-            nodes:
-              - type: text
-                value: '["'
-              - type: context
-                expression:
-                  nodes:
-                    - key: steps["627e10fb-1d2d-45cf-9637-db95495fca46"]["12a1f827-3df3-458a-b1d3-3a68f86f8602"]
-                      type: variable
-              - type: text
-                value: .data"] // empty
         command.parameters.enrich_indicators__hash:
           wireDoc:
             nodes:
@@ -365,7 +377,24 @@ workflow:
                       type: variable
               - type: text
                 value: .data"] // emp
+        command.parameters.base_url:
+          wireDoc:
+            nodes:
+              - type: text
+                value: https://api.recordedfuture.com
         command.parameters.enrich_indicators__domain:
+          wireDoc:
+            nodes:
+              - type: text
+                value: '["'
+              - type: context
+                expression:
+                  nodes:
+                    - key: steps["627e10fb-1d2d-45cf-9637-db95495fca46"]["12a1f827-3df3-458a-b1d3-3a68f86f8602"]
+                      type: variable
+              - type: text
+                value: .data"] // empty
+        command.parameters.enrich_indicators__url:
           wireDoc:
             nodes:
               - type: text
@@ -389,6 +418,11 @@ workflow:
                       type: variable
               - type: text
                 value: .data"] // empty
+        command.parameters.api_key:
+          wireDoc:
+            nodes:
+              - type: text
+                value: <RECORDED_FUTURE_API_KEY>
   a38f8916-c615-4d9a-b302-093254e8c7f9:
     id: a38f8916-c615-4d9a-b302-093254e8c7f9
     name: Recorded Future Hash check
@@ -398,37 +432,24 @@ workflow:
       version: v1.0.0
       type: strangebee
       parameters:
-        Proxy: disabled
-        Server Verification: default
         action: enrich_indicators
-        api_key: '{{ $secret["01a0816c-c961-7a00-aae9-612062874a3b"] }}'
-        authentication: none
+        api_key: <RECORDED_FUTURE_API_KEY>
+        auth_type: none
         base_url: https://api.recordedfuture.com
         editor_mode: form
         enrich_indicators__hash: >-
           ["{{
           $steps["627e10fb-1d2d-45cf-9637-db95495fca46"]["12a1f827-3df3-458a-b1d3-3a68f86f8602"].data
           }}"]
-        mTLS: disabled
-        manual_status_handling: true
+        manual_status_handling: false
+        proxy_mode: disabled
+        ssl_mtls: disabled
+        ssl_verification: default
     ui:
       position:
         x: 141.99999999999997
         'y': 841
       variableInputs:
-        command.parameters.api_key:
-          wireDoc:
-            nodes:
-              - type: context
-                expression:
-                  nodes:
-                    - key: secret["01a0816c-c961-7a00-aae9-612062874a3b"]
-                      type: variable
-        command.parameters.base_url:
-          wireDoc:
-            nodes:
-              - type: text
-                value: https://api.recordedfuture.com
         command.parameters.enrich_indicators__ip:
           wireDoc:
             nodes:
@@ -443,18 +464,6 @@ workflow:
                       value: .data
               - type: text
                 value: '"]'
-        command.parameters.enrich_indicators__url:
-          wireDoc:
-            nodes:
-              - type: text
-                value: '["'
-              - type: context
-                expression:
-                  nodes:
-                    - key: steps["627e10fb-1d2d-45cf-9637-db95495fca46"]["12a1f827-3df3-458a-b1d3-3a68f86f8602"]
-                      type: variable
-              - type: text
-                value: .data"] // empty
         command.parameters.enrich_indicators__hash:
           wireDoc:
             nodes:
@@ -469,7 +478,24 @@ workflow:
                       value: .data
               - type: text
                 value: '"]'
+        command.parameters.base_url:
+          wireDoc:
+            nodes:
+              - type: text
+                value: https://api.recordedfuture.com
         command.parameters.enrich_indicators__domain:
+          wireDoc:
+            nodes:
+              - type: text
+                value: '["'
+              - type: context
+                expression:
+                  nodes:
+                    - key: steps["627e10fb-1d2d-45cf-9637-db95495fca46"]["12a1f827-3df3-458a-b1d3-3a68f86f8602"]
+                      type: variable
+              - type: text
+                value: .data"] // empty
+        command.parameters.enrich_indicators__url:
           wireDoc:
             nodes:
               - type: text
@@ -493,6 +519,11 @@ workflow:
                       type: variable
               - type: text
                 value: .data"] // empty
+        command.parameters.api_key:
+          wireDoc:
+            nodes:
+              - type: text
+                value: <RECORDED_FUTURE_API_KEY>
   aa686157-1643-45e2-975e-398f89be5940:
     id: aa686157-1643-45e2-975e-398f89be5940
     name: Get Alert Observables
@@ -503,14 +534,11 @@ workflow:
       version: v1.0.0
       type: strangebee
       parameters:
-        Proxy: disabled
-        Server Verification: default
         action: post_query
-        authentication: bearer_token
-        base_url: '{{ $global["01a03e0a-ef44-73c0-b013-dbadd5f4c448"] }}'
-        bearer_token: '{{ $secret["01a024b0-50c1-7ad8-add6-485a1c769236"] }}'
+        auth_type: bearer_token
+        base_url: https://thehive.example.com
+        bearer_token: <THEHIVE_API_KEY>
         editor_mode: raw
-        mTLS: disabled
         manual_status_handling: false
         post_query__body: |-
           {
@@ -522,6 +550,9 @@ workflow:
                   {"_name": "observables"}
               ]
           }
+        proxy_mode: disabled
+        ssl_mtls: disabled
+        ssl_verification: default
     ui:
       position:
         x: 400.99999999999994
@@ -530,24 +561,13 @@ workflow:
         command.parameters.base_url:
           wireDoc:
             nodes:
-              - type: context
-                expression:
-                  nodes:
-                    - key: global["01a03e0a-ef44-73c0-b013-dbadd5f4c448"]
-                      type: variable
+              - type: text
+                value: https://thehive.example.com
         command.parameters.bearer_token:
           wireDoc:
             nodes:
-              - type: context
-                expression:
-                  nodes:
-                    - key: secret["01a024b0-50c1-7ad8-add6-485a1c769236"]
-                      type: variable
-        command.parameters.x_organisation:
-          wireDoc:
-            nodes:
               - type: text
-                value: Matrix
+                value: <THEHIVE_API_KEY>
         command.parameters.post_query__body:
           wireDoc:
             nodes:
@@ -592,94 +612,25 @@ workflow:
                           {"_name": "observables"}
                       ]
                   }
-  b1d26c8e-c00c-4ad1-bd06-cf153dcc4c2f:
-    id: b1d26c8e-c00c-4ad1-bd06-cf153dcc4c2f
-    name: TheHive escalate alert to case
-    type: action
-    on_success: 3267308b-6ee2-4d65-a50a-c1f3c25cfcc7
-    command:
-      command: strangebee.integration.thehive.v1
-      version: v1.0.0
-      type: strangebee
-      parameters:
-        action: escalate_alert_to_case
-        auth_type: bearer_token
-        base_url: '{{ $global["01a03e0a-ef44-73c0-b013-dbadd5f4c448"] }}'
-        bearer_token: '{{ $secret["01a024b0-50c1-7ad8-add6-485a1c769236"] }}'
-        editor_mode: form
-        escalate_alert_to_case__alertId: >-
-          {{
-          $steps["5307d63f-c47c-4d31-a739-f5fdaba1b273"]["2bf721bf-3fab-491b-ba04-cba52076a353"]
-          }}
-        escalate_alert_to_case__flag: no_change
-        headers:
-          - name: Content-Type
-            value: application/json
-        manual_status_handling: false
-        proxy_mode: disabled
-        ssl_mtls: disabled
-        ssl_verification: default
-    ui:
-      position:
-        x: 518
-        'y': 841
-      variableInputs:
-        command.parameters.headers:
-          wireDocs:
-            - nodes:
-                - type: text
-                  value: application/json
-        command.parameters.base_url:
-          wireDoc:
-            nodes:
-              - type: context
-                expression:
-                  nodes:
-                    - key: global["01a03e0a-ef44-73c0-b013-dbadd5f4c448"]
-                      type: variable
-        command.parameters.bearer_token:
-          wireDoc:
-            nodes:
-              - type: context
-                expression:
-                  nodes:
-                    - key: secret["01a024b0-50c1-7ad8-add6-485a1c769236"]
-                      type: variable
-        command.parameters.update_alert__alertId:
-          wireDoc:
-            nodes:
-              - type: context
-                expression:
-                  nodes:
-                    - key: steps["5307d63f-c47c-4d31-a739-f5fdaba1b273"]["2bf721bf-3fab-491b-ba04-cba52076a353"]
-                      type: variable
-        command.parameters.escalate_alert_to_case__alertId:
-          wireDoc:
-            nodes:
-              - type: context
-                expression:
-                  nodes:
-                    - key: steps["5307d63f-c47c-4d31-a739-f5fdaba1b273"]["2bf721bf-3fab-491b-ba04-cba52076a353"]
-                      type: variable
   b61ad5d9-f409-4cc4-837c-8d4711326d8c:
     id: b61ad5d9-f409-4cc4-837c-8d4711326d8c
     name: TheHive set critical severity
     type: action
-    on_success: b1d26c8e-c00c-4ad1-bd06-cf153dcc4c2f
+    on_success: 4e464533-059e-45fe-b69b-c23586f1e958
     command:
       command: strangebee.integration.thehive.v1
       version: v1.0.0
       type: strangebee
       parameters:
-        Proxy: disabled
-        Server Verification: default
         action: update_alert
-        authentication: bearer_token
-        base_url: '{{ $global["01a03e0a-ef44-73c0-b013-dbadd5f4c448"] }}'
-        bearer_token: '{{ $secret["01a024b0-50c1-7ad8-add6-485a1c769236"] }}'
+        auth_type: bearer_token
+        base_url: https://thehive.example.com
+        bearer_token: <THEHIVE_API_KEY>
         editor_mode: form
-        mTLS: disabled
         manual_status_handling: false
+        proxy_mode: disabled
+        ssl_mtls: disabled
+        ssl_verification: default
         update_alert__alertId: >-
           {{
           $steps["5307d63f-c47c-4d31-a739-f5fdaba1b273"]["2bf721bf-3fab-491b-ba04-cba52076a353"]
@@ -694,19 +645,13 @@ workflow:
         command.parameters.base_url:
           wireDoc:
             nodes:
-              - type: context
-                expression:
-                  nodes:
-                    - key: global["01a03e0a-ef44-73c0-b013-dbadd5f4c448"]
-                      type: variable
+              - type: text
+                value: https://thehive.example.com
         command.parameters.bearer_token:
           wireDoc:
             nodes:
-              - type: context
-                expression:
-                  nodes:
-                    - key: secret["01a024b0-50c1-7ad8-add6-485a1c769236"]
-                      type: variable
+              - type: text
+                value: <THEHIVE_API_KEY>
         command.parameters.update_alert__alertId:
           wireDoc:
             nodes:
@@ -780,8 +725,7 @@ workflow:
       position:
         x: 400.99999999999994
         'y': 0
-created_by: lucas.burte@strangebee.com
-created: '2026-09-10T15:10:46.045929Z'
-modified_by: lucas.burte@strangebee.com
-modified: '2026-10-05T13:55:54.092435Z'
-revoked: false
+created_by: admin@thehive.local
+created: '2026-10-12T14:22:12.684983Z'
+modified_by: admin@thehive.local
+modified: '2026-10-12T14:55:53.21191Z'

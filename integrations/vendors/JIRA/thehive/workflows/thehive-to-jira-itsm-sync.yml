@@ -1,14 +1,9 @@
 version: v1.0.0
 spec_version: chocolate-v2.0.0
-id: playbook-01a08bd5-2c92-77df-aa88-aea4bb4c57ee
+id: playbook-01a08b80-9d3a-70bc-a24a-bf6eff02c0b8
 name: TheHive to Jira ITSM Sync
-organisation: ~942084232
+description: "Creates a Jira issue mirroring each new TheHive alert, syncs comments both ways for 9 cycles (about 90 seconds), then moves the issue to Done. The sync loop is a ForEach over range(1;10), standing in for a While node, which TheHive Flow does not provide."
 timeout: 24h0m0s
-description: >-
-  Exemple : a chaque nouvelle alerte TheHive (via webhook), cree une issue Jira
-  miroir puis synchronise les commentaires dans les deux sens (avec marqueur
-  anti-boucle) tant que l'alerte n'est pas cloturee. A la cloture, pousse le
-  resume de l'alerte en commentaire final sur l'issue Jira.
 workflow_start: start--0
 workflow:
   40571689-460a-49ac-8651-75dc99eb395e:
@@ -21,53 +16,34 @@ workflow:
       version: v1.0.0
       type: strangebee
       parameters:
-        Proxy: disabled
-        Server Verification: default
+        proxy_mode: disabled
+        ssl_verification: default
         action: add_comment
-        add_comment__body_content: |-
-          {
-              "type": "doc",
-              "version": 1,
-              "content": [
-                {
-                  "type": "paragraph",
-                  "content": [
-                    {
-                      "type": "text",
-                      "text": {{ "[From TheHive] " + $steps["55b8600c-4bbb-44fe-b673-a5dcbb90269f"]["bcd7e0db-ec92-4b76-b964-723be675ef7c"].message | tojson  }}
-                    }
-                  ]
-                }
-              ]
-            }
+        add_comment__body_content: '[From TheHive] {{ $steps["55b8600c-4bbb-44fe-b673-a5dcbb90269f"]["bcd7e0db-ec92-4b76-b964-723be675ef7c"].message }}'
         add_comment__issueIdOrKey: '{{ $steps["b3bc5fb5-305d-437c-9ffb-ee2a4cc6c1b5"].body.id }}'
         add_comment__jsdPublic: no_change
-        authentication: basic_auth
-        base_url: '{{ $global["01a08bf0-d2b0-7362-af4c-d5533136c638"] }}'
-        basic_auth_password: '{{ $secret["01a08bf1-5fe2-7185-b6c5-8ae5a5deed53"] }}'
+        auth_type: basic_auth
+        base_url: 'https://your-domain.atlassian.net'
+        basic_auth_login: email@toreplace
+        basic_auth_password: '<JIRA_API_TOKEN>'
         editor_mode: form
-        mTLS: disabled
+        ssl_mtls: disabled
         manual_status_handling: false
     ui:
       position:
         x: 234
-        'y': 897
-      inputMode:
-        command.parameters.add_comment__body_content: json
+        'y': 849
       variableInputs:
         command.parameters.base_url:
           wireDoc:
             nodes:
-              - type: context
-                expression:
-                  nodes:
-                    - key: global["01a08bf0-d2b0-7362-af4c-d5533136c638"]
-                      type: variable
+              - type: text
+                value: 'https://your-domain.atlassian.net'
         command.parameters.basic_auth_login:
           wireDoc:
             nodes:
               - type: text
-                value: lucas.burte@strangebee.com
+                value: email@toreplace
         command.parameters.update_comment__id:
           wireDoc:
             nodes:
@@ -81,43 +57,20 @@ workflow:
         command.parameters.basic_auth_password:
           wireDoc:
             nodes:
-              - type: context
-                expression:
-                  nodes:
-                    - key: secret["01a08bf1-5fe2-7185-b6c5-8ae5a5deed53"]
-                      type: variable
+              - type: text
+                value: '<JIRA_API_TOKEN>'
         command.parameters.add_comment__body_content:
           wireDoc:
             nodes:
               - type: text
-                value: |-
-                  {
-                      "type": "doc",
-                      "version": 1,
-                      "content": [
-                        {
-                          "type": "paragraph",
-                          "content": [
-                            {
-                              "type": "text",
-                              "text": 
+                value: '[From TheHive] '
               - type: context
                 expression:
                   nodes:
-                    - type: text
-                      value: '"[From TheHive] " + '
                     - key: steps["55b8600c-4bbb-44fe-b673-a5dcbb90269f"]["bcd7e0db-ec92-4b76-b964-723be675ef7c"]
                       type: variable
                     - type: text
-                      value: '.message | tojson '
-              - type: text
-                value: |2-
-
-                            }
-                          ]
-                        }
-                      ]
-                    }
+                      value: .message
         command.parameters.add_comment__issueIdOrKey:
           wireDoc:
             nodes:
@@ -128,40 +81,6 @@ workflow:
                       type: variable
                     - type: text
                       value: .id
-        command.parameters.update_comment__body_content:
-          wireDoc:
-            nodes:
-              - type: text
-                value: |-
-                  {
-                      "type": "doc",
-                      "version": 1,
-                      "content": [
-                        {
-                          "type": "paragraph",
-                          "content": [
-                            {
-                              "type": "text",
-                              "text":
-              - type: context
-                expression:
-                  nodes:
-                    - type: text
-                      value: '"[Synced] " + (['
-                    - key: steps["d2783791-2971-4932-8c0c-7d0dc9a4f04a"]["92405c94-bc64-4d40-8b7f-b833477f367c"]
-                      type: variable
-                    - type: text
-                      value: >-
-                        .body | .. | objects | select(has("text")) | .text] |
-                        join("")) | tojson
-              - type: text
-                value: |2-
-
-                            }
-                          ]
-                        }
-                      ]
-                    }
         command.parameters.update_comment__issueIdOrKey:
           wireDoc:
             nodes:
@@ -181,31 +100,19 @@ workflow:
       version: v1.0.0
       type: strangebee
       parameters:
-        Proxy: disabled
-        Server Verification: default
+        proxy_mode: disabled
+        ssl_verification: default
         action: update_comment
-        authentication: basic_auth
-        base_url: '{{ $global["01a08bf0-d2b0-7362-af4c-d5533136c638"] }}'
-        basic_auth_password: '{{ $secret["01a08bf1-5fe2-7185-b6c5-8ae5a5deed53"] }}'
+        auth_type: basic_auth
+        base_url: 'https://your-domain.atlassian.net'
+        basic_auth_login: email@toreplace
+        basic_auth_password: '<JIRA_API_TOKEN>'
         editor_mode: form
-        mTLS: disabled
+        ssl_mtls: disabled
         manual_status_handling: false
         update_comment__body_content: |-
-          {
-              "type": "doc",
-              "version": 1,
-              "content": [
-                {
-                  "type": "paragraph",
-                  "content": [
-                    {
-                      "type": "text",
-                      "text": {{ "[Synced] " + ([$steps["d2783791-2971-4932-8c0c-7d0dc9a4f04a"]["92405c94-bc64-4d40-8b7f-b833477f367c"].body | .. | objects | select(has("text")) | .text] | join("")) | tojson   }}
-                    }
-                  ]
-                }
-              ]
-            }
+          [Synced]
+          {{ $steps["d2783791-2971-4932-8c0c-7d0dc9a4f04a"]["92405c94-bc64-4d40-8b7f-b833477f367c"].body }}
         update_comment__id: >-
           {{
           $steps["d2783791-2971-4932-8c0c-7d0dc9a4f04a"]["92405c94-bc64-4d40-8b7f-b833477f367c"].id
@@ -215,23 +122,18 @@ workflow:
     ui:
       position:
         x: 0
-        'y': 821
-      inputMode:
-        command.parameters.update_comment__body_content: json
+        'y': 773
       variableInputs:
         command.parameters.base_url:
           wireDoc:
             nodes:
-              - type: context
-                expression:
-                  nodes:
-                    - key: global["01a08bf0-d2b0-7362-af4c-d5533136c638"]
-                      type: variable
+              - type: text
+                value: 'https://your-domain.atlassian.net'
         command.parameters.basic_auth_login:
           wireDoc:
             nodes:
               - type: text
-                value: lucas.burte@strangebee.com
+                value: email@toreplace
         command.parameters.update_comment__id:
           wireDoc:
             nodes:
@@ -245,45 +147,8 @@ workflow:
         command.parameters.basic_auth_password:
           wireDoc:
             nodes:
-              - type: context
-                expression:
-                  nodes:
-                    - key: secret["01a08bf1-5fe2-7185-b6c5-8ae5a5deed53"]
-                      type: variable
-        command.parameters.update_comment__body_content:
-          wireDoc:
-            nodes:
               - type: text
-                value: |-
-                  {
-                      "type": "doc",
-                      "version": 1,
-                      "content": [
-                        {
-                          "type": "paragraph",
-                          "content": [
-                            {
-                              "type": "text",
-                              "text": 
-              - type: context
-                expression:
-                  nodes:
-                    - type: text
-                      value: '"[Synced] " + (['
-                    - key: steps["d2783791-2971-4932-8c0c-7d0dc9a4f04a"]["92405c94-bc64-4d40-8b7f-b833477f367c"]
-                      type: variable
-                    - type: text
-                      value: >-
-                        .body | .. | objects | select(has("text")) | .text] |
-                        join("")) | tojson  
-              - type: text
-                value: |2-
-
-                            }
-                          ]
-                        }
-                      ]
-                    }
+                value: '<JIRA_API_TOKEN>'
         command.parameters.update_comment__issueIdOrKey:
           wireDoc:
             nodes:
@@ -294,6 +159,18 @@ workflow:
                       type: variable
                     - type: text
                       value: .key
+        command.parameters.update_comment__body_content:
+          wireDoc:
+            nodes:
+              - type: text
+                value: "[Synced]\n"
+              - type: context
+                expression:
+                  nodes:
+                    - key: steps["d2783791-2971-4932-8c0c-7d0dc9a4f04a"]["92405c94-bc64-4d40-8b7f-b833477f367c"]
+                      type: variable
+                    - type: text
+                      value: .body
   55b8600c-4bbb-44fe-b673-a5dcbb90269f:
     id: 55b8600c-4bbb-44fe-b673-a5dcbb90269f
     name: For Each TheHive Comments
@@ -312,7 +189,7 @@ workflow:
     ui:
       position:
         x: 234
-        'y': 821
+        'y': 773
       variableInputs:
         foreach.foreach:
           wireDoc:
@@ -348,7 +225,7 @@ workflow:
     ui:
       position:
         x: 117
-        'y': 489
+        'y': 441
   5d90b86c-6832-486c-b8e9-d214ed360c44:
     id: 5d90b86c-6832-486c-b8e9-d214ed360c44
     name: List Jira comments
@@ -359,117 +236,36 @@ workflow:
       version: v1.0.0
       type: strangebee
       parameters:
-        Proxy: disabled
-        Server Verification: default
+        proxy_mode: disabled
+        ssl_verification: default
         action: get_comments
-        authentication: basic_auth
-        base_url: '{{ $global["01a08bf0-d2b0-7362-af4c-d5533136c638"] }}'
-        basic_auth_password: '{{ $secret["01a08bf1-5fe2-7185-b6c5-8ae5a5deed53"] }}'
+        auth_type: basic_auth
+        base_url: 'https://your-domain.atlassian.net'
+        basic_auth_login: email@toreplace
+        basic_auth_password: '<JIRA_API_TOKEN>'
         get_comments__issueIdOrKey: '{{ $steps["b3bc5fb5-305d-437c-9ffb-ee2a4cc6c1b5"].body.key }}'
-        mTLS: disabled
+        ssl_mtls: disabled
         manual_status_handling: false
     ui:
       position:
         x: 117
-        'y': 565
-      inputMode:
-        command.parameters.create_issue__fields: json
+        'y': 517
       variableInputs:
         command.parameters.base_url:
           wireDoc:
             nodes:
-              - type: context
-                expression:
-                  nodes:
-                    - key: global["01a08bf0-d2b0-7362-af4c-d5533136c638"]
-                      type: variable
+              - type: text
+                value: 'https://your-domain.atlassian.net'
         command.parameters.basic_auth_login:
           wireDoc:
             nodes:
               - type: text
-                value: lucas.burte@strangebee.com
+                value: email@toreplace
         command.parameters.basic_auth_password:
           wireDoc:
             nodes:
-              - type: context
-                expression:
-                  nodes:
-                    - key: secret["01a08bf1-5fe2-7185-b6c5-8ae5a5deed53"]
-                      type: variable
-        command.parameters.create_issue__fields:
-          wireDoc:
-            nodes:
               - type: text
-                value: |-
-                  {
-                    "summary": "New TheHive Alert :
-              - type: context
-                expression:
-                  nodes:
-                    - key: steps["97eb0a62-dcd5-4d4a-9785-4e0ad76a4c8d"].body
-                      type: variable
-                    - type: text
-                      value: ._id
-              - type: text
-                value: ' - '
-              - type: context
-                expression:
-                  nodes:
-                    - key: steps["97eb0a62-dcd5-4d4a-9785-4e0ad76a4c8d"].body
-                      type: variable
-                    - type: text
-                      value: .title
-              - type: text
-                value: |-
-                  ",
-                    "project": {
-                      "key": "
-              - type: context
-                expression:
-                  nodes:
-                    - key: steps["e1d9a445-6ea6-4b01-ab09-ccbb08524a8d"]["2ae594c8-4eed-47e0-b301-07479f51b12b"]
-                      type: variable
-              - type: text
-                value: |-
-                  "
-                    },
-                    "issuetype": {
-                      "name": "
-              - type: context
-                expression:
-                  nodes:
-                    - key: steps["e1d9a445-6ea6-4b01-ab09-ccbb08524a8d"]["476856f8-d6b0-4e3b-ad6b-4c62218d6987"]
-                      type: variable
-              - type: text
-                value: |-
-                  "
-                    },
-                    "description": {
-                      "type": "doc",
-                      "version": 1,
-                      "content": [
-                        {
-                          "type": "paragraph",
-                          "content": [
-                            {
-                              "type": "text",
-                              "text":
-              - type: context
-                expression:
-                  nodes:
-                    - key: steps["97eb0a62-dcd5-4d4a-9785-4e0ad76a4c8d"].body
-                      type: variable
-                    - type: text
-                      value: .description | tojson
-              - type: text
-                value: |2-
-
-                            }
-                          ]
-                        }
-                      ]
-                    }
-                  }
+                value: '<JIRA_API_TOKEN>'
         command.parameters.get_comments__issueIdOrKey:
           wireDoc:
             nodes:
@@ -490,117 +286,36 @@ workflow:
       version: v1.0.0
       type: strangebee
       parameters:
-        Proxy: disabled
-        Server Verification: default
+        proxy_mode: disabled
+        ssl_verification: default
         action: get_transitions
-        authentication: basic_auth
-        base_url: '{{ $global["01a08bf0-d2b0-7362-af4c-d5533136c638"] }}'
-        basic_auth_password: '{{ $global["01a08bf0-d2b0-7362-af4c-d5533136c638"] }}'
+        auth_type: basic_auth
+        base_url: 'https://your-domain.atlassian.net'
+        basic_auth_login: email@toreplace
+        basic_auth_password: '<JIRA_API_TOKEN>'
         get_transitions__issueIdOrKey: '{{ $steps["b3bc5fb5-305d-437c-9ffb-ee2a4cc6c1b5"].body.key }}'
-        mTLS: disabled
+        ssl_mtls: disabled
         manual_status_handling: false
     ui:
       position:
         x: 351
-        'y': 489
-      inputMode:
-        command.parameters.create_issue__fields: json
+        'y': 441
       variableInputs:
         command.parameters.base_url:
           wireDoc:
             nodes:
-              - type: context
-                expression:
-                  nodes:
-                    - key: global["01a08bf0-d2b0-7362-af4c-d5533136c638"]
-                      type: variable
+              - type: text
+                value: 'https://your-domain.atlassian.net'
         command.parameters.basic_auth_login:
           wireDoc:
             nodes:
               - type: text
-                value: lucas.burte@strangebee.com
+                value: email@toreplace
         command.parameters.basic_auth_password:
           wireDoc:
             nodes:
-              - type: context
-                expression:
-                  nodes:
-                    - key: global["01a08bf0-d2b0-7362-af4c-d5533136c638"]
-                      type: variable
-        command.parameters.create_issue__fields:
-          wireDoc:
-            nodes:
               - type: text
-                value: |-
-                  {
-                    "summary": "New TheHive Alert :
-              - type: context
-                expression:
-                  nodes:
-                    - key: steps["97eb0a62-dcd5-4d4a-9785-4e0ad76a4c8d"].body
-                      type: variable
-                    - type: text
-                      value: ._id
-              - type: text
-                value: ' - '
-              - type: context
-                expression:
-                  nodes:
-                    - key: steps["97eb0a62-dcd5-4d4a-9785-4e0ad76a4c8d"].body
-                      type: variable
-                    - type: text
-                      value: .title
-              - type: text
-                value: |-
-                  ",
-                    "project": {
-                      "key": "
-              - type: context
-                expression:
-                  nodes:
-                    - key: steps["e1d9a445-6ea6-4b01-ab09-ccbb08524a8d"]["2ae594c8-4eed-47e0-b301-07479f51b12b"]
-                      type: variable
-              - type: text
-                value: |-
-                  "
-                    },
-                    "issuetype": {
-                      "name": "
-              - type: context
-                expression:
-                  nodes:
-                    - key: steps["e1d9a445-6ea6-4b01-ab09-ccbb08524a8d"]["476856f8-d6b0-4e3b-ad6b-4c62218d6987"]
-                      type: variable
-              - type: text
-                value: |-
-                  "
-                    },
-                    "description": {
-                      "type": "doc",
-                      "version": 1,
-                      "content": [
-                        {
-                          "type": "paragraph",
-                          "content": [
-                            {
-                              "type": "text",
-                              "text":
-              - type: context
-                expression:
-                  nodes:
-                    - key: steps["97eb0a62-dcd5-4d4a-9785-4e0ad76a4c8d"].body
-                      type: variable
-                    - type: text
-                      value: .description | tojson
-              - type: text
-                value: |2-
-
-                            }
-                          ]
-                        }
-                      ]
-                    }
-                  }
+                value: '<JIRA_API_TOKEN>'
         command.parameters.get_transitions__issueIdOrKey:
           wireDoc:
             nodes:
@@ -626,7 +341,7 @@ workflow:
     ui:
       position:
         x: 233.99999999999997
-        'y': 385
+        'y': 337
       variableInputs:
         foreach.foreach:
           wireDoc:
@@ -653,36 +368,30 @@ workflow:
       version: v1.0.0
       type: strangebee
       parameters:
-        Proxy: disabled
-        Server Verification: default
+        proxy_mode: disabled
+        ssl_verification: default
         action: get_alert
-        authentication: bearer_token
-        base_url: '{{ $global["01a03e0a-ef44-73c0-b013-dbadd5f4c448"] }}'
-        bearer_token: '{{ $secret["01a024b0-50c1-7ad8-add6-485a1c769236"] }}'
+        auth_type: bearer_token
+        base_url: 'https://thehive.example.com'
+        bearer_token: '<THEHIVE_API_KEY>'
         get_alert__alertId: '{{ $input.payload.body.context._id }}'
-        mTLS: disabled
+        ssl_mtls: disabled
         manual_status_handling: false
     ui:
       position:
         x: 233.99999999999997
-        'y': 233
+        'y': 185
       variableInputs:
         command.parameters.base_url:
           wireDoc:
             nodes:
-              - type: context
-                expression:
-                  nodes:
-                    - key: global["01a03e0a-ef44-73c0-b013-dbadd5f4c448"]
-                      type: variable
+              - type: text
+                value: 'https://thehive.example.com'
         command.parameters.bearer_token:
           wireDoc:
             nodes:
-              - type: context
-                expression:
-                  nodes:
-                    - key: secret["01a024b0-50c1-7ad8-add6-485a1c769236"]
-                      type: variable
+              - type: text
+                value: '<THEHIVE_API_KEY>'
         command.parameters.get_alert__alertId:
           wireDoc:
             nodes:
@@ -702,14 +411,14 @@ workflow:
       version: v1.0.0
       type: strangebee
       parameters:
-        Proxy: disabled
-        Server Verification: default
+        proxy_mode: disabled
+        ssl_verification: default
         action: update_comment
-        authentication: bearer_token
-        base_url: '{{ $global["01a03e0a-ef44-73c0-b013-dbadd5f4c448"] }}'
-        bearer_token: '{{ $secret["01a024b0-50c1-7ad8-add6-485a1c769236"] }}'
+        auth_type: bearer_token
+        base_url: 'https://thehive.example.com'
+        bearer_token: '<THEHIVE_API_KEY>'
         editor_mode: form
-        mTLS: disabled
+        ssl_mtls: disabled
         manual_status_handling: false
         update_comment__commentId: >-
           {{
@@ -722,24 +431,18 @@ workflow:
     ui:
       position:
         x: 234
-        'y': 973
+        'y': 925
       variableInputs:
         command.parameters.base_url:
           wireDoc:
             nodes:
-              - type: context
-                expression:
-                  nodes:
-                    - key: global["01a03e0a-ef44-73c0-b013-dbadd5f4c448"]
-                      type: variable
+              - type: text
+                value: 'https://thehive.example.com'
         command.parameters.bearer_token:
           wireDoc:
             nodes:
-              - type: context
-                expression:
-                  nodes:
-                    - key: secret["01a024b0-50c1-7ad8-add6-485a1c769236"]
-                      type: variable
+              - type: text
+                value: '<THEHIVE_API_KEY>'
         command.parameters.post_query__query:
           wireDoc:
             nodes:
@@ -806,14 +509,14 @@ workflow:
       version: v1.0.0
       type: strangebee
       parameters:
-        Proxy: disabled
-        Server Verification: default
+        proxy_mode: disabled
+        ssl_verification: default
         action: post_query
-        authentication: bearer_token
-        base_url: '{{ $global["01a03e0a-ef44-73c0-b013-dbadd5f4c448"] }}'
-        bearer_token: '{{ $secret["01a024b0-50c1-7ad8-add6-485a1c769236"] }}'
+        auth_type: bearer_token
+        base_url: 'https://thehive.example.com'
+        bearer_token: '<THEHIVE_API_KEY>'
         editor_mode: form
-        mTLS: disabled
+        ssl_mtls: disabled
         manual_status_handling: false
         post_query__query: |-
           [
@@ -828,24 +531,18 @@ workflow:
     ui:
       position:
         x: 234
-        'y': 745
+        'y': 697
       variableInputs:
         command.parameters.base_url:
           wireDoc:
             nodes:
-              - type: context
-                expression:
-                  nodes:
-                    - key: global["01a03e0a-ef44-73c0-b013-dbadd5f4c448"]
-                      type: variable
+              - type: text
+                value: 'https://thehive.example.com'
         command.parameters.bearer_token:
           wireDoc:
             nodes:
-              - type: context
-                expression:
-                  nodes:
-                    - key: secret["01a024b0-50c1-7ad8-add6-485a1c769236"]
-                      type: variable
+              - type: text
+                value: '<THEHIVE_API_KEY>'
         command.parameters.post_query__query:
           wireDoc:
             nodes:
@@ -890,143 +587,82 @@ workflow:
       version: v1.0.0
       type: strangebee
       parameters:
-        Proxy: disabled
-        Server Verification: default
+        proxy_mode: disabled
+        ssl_verification: default
         action: create_issue
-        authentication: basic_auth
-        base_url: '{{ $global["01a08bf0-d2b0-7362-af4c-d5533136c638"] }}'
-        basic_auth_login: lucas.burte@strangebee.com
-        basic_auth_password: '{{ $secret["01a08bf1-5fe2-7185-b6c5-8ae5a5deed53"] }}'
-        create_issue__fields: |-
-          {
-            "summary": "New TheHive Alert : {{ $steps["97eb0a62-dcd5-4d4a-9785-4e0ad76a4c8d"].body._id }} }} - {{ $steps["97eb0a62-dcd5-4d4a-9785-4e0ad76a4c8d"].body.title }}",
-            "project": {
-              "key": "{{ $steps["e1d9a445-6ea6-4b01-ab09-ccbb08524a8d"]["2ae594c8-4eed-47e0-b301-07479f51b12b"] }}"
-            },
-            "issuetype": {
-              "name": "{{ $steps["e1d9a445-6ea6-4b01-ab09-ccbb08524a8d"]["476856f8-d6b0-4e3b-ad6b-4c62218d6987"] }}"
-            },
-            "description": {
-              "type": "doc",
-              "version": 1,
-              "content": [
-                {
-                  "type": "paragraph",
-                  "content": [
-                    {
-                      "type": "text",
-                      "text": {{ $steps["97eb0a62-dcd5-4d4a-9785-4e0ad76a4c8d"].body.description | tojson  }}
-                    }
-                  ]
-                }
-              ]
-            }
-          }
+        auth_type: basic_auth
+        base_url: 'https://your-domain.atlassian.net'
+        basic_auth_login: email@toreplace
+        basic_auth_password: '<JIRA_API_TOKEN>'
+        create_issue__summary: '{{ "New TheHive Alert : " + $steps["97eb0a62-dcd5-4d4a-9785-4e0ad76a4c8d"].body._id + " - " + $steps["97eb0a62-dcd5-4d4a-9785-4e0ad76a4c8d"].body.title }}'
+        create_issue__project_key: '{{ $steps["e1d9a445-6ea6-4b01-ab09-ccbb08524a8d"]["2ae594c8-4eed-47e0-b301-07479f51b12b"] }}'
+        create_issue__issuetype_name: '{{ $steps["e1d9a445-6ea6-4b01-ab09-ccbb08524a8d"]["476856f8-d6b0-4e3b-ad6b-4c62218d6987"] }}'
+        create_issue__description: '{{ $steps["97eb0a62-dcd5-4d4a-9785-4e0ad76a4c8d"].body.description }}'
         editor_mode: form
-        mTLS: disabled
+        ssl_mtls: disabled
         manual_status_handling: false
     ui:
       position:
         x: 233.99999999999997
-        'y': 309
-      inputMode:
-        command.parameters.create_issue__fields: json
+        'y': 261
       variableInputs:
         command.parameters.base_url:
           wireDoc:
             nodes:
-              - type: context
-                expression:
-                  nodes:
-                    - key: global["01a08bf0-d2b0-7362-af4c-d5533136c638"]
-                      type: variable
+              - type: text
+                value: 'https://your-domain.atlassian.net'
         command.parameters.basic_auth_login:
           wireDoc:
             nodes:
               - type: text
-                value: lucas.burte@strangebee.com
+                value: email@toreplace
         command.parameters.basic_auth_password:
           wireDoc:
             nodes:
-              - type: context
-                expression:
-                  nodes:
-                    - key: secret["01a08bf1-5fe2-7185-b6c5-8ae5a5deed53"]
-                      type: variable
-        command.parameters.create_issue__fields:
+              - type: text
+                value: '<JIRA_API_TOKEN>'
+        command.parameters.create_issue__summary:
           wireDoc:
             nodes:
-              - type: text
-                value: |-
-                  {
-                    "summary": "New TheHive Alert : 
-              - type: context
-                expression:
-                  nodes:
-                    - key: steps["97eb0a62-dcd5-4d4a-9785-4e0ad76a4c8d"].body
-                      type: variable
-                    - type: text
-                      value: ._id
-              - type: text
-                value: ' }} - '
-              - type: context
-                expression:
-                  nodes:
-                    - key: steps["97eb0a62-dcd5-4d4a-9785-4e0ad76a4c8d"].body
-                      type: variable
-                    - type: text
-                      value: .title
-              - type: text
-                value: |-
-                  ",
-                    "project": {
-                      "key": "
-              - type: context
-                expression:
-                  nodes:
-                    - key: steps["e1d9a445-6ea6-4b01-ab09-ccbb08524a8d"]["2ae594c8-4eed-47e0-b301-07479f51b12b"]
-                      type: variable
-              - type: text
-                value: |-
-                  "
-                    },
-                    "issuetype": {
-                      "name": "
-              - type: context
-                expression:
-                  nodes:
-                    - key: steps["e1d9a445-6ea6-4b01-ab09-ccbb08524a8d"]["476856f8-d6b0-4e3b-ad6b-4c62218d6987"]
-                      type: variable
-              - type: text
-                value: |-
-                  "
-                    },
-                    "description": {
-                      "type": "doc",
-                      "version": 1,
-                      "content": [
-                        {
-                          "type": "paragraph",
-                          "content": [
-                            {
-                              "type": "text",
-                              "text": 
-              - type: context
-                expression:
-                  nodes:
-                    - key: steps["97eb0a62-dcd5-4d4a-9785-4e0ad76a4c8d"].body
-                      type: variable
-                    - type: text
-                      value: '.description | tojson '
-              - type: text
-                value: |2-
-
-                            }
-                          ]
-                        }
-                      ]
-                    }
-                  }
+            - type: context
+              expression:
+                nodes:
+                - type: text
+                  value: '"New TheHive Alert : " + '
+                - key: steps["97eb0a62-dcd5-4d4a-9785-4e0ad76a4c8d"].body
+                  type: variable
+                - type: text
+                  value: '._id + " - " + '
+                - key: steps["97eb0a62-dcd5-4d4a-9785-4e0ad76a4c8d"].body
+                  type: variable
+                - type: text
+                  value: .title
+        command.parameters.create_issue__project_key:
+          wireDoc:
+            nodes:
+            - type: context
+              expression:
+                nodes:
+                - key: steps["e1d9a445-6ea6-4b01-ab09-ccbb08524a8d"]["2ae594c8-4eed-47e0-b301-07479f51b12b"]
+                  type: variable
+        command.parameters.create_issue__issuetype_name:
+          wireDoc:
+            nodes:
+            - type: context
+              expression:
+                nodes:
+                - key: steps["e1d9a445-6ea6-4b01-ab09-ccbb08524a8d"]["476856f8-d6b0-4e3b-ad6b-4c62218d6987"]
+                  type: variable
+        command.parameters.create_issue__description:
+          wireDoc:
+            nodes:
+            - type: context
+              expression:
+                nodes:
+                - key: steps["97eb0a62-dcd5-4d4a-9785-4e0ad76a4c8d"].body
+                  type: variable
+                - type: text
+                  value: .description
   b6108bab-2bd2-48b7-81b8-a20b0c660518:
     id: b6108bab-2bd2-48b7-81b8-a20b0c660518
     name: Jira close issue
@@ -1036,46 +672,40 @@ workflow:
       version: v1.0.0
       type: strangebee
       parameters:
-        Proxy: disabled
-        Server Verification: default
+        proxy_mode: disabled
+        ssl_verification: default
         action: do_transition
-        authentication: basic_auth
-        base_url: '{{ $global["01a08bf0-d2b0-7362-af4c-d5533136c638"] }}'
-        basic_auth_password: '{{ $secret["01a08bf1-5fe2-7185-b6c5-8ae5a5deed53"] }}'
+        auth_type: basic_auth
+        base_url: 'https://your-domain.atlassian.net'
+        basic_auth_login: email@toreplace
+        basic_auth_password: '<JIRA_API_TOKEN>'
         do_transition__issueIdOrKey: '{{ $steps["b3bc5fb5-305d-437c-9ffb-ee2a4cc6c1b5"].body.key }}'
-        do_transition__transition: >-
-          {"id" : {{
-          $steps["80008f0f-e5b4-4737-8327-a73cb7272549"].body.transitions[] |
-          select(.name == "Done") | .id }}}
+        do_transition__transition_id: >-
+          {{ $steps["80008f0f-e5b4-4737-8327-a73cb7272549"].body.transitions[] |
+          select(.name == "Done") | .id }}
         editor_mode: form
-        mTLS: disabled
+        ssl_mtls: disabled
         manual_status_handling: false
     ui:
       position:
         x: 351
-        'y': 565
+        'y': 517
       variableInputs:
         command.parameters.base_url:
           wireDoc:
             nodes:
-              - type: context
-                expression:
-                  nodes:
-                    - key: global["01a08bf0-d2b0-7362-af4c-d5533136c638"]
-                      type: variable
+              - type: text
+                value: 'https://your-domain.atlassian.net'
         command.parameters.basic_auth_login:
           wireDoc:
             nodes:
               - type: text
-                value: lucas.burte@strangebee.com
+                value: email@toreplace
         command.parameters.basic_auth_password:
           wireDoc:
             nodes:
-              - type: context
-                expression:
-                  nodes:
-                    - key: secret["01a08bf1-5fe2-7185-b6c5-8ae5a5deed53"]
-                      type: variable
+              - type: text
+                value: '<JIRA_API_TOKEN>'
         command.parameters.add_comment__issueIdOrKey:
           wireDoc:
             nodes:
@@ -1086,11 +716,9 @@ workflow:
                       type: variable
                     - type: text
                       value: .key
-        command.parameters.do_transition__transition:
+        command.parameters.do_transition__transition_id:
           wireDoc:
             nodes:
-              - type: text
-                value: '{"id" : '
               - type: context
                 expression:
                   nodes:
@@ -1098,8 +726,6 @@ workflow:
                       type: variable
                     - type: text
                       value: .transitions[] | select(.name == "Done") | .id
-              - type: text
-                value: '}'
         command.parameters.do_transition__issueIdOrKey:
           wireDoc:
             nodes:
@@ -1120,41 +746,33 @@ workflow:
       version: v1.0.0
       type: strangebee
       parameters:
-        Proxy: disabled
-        Server Verification: default
+        proxy_mode: disabled
+        ssl_verification: default
         action: create_comment_in_alert
-        authentication: bearer_token
-        base_url: '{{ $global["01a03e0a-ef44-73c0-b013-dbadd5f4c448"] }}'
-        bearer_token: '{{ $secret["01a024b0-50c1-7ad8-add6-485a1c769236"] }}'
+        auth_type: bearer_token
+        base_url: 'https://thehive.example.com'
+        bearer_token: '<THEHIVE_API_KEY>'
         create_comment_in_alert__alertId: '{{ $steps["97eb0a62-dcd5-4d4a-9785-4e0ad76a4c8d"].body._id }}'
         create_comment_in_alert__message: >-
-          [From Jira] {{
-          [$steps["d2783791-2971-4932-8c0c-7d0dc9a4f04a"]["92405c94-bc64-4d40-8b7f-b833477f367c"].body
-          | .. | objects | select(has("text")) | .text] | join("") }}
+          [From Jira] {{ $steps["d2783791-2971-4932-8c0c-7d0dc9a4f04a"]["92405c94-bc64-4d40-8b7f-b833477f367c"].body }}
         editor_mode: form
-        mTLS: disabled
+        ssl_mtls: disabled
         manual_status_handling: false
     ui:
       position:
         x: 0
-        'y': 745
+        'y': 697
       variableInputs:
         command.parameters.base_url:
           wireDoc:
             nodes:
-              - type: context
-                expression:
-                  nodes:
-                    - key: global["01a03e0a-ef44-73c0-b013-dbadd5f4c448"]
-                      type: variable
+              - type: text
+                value: 'https://thehive.example.com'
         command.parameters.bearer_token:
           wireDoc:
             nodes:
-              - type: context
-                expression:
-                  nodes:
-                    - key: secret["01a024b0-50c1-7ad8-add6-485a1c769236"]
-                      type: variable
+              - type: text
+                value: '<THEHIVE_API_KEY>'
         command.parameters.get_alert__alertId:
           wireDoc:
             nodes:
@@ -1178,19 +796,15 @@ workflow:
         command.parameters.create_comment_in_alert__message:
           wireDoc:
             nodes:
-              - type: text
-                value: '[From Jira] '
-              - type: context
-                expression:
-                  nodes:
-                    - type: text
-                      value: '['
-                    - key: steps["d2783791-2971-4932-8c0c-7d0dc9a4f04a"]["92405c94-bc64-4d40-8b7f-b833477f367c"]
-                      type: variable
-                    - type: text
-                      value: >-
-                        .body | .. | objects | select(has("text")) | .text] |
-                        join("")
+            - type: text
+              value: '[From Jira] '
+            - type: context
+              expression:
+                nodes:
+                - key: steps["d2783791-2971-4932-8c0c-7d0dc9a4f04a"]["92405c94-bc64-4d40-8b7f-b833477f367c"]
+                  type: variable
+                - type: text
+                  value: .body
   d2783791-2971-4932-8c0c-7d0dc9a4f04a:
     id: d2783791-2971-4932-8c0c-7d0dc9a4f04a
     name: ForEach Jira comments
@@ -1199,12 +813,8 @@ workflow:
     foreach:
       foreach: >-
         $steps["5d90b86c-6832-486c-b8e9-d214ed360c44"].body.comments
-
-        | map(select((([.body | .. | objects | select(has("text")) | .text] |
-        join(""))
-            | startswith("[From TheHive]") | not)
-          and (([.body | .. | objects | select(has("text")) | .text] | join(""))
-            | startswith("[Synced]") | not)))
+        | map(select((.body | startswith("[From TheHive]") | not)
+          and (.body | startswith("[Synced]") | not)))
       key_variable: idx
       key_variable_id: 7c946d4f-8435-4ffa-a76b-f9d1e5bec055
       value_variable: item
@@ -1213,7 +823,7 @@ workflow:
     ui:
       position:
         x: 117
-        'y': 641
+        'y': 593
       variableInputs:
         foreach.foreach:
           wireDoc:
@@ -1223,12 +833,8 @@ workflow:
               - type: text
                 value: >-
                   .comments
-
-                  | map(select((([.body | .. | objects | select(has("text")) |
-                  .text] | join(""))
-                      | startswith("[From TheHive]") | not)
-                    and (([.body | .. | objects | select(has("text")) | .text] | join(""))
-                      | startswith("[Synced]") | not)))
+                  | map(select((.body | startswith("[From TheHive]") | not)
+                    and (.body | startswith("[Synced]") | not)))
         foreach.key_variable:
           wireDoc:
             nodes:
@@ -1261,7 +867,7 @@ workflow:
     ui:
       position:
         x: 233.99999999999997
-        'y': 157
+        'y': 109
       variableInputs:
         command.parameters.variables:
           wireDocs:
@@ -1275,8 +881,7 @@ workflow:
       position:
         x: 233.99999999999997
         'y': 0
-created_by: lucas.burte@strangebee.com
-created: '2026-09-10T14:59:58.738516Z'
-modified_by: lucas.burte@strangebee.com
-modified: '2026-09-16T13:41:05.533609Z'
-revoked: false
+created_by: admin@thehive.local
+created: '2026-09-10T13:27:37.018048Z'
+modified_by: admin@thehive.local
+modified: '2026-09-10T13:32:24.903579Z'
