@@ -11,6 +11,7 @@ tags:
 homepage: "https://www.crowdstrike.com"
 visibility: 1
 flow:
+  id: crowdstrike_falcon
   description: "Investigate and respond on CrowdStrike-protected endpoints: alerts, hosts, IOCs, sandbox and vulnerabilities."
   examples:
     - "Contain a host automatically when a critical case is opened in TheHive"

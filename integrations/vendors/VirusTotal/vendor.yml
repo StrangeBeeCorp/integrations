@@ -12,6 +12,7 @@ tags:
 homepage: "https://www.virustotal.com"
 visibility: 3
 flow:
+  id: virus_total
   description: "Get VirusTotal reputation reports and submit files and URLs for scanning."
   examples:
     - "Check the reputation of a hash, URL, domain or IP found in an alert"

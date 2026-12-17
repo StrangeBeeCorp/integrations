@@ -10,6 +10,7 @@ tags:
 homepage: "https://www.servicenow.com"
 visibility: 100
 flow:
+  id: service_now
   description: "Connect SOC workflows with ServiceNow incidents, change requests, CMDB and any custom table."
   examples:
     - "Open a ServiceNow incident for the IT team when a remediation is needed"

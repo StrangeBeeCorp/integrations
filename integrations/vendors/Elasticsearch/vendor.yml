@@ -10,6 +10,7 @@ tags:
   - threat-hunting
 homepage: "https://www.elastic.co"
 flow:
+  id: elastic
   description: "Query Elasticsearch data and read Elastic Security detection alerts."
   examples:
     - "Pull Elastic detection alerts and create TheHive alerts"

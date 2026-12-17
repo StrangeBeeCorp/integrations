@@ -12,6 +12,7 @@ homepage: "https://learn.microsoft.com/en-us/graph/api/resources/security-api-ov
 visibility: 5
 displayOnWebsite: false
 flow:
+  id: microsoft_defender_graph
   description: "Manage Microsoft Defender XDR alerts and incidents through the unified Graph Security API."
   examples:
     - "Pull new Defender XDR incidents on a schedule and create TheHive alerts"

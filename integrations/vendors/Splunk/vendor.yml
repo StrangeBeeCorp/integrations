@@ -11,6 +11,7 @@ tags:
 homepage: "https://www.splunk.com"
 visibility: 2
 flow:
+  id: splunk
   description: "Search Splunk data, read fired alerts, and update Splunk Enterprise Security findings."
   examples:
     - "Run an SPL query to find every host that contacted a suspicious domain"

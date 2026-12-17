@@ -5,6 +5,7 @@ category: SIEM & Analytics
 homepage: "https://azure.microsoft.com/products/microsoft-sentinel"
 visibility: 5
 flow:
+  id: microsoft_sentinel
   description: "Manage Microsoft Sentinel incidents and maintain Sentinel watchlists."
   examples:
     - "Import Sentinel incidents with their entities as TheHive alerts and observables"

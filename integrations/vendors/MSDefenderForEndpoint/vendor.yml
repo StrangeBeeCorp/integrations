@@ -12,6 +12,7 @@ tags:
 homepage: "https://www.microsoft.com/security/business/endpoint-security/microsoft-defender-endpoint"
 visibility: 4
 flow:
+  id: microsoft_defender_endpoint
   description: "Respond on Windows, macOS and Linux endpoints managed by Defender for Endpoint."
   examples:
     - "Isolate a compromised machine and poll the action until it completes"

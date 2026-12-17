@@ -5,6 +5,7 @@ category: EDR
 homepage: "https://www.harfanglab.io"
 visibility: 100
 flow:
+  id: harfanglab
   description: "Investigate and respond on HarfangLab-protected endpoints, including telemetry hunting and remote jobs."
   examples:
     - "Isolate an endpoint and launch a forensic collection job"
