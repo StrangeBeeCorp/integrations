@@ -20,6 +20,7 @@
   "useCases": [],
   "notifier": false,
   "flow": {
+    "id": "virus_total",
     "description": "Get VirusTotal reputation reports and submit files and URLs for scanning.",
     "examples": [
       "Check the reputation of a hash, URL, domain or IP found in an alert",
@@ -39,6 +40,36 @@
   "vendor_internal_page_content_url": "https://raw.githubusercontent.com/StrangeBeeCorp/integrations/refs/heads/main/.generated/docs/vendors/VirusTotal/overview.md",
   "integrations": {
     "analyzers": [
+      {
+        "name": "VirusTotal Rescan",
+        "version": "3.1",
+        "author": "CERT-LDO",
+        "license": "AGPL-V3",
+        "description": "Use VirusTotal to run new analysis on hash.",
+        "dataTypes": [
+          "hash"
+        ],
+        "file": ".upstream/cortex/analyzers/VirusTotal/VirusTotal_Rescan.json",
+        "url": "https://raw.githubusercontent.com/StrangeBeeCorp/integrations/refs/heads/main/.upstream/cortex/analyzers/VirusTotal/VirusTotal_Rescan.json",
+        "github_url": "https://github.com/StrangeBeeCorp/integrations/blob/main/.upstream/cortex/analyzers/VirusTotal/VirusTotal_Rescan.json",
+        "upstream_url": "https://github.com/TheHive-Project/Cortex-Analyzers/blob/master/analyzers/VirusTotal",
+        "integration_type": null
+      },
+      {
+        "name": "VirusTotal DownloadSample",
+        "version": "3.1",
+        "author": "LDO-CERT",
+        "license": "AGPL-V3",
+        "description": "Use VirusTotal to download the original file for an hash.",
+        "dataTypes": [
+          "hash"
+        ],
+        "file": ".upstream/cortex/analyzers/VirusTotal/VirusTotal_DownloadSample.json",
+        "url": "https://raw.githubusercontent.com/StrangeBeeCorp/integrations/refs/heads/main/.upstream/cortex/analyzers/VirusTotal/VirusTotal_DownloadSample.json",
+        "github_url": "https://github.com/StrangeBeeCorp/integrations/blob/main/.upstream/cortex/analyzers/VirusTotal/VirusTotal_DownloadSample.json",
+        "upstream_url": "https://github.com/TheHive-Project/Cortex-Analyzers/blob/master/analyzers/VirusTotal",
+        "integration_type": null
+      },
       {
         "name": "VirusTotal GetReport",
         "version": "3.1",
@@ -72,36 +103,6 @@
         "file": ".upstream/cortex/analyzers/VirusTotal/VirusTotal_Scan.json",
         "url": "https://raw.githubusercontent.com/StrangeBeeCorp/integrations/refs/heads/main/.upstream/cortex/analyzers/VirusTotal/VirusTotal_Scan.json",
         "github_url": "https://github.com/StrangeBeeCorp/integrations/blob/main/.upstream/cortex/analyzers/VirusTotal/VirusTotal_Scan.json",
-        "upstream_url": "https://github.com/TheHive-Project/Cortex-Analyzers/blob/master/analyzers/VirusTotal",
-        "integration_type": null
-      },
-      {
-        "name": "VirusTotal DownloadSample",
-        "version": "3.1",
-        "author": "LDO-CERT",
-        "license": "AGPL-V3",
-        "description": "Use VirusTotal to download the original file for an hash.",
-        "dataTypes": [
-          "hash"
-        ],
-        "file": ".upstream/cortex/analyzers/VirusTotal/VirusTotal_DownloadSample.json",
-        "url": "https://raw.githubusercontent.com/StrangeBeeCorp/integrations/refs/heads/main/.upstream/cortex/analyzers/VirusTotal/VirusTotal_DownloadSample.json",
-        "github_url": "https://github.com/StrangeBeeCorp/integrations/blob/main/.upstream/cortex/analyzers/VirusTotal/VirusTotal_DownloadSample.json",
-        "upstream_url": "https://github.com/TheHive-Project/Cortex-Analyzers/blob/master/analyzers/VirusTotal",
-        "integration_type": null
-      },
-      {
-        "name": "VirusTotal Rescan",
-        "version": "3.1",
-        "author": "CERT-LDO",
-        "license": "AGPL-V3",
-        "description": "Use VirusTotal to run new analysis on hash.",
-        "dataTypes": [
-          "hash"
-        ],
-        "file": ".upstream/cortex/analyzers/VirusTotal/VirusTotal_Rescan.json",
-        "url": "https://raw.githubusercontent.com/StrangeBeeCorp/integrations/refs/heads/main/.upstream/cortex/analyzers/VirusTotal/VirusTotal_Rescan.json",
-        "github_url": "https://github.com/StrangeBeeCorp/integrations/blob/main/.upstream/cortex/analyzers/VirusTotal/VirusTotal_Rescan.json",
         "upstream_url": "https://github.com/TheHive-Project/Cortex-Analyzers/blob/master/analyzers/VirusTotal",
         "integration_type": null
       }

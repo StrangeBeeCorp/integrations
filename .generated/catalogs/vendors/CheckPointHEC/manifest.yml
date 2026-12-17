@@ -27,20 +27,6 @@ free_subscription: false
 vendor_internal_page_content_url: https://raw.githubusercontent.com/StrangeBeeCorp/integrations/refs/heads/main/.generated/docs/vendors/CheckPointHEC/overview.md
 integrations:
   analyzers:
-  - name: CheckPointHEC SearchBySenderIP
-    version: '1.0'
-    author: Fabien Bloume, StrangeBee
-    license: AGPL-V3
-    description: Search for all emails from a sender IP in Check Point Harmony Email & Collaboration. Accepts an IP observable
-      or an .eml file (sender IP is extracted from Received headers, with forwarded email support).
-    dataTypes:
-    - ip
-    - file
-    file: .upstream/cortex/analyzers/CheckPointHEC/CheckPointHEC_SearchBySenderIP.json
-    url: https://raw.githubusercontent.com/StrangeBeeCorp/integrations/refs/heads/main/.upstream/cortex/analyzers/CheckPointHEC/CheckPointHEC_SearchBySenderIP.json
-    github_url: https://github.com/StrangeBeeCorp/integrations/blob/main/.upstream/cortex/analyzers/CheckPointHEC/CheckPointHEC_SearchBySenderIP.json
-    upstream_url: https://github.com/TheHive-Project/Cortex-Analyzers/blob/master/analyzers/CheckPointHEC
-    integration_type: null
   - name: CheckPointHEC SearchBySender
     version: '1.0'
     author: Fabien Bloume, StrangeBee
@@ -53,6 +39,20 @@ integrations:
     file: .upstream/cortex/analyzers/CheckPointHEC/CheckPointHEC_SearchBySender.json
     url: https://raw.githubusercontent.com/StrangeBeeCorp/integrations/refs/heads/main/.upstream/cortex/analyzers/CheckPointHEC/CheckPointHEC_SearchBySender.json
     github_url: https://github.com/StrangeBeeCorp/integrations/blob/main/.upstream/cortex/analyzers/CheckPointHEC/CheckPointHEC_SearchBySender.json
+    upstream_url: https://github.com/TheHive-Project/Cortex-Analyzers/blob/master/analyzers/CheckPointHEC
+    integration_type: null
+  - name: CheckPointHEC SearchByDomain
+    version: '1.0'
+    author: Fabien Bloume, StrangeBee
+    license: AGPL-V3
+    description: Search for all emails from a sender domain in Check Point Harmony Email & Collaboration. Accepts a domain
+      observable or an .eml file (sender domain is extracted automatically, with forwarded email support).
+    dataTypes:
+    - domain
+    - file
+    file: .upstream/cortex/analyzers/CheckPointHEC/CheckPointHEC_SearchByDomain.json
+    url: https://raw.githubusercontent.com/StrangeBeeCorp/integrations/refs/heads/main/.upstream/cortex/analyzers/CheckPointHEC/CheckPointHEC_SearchByDomain.json
+    github_url: https://github.com/StrangeBeeCorp/integrations/blob/main/.upstream/cortex/analyzers/CheckPointHEC/CheckPointHEC_SearchByDomain.json
     upstream_url: https://github.com/TheHive-Project/Cortex-Analyzers/blob/master/analyzers/CheckPointHEC
     integration_type: null
   - name: CheckPointHEC SearchByURL
@@ -68,18 +68,18 @@ integrations:
     github_url: https://github.com/StrangeBeeCorp/integrations/blob/main/.upstream/cortex/analyzers/CheckPointHEC/CheckPointHEC_SearchByURL.json
     upstream_url: https://github.com/TheHive-Project/Cortex-Analyzers/blob/master/analyzers/CheckPointHEC
     integration_type: null
-  - name: CheckPointHEC SearchByDomain
+  - name: CheckPointHEC SearchBySenderIP
     version: '1.0'
     author: Fabien Bloume, StrangeBee
     license: AGPL-V3
-    description: Search for all emails from a sender domain in Check Point Harmony Email & Collaboration. Accepts a domain
-      observable or an .eml file (sender domain is extracted automatically, with forwarded email support).
+    description: Search for all emails from a sender IP in Check Point Harmony Email & Collaboration. Accepts an IP observable
+      or an .eml file (sender IP is extracted from Received headers, with forwarded email support).
     dataTypes:
-    - domain
+    - ip
     - file
-    file: .upstream/cortex/analyzers/CheckPointHEC/CheckPointHEC_SearchByDomain.json
-    url: https://raw.githubusercontent.com/StrangeBeeCorp/integrations/refs/heads/main/.upstream/cortex/analyzers/CheckPointHEC/CheckPointHEC_SearchByDomain.json
-    github_url: https://github.com/StrangeBeeCorp/integrations/blob/main/.upstream/cortex/analyzers/CheckPointHEC/CheckPointHEC_SearchByDomain.json
+    file: .upstream/cortex/analyzers/CheckPointHEC/CheckPointHEC_SearchBySenderIP.json
+    url: https://raw.githubusercontent.com/StrangeBeeCorp/integrations/refs/heads/main/.upstream/cortex/analyzers/CheckPointHEC/CheckPointHEC_SearchBySenderIP.json
+    github_url: https://github.com/StrangeBeeCorp/integrations/blob/main/.upstream/cortex/analyzers/CheckPointHEC/CheckPointHEC_SearchBySenderIP.json
     upstream_url: https://github.com/TheHive-Project/Cortex-Analyzers/blob/master/analyzers/CheckPointHEC
     integration_type: null
   - name: CheckPointHEC SearchEmail

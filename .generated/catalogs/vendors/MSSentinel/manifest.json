@@ -13,6 +13,7 @@
   "useCases": [],
   "notifier": false,
   "flow": {
+    "id": "microsoft_sentinel",
     "description": "Manage Microsoft Sentinel incidents and maintain Sentinel watchlists.",
     "examples": [
       "Import Sentinel incidents with their entities as TheHive alerts and observables",

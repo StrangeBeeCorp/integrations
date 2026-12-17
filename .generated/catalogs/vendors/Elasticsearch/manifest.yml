@@ -21,6 +21,7 @@ logo:
 useCases: []
 notifier: false
 flow:
+  id: elastic
   description: Query Elasticsearch data and read Elastic Security detection alerts.
   examples:
   - Pull Elastic detection alerts and create TheHive alerts
