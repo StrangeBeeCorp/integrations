@@ -25,6 +25,10 @@ on:
         required: false
         type: string
 
+# Read-only by default: the job below asks for the one write permission it needs
+permissions:
+  contents: read
+
 # Prevent concurrent runs to avoid conflicts
 concurrency:
   group: sync-and-generate-${{ github.ref }}
@@ -57,12 +61,12 @@ jobs:
           echo "### Vendor Metadata Validation" >> $GITHUB_STEP_SUMMARY
           echo "" >> $GITHUB_STEP_SUMMARY
 
-          # Run validation and capture output
+          # Run validation and capture output (reported in the summary, does not stop the run)
+          set -o pipefail
           if python scripts/validate-vendor-metadata.py --strict 2>&1 | tee validation_output.txt; then
             echo "✅ All vendor.yml files are valid" >> $GITHUB_STEP_SUMMARY
           else
-            echo "❌ Validation failed - check details below" >> $GITHUB_STEP_SUMMARY
-            exit 1
+            echo "⚠️ Some vendor.yml files are invalid - see the log of this step" >> $GITHUB_STEP_SUMMARY
           fi
 
           # Count missing vendor.yml files
@@ -82,11 +86,24 @@ jobs:
           repository: TheHive-Project/Cortex-Analyzers
           path: upstream-cortex-analyzers
           fetch-depth: 1
+          persist-credentials: false
 
       - name: Sync Cortex analyzer and responder configs
+        env:
+          INCLUDE_VENDORS: ${{ inputs.vendors }}
+          EXCLUDE_VENDORS: ${{ inputs.exclude_vendors }}
         run: |
           set -o pipefail
           shopt -s nullglob
+
+          # Upstream names are used only when they are plain names, and files only when they are
+          # regular files.
+          is_safe_name() {
+            [[ "$1" =~ ^[A-Za-z0-9][A-Za-z0-9._-]*$ ]]
+          }
+          is_regular_file() {
+            [ -f "$1" ] && [ ! -L "$1" ]
+          }
 
           # Global tracking variables
           total_added=0
@@ -155,7 +172,7 @@ jobs:
 
               # Pattern 1: logo.*
               for ext in "${formats[@]}"; do
-                if [ -f "$upstream_vendor_dir/logo.$ext" ]; then
+                if is_regular_file "$upstream_vendor_dir/logo.$ext"; then
                   local upstream_logo="$upstream_vendor_dir/logo.$ext"
                   local local_logo="$local_docs_dir/logo.$ext"
 
@@ -172,7 +189,7 @@ jobs:
               # Pattern 2: icon.*
               if ! $logo_found; then
                 for ext in "${formats[@]}"; do
-                  if [ -f "$upstream_vendor_dir/icon.$ext" ]; then
+                  if is_regular_file "$upstream_vendor_dir/icon.$ext"; then
                     local upstream_icon="$upstream_vendor_dir/icon.$ext"
                     local local_logo="$local_docs_dir/icon.$ext"
 
@@ -190,7 +207,7 @@ jobs:
               # Pattern 3: [vendorname].* (exact match)
               if ! $logo_found; then
                 for ext in "${formats[@]}"; do
-                  if [ -f "$upstream_vendor_dir/$vendor.$ext" ]; then
+                  if is_regular_file "$upstream_vendor_dir/$vendor.$ext"; then
                     local upstream_vendor_logo="$upstream_vendor_dir/$vendor.$ext"
                     local local_logo="$local_docs_dir/logo.$ext"
 
@@ -209,7 +226,7 @@ jobs:
               if ! $logo_found; then
                 local vendor_lower=$(echo "$vendor" | tr '[:upper:]' '[:lower:]')
                 for ext in "${formats[@]}"; do
-                  if [ -f "$upstream_vendor_dir/$vendor_lower.$ext" ]; then
+                  if is_regular_file "$upstream_vendor_dir/$vendor_lower.$ext"; then
                     local upstream_vendor_logo="$upstream_vendor_dir/$vendor_lower.$ext"
                     local local_logo="$local_docs_dir/logo.$ext"
 
@@ -272,8 +289,12 @@ jobs:
 
             # Copy upstream files and track changes
             for upstream_file in "$upstream_dir"/*.json; do
+              filename=$(basename "$upstream_file")
+              if ! is_safe_name "$filename" || ! is_regular_file "$upstream_file"; then
+                echo "⚠️ **Skipped (unsafe name or not a regular file):** $type/$vendor" >> $GITHUB_STEP_SUMMARY
+                continue
+              fi
               if [ -f "$upstream_file" ]; then
-                filename=$(basename "$upstream_file")
                 local_file="$local_dir/$filename"
 
                 local change_type=""
@@ -315,7 +336,7 @@ jobs:
                 fi
 
                 # Validate JSON
-                if ! python -c "import json; json.load(open('$local_file'))" 2>/dev/null; then
+                if ! python -c "import json, sys; json.load(open(sys.argv[1], encoding='utf-8'))" "$local_file" 2>/dev/null; then
                   changes_detail+="  - ❌ **Invalid JSON:** \`$filename\`"$'\n'
                   invalid=$((invalid + 1))
                   total_invalid=$((total_invalid + 1))
@@ -349,9 +370,7 @@ jobs:
           # MAIN SCRIPT
           # ============================================================================
 
-          # Get workflow inputs
-          INCLUDE_VENDORS="${{ inputs.vendors }}"
-          EXCLUDE_VENDORS="${{ inputs.exclude_vendors }}"
+          # Workflow inputs arrive as INCLUDE_VENDORS and EXCLUDE_VENDORS (see env above)
 
           # Discover all vendors from upstream repository
           VENDORS=()
@@ -359,8 +378,12 @@ jobs:
           # Collect vendors from analyzers directory
           if [ -d "upstream-cortex-analyzers/analyzers" ]; then
             for vendor_dir in upstream-cortex-analyzers/analyzers/*/; do
-              if [ -d "$vendor_dir" ]; then
+              if [ -d "$vendor_dir" ] && [ ! -L "${vendor_dir%/}" ]; then
                 vendor=$(basename "$vendor_dir")
+                if ! is_safe_name "$vendor"; then
+                  echo "⚠️ **Skipped vendor with an unsafe name** in analyzers" >> $GITHUB_STEP_SUMMARY
+                  continue
+                fi
                 if [[ ! " ${VENDORS[@]} " =~ " ${vendor} " ]]; then
                   VENDORS+=("$vendor")
                 fi
@@ -371,8 +394,12 @@ jobs:
           # Collect vendors from responders directory
           if [ -d "upstream-cortex-analyzers/responders" ]; then
             for vendor_dir in upstream-cortex-analyzers/responders/*/; do
-              if [ -d "$vendor_dir" ]; then
+              if [ -d "$vendor_dir" ] && [ ! -L "${vendor_dir%/}" ]; then
                 vendor=$(basename "$vendor_dir")
+                if ! is_safe_name "$vendor"; then
+                  echo "⚠️ **Skipped vendor with an unsafe name** in responders" >> $GITHUB_STEP_SUMMARY
+                  continue
+                fi
                 if [[ ! " ${VENDORS[@]} " =~ " ${vendor} " ]]; then
                   VENDORS+=("$vendor")
                 fi
@@ -496,26 +523,36 @@ jobs:
       - name: Generate documentation
         run: python scripts/generate-docs.py
 
-      - name: Validate generated files
+      # Nothing is committed when this fails
+      - name: Validate content and generated files
         run: |
-          errors=0
-          for f in $(find .generated -name '*.json' -type f); do
-            if ! python -c "import json; json.load(open('$f'))" 2>/dev/null; then
-              echo "::error::Invalid JSON: $f"
-              errors=$((errors + 1))
-            fi
-          done
-          for f in $(find .generated -name '*.yml' -o -name '*.yaml' -type f); do
-            if ! python -c "import yaml; yaml.safe_load(open('$f'))" 2>/dev/null; then
-              echo "::error::Invalid YAML: $f"
-              errors=$((errors + 1))
-            fi
-          done
-          if [ $errors -gt 0 ]; then
-            echo "::error::$errors invalid file(s) found"
+          set -o pipefail
+          echo "### Content validation" >> $GITHUB_STEP_SUMMARY
+          echo "" >> $GITHUB_STEP_SUMMARY
+          if python scripts/validate-content.py 2>&1 | tee content_validation.txt; then
+            echo "✅ $(tail -n 1 content_validation.txt)" >> $GITHUB_STEP_SUMMARY
+            rm -f content_validation.txt
+          else
+            echo "❌ $(tail -n 1 content_validation.txt)" >> $GITHUB_STEP_SUMMARY
+            echo "" >> $GITHUB_STEP_SUMMARY
+            echo '```' >> $GITHUB_STEP_SUMMARY
+            grep '^error:' content_validation.txt | head -n 50 >> $GITHUB_STEP_SUMMARY
+            echo '```' >> $GITHUB_STEP_SUMMARY
+            rm -f content_validation.txt
             exit 1
           fi
-          echo "All generated JSON/YAML files are valid"
+
+      # Nightly only, never blocks the run
+      - name: Check external links
+        if: github.event_name == 'schedule'
+        continue-on-error: true
+        run: |
+          echo "### External links" >> $GITHUB_STEP_SUMMARY
+          echo "" >> $GITHUB_STEP_SUMMARY
+          echo '```' >> $GITHUB_STEP_SUMMARY
+          python scripts/validate-content.py --online --max-warnings 200 2>&1 \
+            | grep -E 'does not answer|error\(s\)' >> $GITHUB_STEP_SUMMARY || true
+          echo '```' >> $GITHUB_STEP_SUMMARY
 
       - name: Check for changes
         id: git-check
@@ -534,6 +571,8 @@ jobs:
 
       - name: Commit and push if changed
         if: steps.git-check.outputs.changed == 'true'
+        env:
+          BRANCH: ${{ github.ref_name }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
@@ -546,10 +585,10 @@ jobs:
           - Regenerated documentation"
 
           # Pull with rebase, automatically resolving conflicts by preferring our generated files
-          git pull --rebase --strategy-option=ours origin ${{ github.ref_name }} || {
+          git pull --rebase --strategy-option=ours origin "$BRANCH" || {
             echo "Rebase failed, regenerating catalogs and docs after pulling..."
             git rebase --abort
-            git pull --no-rebase --strategy=recursive --strategy-option=theirs origin ${{ github.ref_name }}
+            git pull --no-rebase --strategy=recursive --strategy-option=theirs origin "$BRANCH"
             python scripts/generate-catalogs.py
             python scripts/generate-docs.py
             git add .generated/

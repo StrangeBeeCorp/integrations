@@ -561,6 +561,11 @@ def main():
         manifest = generate_vendor_manifest(vendor)
         if manifest['stats']['total'] == 0:
             print(f"    Skipping {vendor}: no content (0 analyzers, responders, functions, external integrations, workflows, notifier or flow)")
+            # A vendor that lost all its content keeps its folder: its old catalog must not stay behind
+            stale_catalog = vendors_catalogs_path / vendor
+            if stale_catalog.is_dir():
+                print(f"    Removing stale catalog: {vendor}")
+                shutil.rmtree(stale_catalog)
             continue
         all_manifests[vendor] = manifest
 
