@@ -42,13 +42,13 @@
       "file_url": "https://raw.githubusercontent.com/StrangeBeeCorp/integrations/refs/heads/main/integrations/vendors/EmlParser/thehive/workflows/suspicious-email-campaign-detection.yml",
       "github_url": "https://github.com/StrangeBeeCorp/integrations/blob/main/integrations/vendors/EmlParser/thehive/workflows/suspicious-email-campaign-detection.yml",
       "version": "v1.0.0",
-      "steps": 19,
+      "steps": 22,
       "flow_integrations": [
         "thehive"
       ],
       "requires": {
-        "secrets": 1,
-        "globals": 1
+        "secrets": 0,
+        "globals": 0
       },
       "vendor": "EmlParser",
       "vendor_id": "EmlParser",

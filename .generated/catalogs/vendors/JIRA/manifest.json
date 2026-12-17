@@ -60,8 +60,8 @@
         "thehive"
       ],
       "requires": {
-        "secrets": 2,
-        "globals": 2
+        "secrets": 0,
+        "globals": 0
       },
       "vendor": "Jira Cloud",
       "vendor_id": "JIRA",

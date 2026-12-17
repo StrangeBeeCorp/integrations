@@ -195,6 +195,12 @@
     ],
     "nodes": [
       {
+        "name": "message",
+        "label": "Message",
+        "integration": null,
+        "icon": null
+      },
+      {
         "name": "slack",
         "label": "Slack",
         "integration": "Slack",

@@ -19,7 +19,7 @@ Automatically analyzes command-line activity in TheHive alerts to extract indica
 - **Use cases:** Investigation & analysis
 - **Steps:** 15
 - **Flow integrations used:** thehive
-- **To set up after import:** 1 secret(s), 1 global variable(s)
+- **To set up after import:** 0 secret(s), 0 global variable(s)
 - **Links:** [Workflow page](https://strangebee.com/workflow/command-line-analysis/) | [Code on GitHub](https://github.com/StrangeBeeCorp/integrations/blob/main/integrations/generic/thehive/workflows/command-line-analysis.yml) | [Raw file](https://raw.githubusercontent.com/StrangeBeeCorp/integrations/refs/heads/main/integrations/generic/thehive/workflows/command-line-analysis.yml)
 
 ## Vendor-Specific Workflows
@@ -35,7 +35,7 @@ Automatically retrieves vulnerability information from the CIRCL CVE database fo
 - **Use cases:** Vulnerability management
 - **Steps:** 8
 - **Flow integrations used:** thehive
-- **To set up after import:** 1 secret(s), 1 global variable(s)
+- **To set up after import:** 0 secret(s), 0 global variable(s)
 - **Links:** [Workflow page](https://strangebee.com/workflow/cve-monitoring-with-circl/) | [Code on GitHub](https://github.com/StrangeBeeCorp/integrations/blob/main/integrations/vendors/CIRCLVulnerabilityLookup/thehive/workflows/cve-monitoring-with-circl.yml) | [Raw file](https://raw.githubusercontent.com/StrangeBeeCorp/integrations/refs/heads/main/integrations/vendors/CIRCLVulnerabilityLookup/thehive/workflows/cve-monitoring-with-circl.yml)
 
 ### EmlParser
@@ -47,9 +47,9 @@ Automatically processes suspicious email alerts, extracts key email details and 
 - **Maintained by:** StrangeBee
 - **Author:** [StrangeBee](https://strangebee.com)
 - **Use cases:** Phishing & email analysis, Alert triage
-- **Steps:** 19
+- **Steps:** 22
 - **Flow integrations used:** thehive
-- **To set up after import:** 1 secret(s), 1 global variable(s)
+- **To set up after import:** 0 secret(s), 0 global variable(s)
 - **Links:** [Workflow page](https://strangebee.com/workflow/suspicious-email-campaign-detection/) | [Code on GitHub](https://github.com/StrangeBeeCorp/integrations/blob/main/integrations/vendors/EmlParser/thehive/workflows/suspicious-email-campaign-detection.yml) | [Raw file](https://raw.githubusercontent.com/StrangeBeeCorp/integrations/refs/heads/main/integrations/vendors/EmlParser/thehive/workflows/suspicious-email-campaign-detection.yml)
 
 ### Jira Cloud
@@ -63,7 +63,7 @@ Automatically creates Jira issues from new TheHive alerts and synchronizes comme
 - **Use cases:** Ticketing & ITSM
 - **Steps:** 15
 - **Flow integrations used:** jira, thehive
-- **To set up after import:** 2 secret(s), 2 global variable(s)
+- **To set up after import:** 0 secret(s), 0 global variable(s)
 - **Links:** [Workflow page](https://strangebee.com/workflow/thehive-to-jira-itsm-sync/) | [Code on GitHub](https://github.com/StrangeBeeCorp/integrations/blob/main/integrations/vendors/JIRA/thehive/workflows/thehive-to-jira-itsm-sync.yml) | [Raw file](https://raw.githubusercontent.com/StrangeBeeCorp/integrations/refs/heads/main/integrations/vendors/JIRA/thehive/workflows/thehive-to-jira-itsm-sync.yml)
 
 ### Recorded Future
@@ -77,7 +77,7 @@ Automatically processes Elasticsearch security alerts in TheHive and enriches IP
 - **Use cases:** Alert triage, Threat intelligence enrichment
 - **Steps:** 14
 - **Flow integrations used:** recorded_future, thehive
-- **To set up after import:** 2 secret(s), 1 global variable(s)
+- **To set up after import:** 0 secret(s), 0 global variable(s)
 - **Links:** [Workflow page](https://strangebee.com/workflow/alert-triage-with-recorded-future/) | [Code on GitHub](https://github.com/StrangeBeeCorp/integrations/blob/main/integrations/vendors/RecordedFuture/thehive/workflows/alert-triage-with-recorded-future.yml) | [Raw file](https://raw.githubusercontent.com/StrangeBeeCorp/integrations/refs/heads/main/integrations/vendors/RecordedFuture/thehive/workflows/alert-triage-with-recorded-future.yml)
 
 ### Slack
@@ -89,9 +89,9 @@ TheHive Flow's Slack Alert Manager workflow automates alert monitoring and respo
 - **Maintained by:** StrangeBee
 - **Author:** [StrangeBee](https://strangebee.com)
 - **Use cases:** Alert triage, Notification & collaboration
-- **Steps:** 19
+- **Steps:** 23
 - **Flow integrations used:** slack, thehive
-- **To set up after import:** 3 secret(s), 1 global variable(s)
+- **To set up after import:** 0 secret(s), 0 global variable(s)
 - **Links:** [Workflow page](https://strangebee.com/workflow/slack-alert-manager-workflow/) | [Code on GitHub](https://github.com/StrangeBeeCorp/integrations/blob/main/integrations/vendors/Slack/thehive/workflows/slack-alert-manager-workflow.yml) | [Raw file](https://raw.githubusercontent.com/StrangeBeeCorp/integrations/refs/heads/main/integrations/vendors/Slack/thehive/workflows/slack-alert-manager-workflow.yml)
 
 *This documentation is auto-generated. Do not edit manually.*

@@ -56,8 +56,8 @@ workflows:
   - recorded_future
   - thehive
   requires:
-    secrets: 2
-    globals: 1
+    secrets: 0
+    globals: 0
   vendor: Recorded Future
   vendor_id: RecordedFuture
   vendor_category: Threat Intelligence

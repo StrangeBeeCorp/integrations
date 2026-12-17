@@ -1515,8 +1515,8 @@
           "thehive"
         ],
         "requires": {
-          "secrets": 1,
-          "globals": 1
+          "secrets": 0,
+          "globals": 0
         },
         "vendor": "CIRCL Vulnerability-Lookup",
         "vendor_id": "CIRCLVulnerabilityLookup",
@@ -4431,13 +4431,13 @@
         "file_url": "https://raw.githubusercontent.com/StrangeBeeCorp/integrations/refs/heads/main/integrations/vendors/EmlParser/thehive/workflows/suspicious-email-campaign-detection.yml",
         "github_url": "https://github.com/StrangeBeeCorp/integrations/blob/main/integrations/vendors/EmlParser/thehive/workflows/suspicious-email-campaign-detection.yml",
         "version": "v1.0.0",
-        "steps": 19,
+        "steps": 22,
         "flow_integrations": [
           "thehive"
         ],
         "requires": {
-          "secrets": 1,
-          "globals": 1
+          "secrets": 0,
+          "globals": 0
         },
         "vendor": "EmlParser",
         "vendor_id": "EmlParser",
@@ -6950,8 +6950,8 @@
           "thehive"
         ],
         "requires": {
-          "secrets": 2,
-          "globals": 2
+          "secrets": 0,
+          "globals": 0
         },
         "vendor": "Jira Cloud",
         "vendor_id": "JIRA",
@@ -12228,8 +12228,8 @@
           "thehive"
         ],
         "requires": {
-          "secrets": 2,
-          "globals": 1
+          "secrets": 0,
+          "globals": 0
         },
         "vendor": "Recorded Future",
         "vendor_id": "RecordedFuture",
@@ -13344,19 +13344,25 @@
         "file_url": "https://raw.githubusercontent.com/StrangeBeeCorp/integrations/refs/heads/main/integrations/vendors/Slack/thehive/workflows/slack-alert-manager-workflow.yml",
         "github_url": "https://github.com/StrangeBeeCorp/integrations/blob/main/integrations/vendors/Slack/thehive/workflows/slack-alert-manager-workflow.yml",
         "version": "v1.0.0",
-        "steps": 19,
+        "steps": 23,
         "flow_integrations": [
           "slack",
           "thehive"
         ],
         "requires": {
-          "secrets": 3,
-          "globals": 1
+          "secrets": 0,
+          "globals": 0
         },
         "vendor": "Slack",
         "vendor_id": "Slack",
         "vendor_category": "Collaboration",
         "nodes": [
+          {
+            "name": "message",
+            "label": "Message",
+            "vendor_id": null,
+            "icon": null
+          },
           {
             "name": "slack",
             "label": "Slack",
