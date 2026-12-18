@@ -227,7 +227,8 @@ def generate_markdown_overview(vendor: str, manifest: Dict) -> str:
     return '\n'.join(lines)
 
 
-def generate_catalog_index(all_manifests: Dict, unique_workflows: int = None) -> str:
+def generate_catalog_index(all_manifests: Dict, unique_workflows: int = None,
+                           catalog_pages: List[tuple] = None) -> str:
     lines = [
         "# Integration Catalog", "",
         "Auto-generated catalog of TheHive and Cortex integrations.", "",
@@ -241,6 +242,12 @@ def generate_catalog_index(all_manifests: Dict, unique_workflows: int = None) ->
         "- **Custom tools** - whatever your setup requires", "",
         "Built something useful? Contributions are welcome!", "",
     ]
+
+    # Links to the other catalog pages, as (title, file, description)
+    if catalog_pages:
+        lines.extend(["## Browse the Catalogs", ""])
+        lines.extend(f"- **[{title}]({page})** - {desc}" for title, page, desc in catalog_pages)
+        lines.append("")
 
     # Summary stats
     stats_totals = {k: sum(m['stats'][k] for m in all_manifests.values())
@@ -309,62 +316,33 @@ def generate_catalog_index(all_manifests: Dict, unique_workflows: int = None) ->
 
 
 def generate_external_integrations_markdown(catalog: Dict) -> str:
+    """One page listing every external integration once, grouped by vendor category."""
+    by_category = catalog.get('byCategory', {})
     lines = [
         "# External Integrations Catalog", "",
-        "Community and vendor-built integrations that connect various platforms with TheHive and Cortex.", "",
-        "## Overview", "",
-        f"**Total External Integrations:** {catalog['totalIntegrations']}", "",
+        "Integrations built and hosted outside this repository, by vendors or the community, "
+        "that connect other platforms with TheHive and Cortex.", "",
+        "## Summary", "",
+        f"- **Total External Integrations:** {catalog['totalIntegrations']}",
+        f"- **Vendors:** {len(catalog.get('byVendor', {}))}",
+        f"- **Categories:** {len(by_category)}", "",
     ]
 
-    # Browse by Type (collapsible)
-    lines.extend(["## Browse by Type", ""])
-    for int_type, integrations in sorted(catalog['byType'].items()):
-        plural = '' if len(integrations) == 1 else 's'
-        lines.extend([
-            "<details>",
-            f"<summary><strong>{int_type}</strong> ({len(integrations)} integration{plural})</summary>", "", "",
-        ])
-        for item in sorted(integrations, key=lambda x: x['name'].lower()):
-            lines.append(f"**{item['name']}** - {item['vendor']}")
-            if item.get('description'): lines.append(f"  {item['description']}")
-            if item.get('documentation'): lines.append(f"  [Documentation]({item['documentation']})")
-            lines.append("")
-        lines.extend(["</details>", ""])
-
-    # Browse by Category (collapsible)
-    lines.extend(["## Browse by Vendor Category", ""])
-    for category, integrations in sorted(catalog['byCategory'].items()):
-        plural = '' if len(integrations) == 1 else 's'
-        lines.extend([
-            "<details>",
-            f"<summary><strong>{category}</strong> ({len(integrations)} integration{plural})</summary>", "", "",
-        ])
-        for item in sorted(integrations, key=lambda x: (x['vendor'].lower(), x['name'].lower())):
-            lines.append(f"**{item['name']}** - {item['vendor']}")
-            if item.get('description'): lines.append(f"  {item['description']}")
-            if item.get('type'): lines.append(f"  Type: `{item['type']}`")
-            if item.get('documentation'): lines.append(f"  [Documentation]({item['documentation']})")
-            lines.append("")
-        lines.extend(["</details>", ""])
-
-    # All by vendor (collapsible)
-    lines.extend(["## All External Integrations by Vendor", ""])
-    for vendor, integrations in sorted(catalog['byVendor'].items()):
-        plural = '' if len(integrations) == 1 else 's'
-        lines.extend([
-            "<details>",
-            f"<summary><strong>{vendor}</strong> ({len(integrations)} integration{plural})</summary>", "", "",
-        ])
-        for item in sorted(integrations, key=lambda x: x['name'].lower()):
+    for category in sorted(by_category, key=str.lower):
+        lines.extend([f"## {category}", ""])
+        for item in sorted(by_category[category], key=lambda x: (x['vendor'].lower(), x['name'].lower())):
             lines.extend([f"### {item['name']}", ""])
-            if item.get('description'): lines.extend([item['description'], ""])
-            metadata = []
-            if item.get('type'): metadata.append(f"**Type:** `{item['type']}`")
-            if item.get('category'): metadata.append(f"**Category:** {item['category']}")
-            if metadata: lines.extend(["  \n".join(metadata), ""])
+            if item.get('description'):
+                lines.extend([item['description'], ""])
+            vendor = item['vendor']
+            if item.get('vendorId'):
+                vendor = f"[{vendor}](vendors/{item['vendorId']}/overview)"
+            lines.append(f"- **Vendor:** {vendor}")
+            if item.get('type'):
+                lines.append(f"- **Type:** `{item['type']}`")
             if item.get('documentation'):
-                lines.extend([f"**Documentation:** [{item['documentation']}]({item['documentation']})", ""])
-        lines.extend(["</details>", ""])
+                lines.append(f"- **Links:** [Documentation]({item['documentation']})")
+            lines.append("")
 
     lines.extend(["---", "", "*This catalog is auto-generated. Do not edit manually.*", ""])
     return '\n'.join(lines)
@@ -453,28 +431,28 @@ def generate_functions_catalog(all_manifests: Dict) -> str:
                        "These functions are vendor-agnostic and can be used across all TheHive installations:", ""])
         for func in sorted(generic_functions, key=lambda x: x.get('name', '').lower()):
             safe_name = func['name'].replace(' ', '-').replace('/', '-').lower()
-            lines.append(f"### [{func['name']}]({safe_name}.md) `v{func.get('version', 'N/A')}`")
+            lines.append(f"### [{func['name']}](functions/{safe_name}.md) `v{func.get('version', 'N/A')}`")
             lines.append("")
             for key, label in [('type', 'Type'), ('mode', 'Mode')]:
                 val = func.get(key)
                 if val and val != 'N/A':
                     lines.append(f"**{label}:** {val}")
             lines.extend(["", func.get('description', ''), "",
-                          f"[View full documentation]({safe_name}.md)", "", "---", ""])
+                          f"[View full documentation](functions/{safe_name}.md)", "", "---", ""])
 
     if vendor_functions:
         lines.extend(["## Vendor-Specific Functions", ""])
         for vname in sorted(vendor_functions):
             vdata = vendor_functions[vname]
             lines.extend([f"### {vname}", "",
-                          f"**Vendor:** [{vname}](../vendors/{vdata['vendor_id']}/overview)", ""])
+                          f"**Vendor:** [{vname}](vendors/{vdata['vendor_id']}/overview)", ""])
             for func in sorted(vdata['functions'], key=lambda x: x.get('name', '').lower()):
                 safe_name = f"{vname.lower().replace(' ', '-')}-{func['name'].replace(' ', '-').replace('/', '-').lower()}"
-                lines.append(f"#### [{func['name']}]({safe_name}.md) `v{func.get('version', 'N/A')}`")
+                lines.append(f"#### [{func['name']}](functions/{safe_name}.md) `v{func.get('version', 'N/A')}`")
                 if func.get('kind'):
                     lines.append(f"**Kind:** `{func['kind']}`")
                 lines.extend(["", func.get('description', 'No description available'), "",
-                              f"[View full documentation]({safe_name}.md)", ""])
+                              f"[View full documentation](functions/{safe_name}.md)", ""])
             lines.extend(["---", ""])
 
     lines.extend(["---", "", "*This catalog is auto-generated. Do not edit manually.*", ""])
@@ -689,29 +667,30 @@ def generate_free_local_integrations(all_manifests: Dict) -> str:
         f"- **Total Integrations:** {len(collected['analyzers']) + len(collected['responders'])}", "",
     ])
 
-    def _render_section(items: list, label_tag: str, section_title: str):
+    def _render_section(items: list, section_title: str, intro: str):
         if not items:
             return
-        lines.extend([f"### {section_title}", ""])
-        for item in sorted(items, key=lambda x: (x['vendor'].lower(), x.get('name', '').lower())):
-            lines.extend([
-                "<details>",
-                f"<summary><strong>{item.get('name', 'Unknown')}</strong> <code>v{item.get('version', 'N/A')}</code> [{label_tag}] - {item['vendor']}</summary>", "",
-                f"**Vendor:** [{item['vendor']}](vendors/{item['vendor_id']}/overview)",
-            ])
-            if item.get('dataTypes'):
-                lines.append(f"**Data Types:** {', '.join(f'`{dt}`' for dt in item['dataTypes'])}")
-            lines.extend(["", item.get('description', 'No description available'), "", "</details>", ""])
+        lines.extend([f"## {section_title}", "", intro, ""])
+        by_vendor: Dict[str, List[Dict]] = {}
+        for item in items:
+            by_vendor.setdefault(item['vendor_id'], []).append(item)
+        for vendor_id, vendor_items in sorted(by_vendor.items(), key=lambda x: x[1][0]['vendor'].lower()):
+            lines.extend([f"### [{vendor_items[0]['vendor']}](vendors/{vendor_id}/overview)", ""])
+            for item in sorted(vendor_items, key=lambda x: x.get('name', '').lower()):
+                entry = f"- **{item.get('name', 'Unknown')}** `v{item.get('version', 'N/A')}`"
+                if item.get('description'):
+                    entry += f" - {' '.join(item['description'].split())}"
+                lines.append(entry)
+                if item.get('dataTypes'):
+                    lines.append(f"    - **Data types:** {', '.join(f'`{dt}`' for dt in item['dataTypes'])}")
+            lines.append("")
 
-    if local_analyzers or free_analyzers:
-        lines.extend(["## Analyzers", ""])
-        _render_section(local_analyzers, "Local", "Local Analyzers")
-        _render_section(free_analyzers, "Free", "Free Subscription Analyzers")
-
-    if local_responders or free_responders:
-        lines.extend(["## Responders", ""])
-        _render_section(local_responders, "Local", "Local Responders")
-        _render_section(free_responders, "Free", "Free Subscription Responders")
+    local_intro = "Run locally, without depending on an external service."
+    free_intro = "Call an external service whose vendor offers a free subscription tier."
+    _render_section(local_analyzers, "Local Analyzers", local_intro)
+    _render_section(free_analyzers, "Free Subscription Analyzers", free_intro)
+    _render_section(local_responders, "Local Responders", local_intro)
+    _render_section(free_responders, "Free Subscription Responders", free_intro)
 
     lines.extend(["---", "", "*This catalog is auto-generated. Do not edit manually.*", ""])
     return '\n'.join(lines)
@@ -757,33 +736,22 @@ def main():
             f.write(generate_markdown_overview(vendor, all_manifests[vendor]))
     print(f"> Generated {len(vendors)} vendor documentation pages")
 
-    # Catalog index
+    # Catalog pages at the top level of the docs, each linked from the index
+    catalog_pages = []
     wf_catalog = {}
     wf_catalog_path = catalogs_path / 'workflows' / 'catalog.json'
     if wf_catalog_path.exists():
         with open(wf_catalog_path, 'r', encoding='utf-8') as f:
             wf_catalog = json.load(f)
-    with open(docs_path / 'overview.md', 'w', encoding='utf-8') as f:
-        f.write(generate_catalog_index(all_manifests, wf_catalog.get('unique_count')))
-    print(f"> Catalog index written")
 
-    # External integrations docs
-    ext_catalog_path = catalogs_path / 'external-integrations' / 'catalog.json'
-    if ext_catalog_path.exists():
-        with open(ext_catalog_path, 'r', encoding='utf-8') as f:
-            ext_catalog = json.load(f)
-        ext_docs = docs_path / 'external-integrations'
-        ext_docs.mkdir(exist_ok=True)
-        with open(ext_docs / 'overview.md', 'w', encoding='utf-8') as f:
-            f.write(generate_external_integrations_markdown(ext_catalog))
-        print(f"> External integrations docs written")
-
-    # Functions docs
+    # Functions docs: the catalog page sits beside the functions/ folder, not inside it
     functions_dir = docs_path / 'functions'
     functions_dir.mkdir(exist_ok=True)
-    with open(functions_dir / 'overview.md', 'w', encoding='utf-8') as f:
+    (functions_dir / 'overview.md').unlink(missing_ok=True)  # former location
+    with open(docs_path / 'functions.md', 'w', encoding='utf-8') as f:
         f.write(generate_functions_catalog(all_manifests))
-    print(f"> Functions overview written")
+    catalog_pages.append(("Functions", "functions.md", "Example functions and feeders for TheHive"))
+    print(f"> Functions catalog written")
 
     # Individual function pages
     function_count = 0
@@ -819,10 +787,12 @@ def main():
 
     print(f"> Generated {function_count} individual function pages")
 
-    # Free/local integrations
-    with open(docs_path / 'free-local.md', 'w', encoding='utf-8') as f:
-        f.write(generate_free_local_integrations(all_manifests))
-    print(f"> Free/local integrations docs written")
+    # Workflows
+    if wf_catalog.get('workflows'):
+        with open(docs_path / 'workflows.md', 'w', encoding='utf-8') as f:
+            f.write(generate_workflows_documentation(wf_catalog))
+        catalog_pages.append(("Workflows", "workflows.md", "Ready-to-use workflows for TheHive Flow"))
+        print(f"> Workflows docs written ({len(wf_catalog['workflows'])} workflows)")
 
     # Notifications
     notifications = collect_notifications()
@@ -830,13 +800,34 @@ def main():
     if total_notifs > 0:
         with open(docs_path / 'notifications.md', 'w', encoding='utf-8') as f:
             f.write(generate_notifications_documentation(notifications))
+        catalog_pages.append(("Notification Filters", "notifications.md", "Ready-to-use notification filters for TheHive"))
         print(f"> Notifications docs written ({total_notifs} filters)")
 
-    # Workflows
-    if wf_catalog.get('workflows'):
-        with open(docs_path / 'workflows.md', 'w', encoding='utf-8') as f:
-            f.write(generate_workflows_documentation(wf_catalog))
-        print(f"> Workflows docs written ({len(wf_catalog['workflows'])} workflows)")
+    # External integrations docs
+    former_ext_docs = docs_path / 'external-integrations'  # former location
+    if former_ext_docs.is_dir():
+        shutil.rmtree(former_ext_docs)
+    ext_catalog_path = catalogs_path / 'external-integrations' / 'catalog.json'
+    if ext_catalog_path.exists():
+        with open(ext_catalog_path, 'r', encoding='utf-8') as f:
+            ext_catalog = json.load(f)
+        with open(docs_path / 'external-integrations.md', 'w', encoding='utf-8') as f:
+            f.write(generate_external_integrations_markdown(ext_catalog))
+        catalog_pages.append(("External Integrations", "external-integrations.md",
+                              "Integrations built and hosted outside this repository"))
+        print(f"> External integrations docs written")
+
+    # Free/local integrations
+    with open(docs_path / 'free-local.md', 'w', encoding='utf-8') as f:
+        f.write(generate_free_local_integrations(all_manifests))
+    catalog_pages.append(("Free & Local Integrations", "free-local.md",
+                          "Analyzers and responders that are free to use or run locally"))
+    print(f"> Free/local integrations docs written")
+
+    # Catalog index
+    with open(docs_path / 'overview.md', 'w', encoding='utf-8') as f:
+        f.write(generate_catalog_index(all_manifests, wf_catalog.get('unique_count'), catalog_pages))
+    print(f"> Catalog index written")
 
     print('\n=== Documentation Generation Complete ===')
 
