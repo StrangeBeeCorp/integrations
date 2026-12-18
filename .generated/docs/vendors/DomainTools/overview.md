@@ -2,8 +2,8 @@
 
 ### Enrich observables with intelligence
 
-#### [DomainTools ReverseWhois v2.0](https://github.com/TheHive-Project/Cortex-Analyzers/blob/master/analyzers/DomainTools)
-Use DomainTools to get a list of domain names which share the same registrant information.
+#### [DomainTools WhoisHistory v2.0](https://github.com/TheHive-Project/Cortex-Analyzers/blob/master/analyzers/DomainTools)
+Use DomainTools to get a list of historical Whois records associated with a domain name.
 
 - **Author:** CERT-BDF
 - **License:** AGPL-V3
@@ -23,8 +23,8 @@ Use DomainTools to get a list of domain names sharing the same IP address.
 - **License:** AGPL-V3
 - **Data Types:** `ip`, `domain`, `fqdn`
 
-#### [DomainTools WhoisLookup v2.0](https://github.com/TheHive-Project/Cortex-Analyzers/blob/master/analyzers/DomainTools)
-Use DomainTools to get the ownership record for a domain or an IP address with basic registration details parsed.
+#### [DomainTools HostingHistory v2.0](https://github.com/TheHive-Project/Cortex-Analyzers/blob/master/analyzers/DomainTools)
+Use DomainTools to get a list of historical registrant, name servers and IP addresses for a domain name.
 
 - **Author:** CERT-BDF
 - **License:** AGPL-V3

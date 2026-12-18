@@ -304,6 +304,21 @@
           "integration_type": null
         },
         {
+          "name": "ANY.RUN Sandbox URL Windows",
+          "version": "1.1",
+          "author": "ANY.RUN Integrations Team",
+          "license": "AGPL-V3",
+          "description": "Submit URLs for Windows sandbox analysis and retrieve verdicts, IOCs, reports and tags.",
+          "dataTypes": [
+            "url"
+          ],
+          "file": ".upstream/cortex/analyzers/AnyRun/AnyRun_Sandbox_URL_Windows.json",
+          "url": "https://raw.githubusercontent.com/StrangeBeeCorp/integrations/refs/heads/main/.upstream/cortex/analyzers/AnyRun/AnyRun_Sandbox_URL_Windows.json",
+          "github_url": "https://github.com/StrangeBeeCorp/integrations/blob/main/.upstream/cortex/analyzers/AnyRun/AnyRun_Sandbox_URL_Windows.json",
+          "upstream_url": "https://github.com/TheHive-Project/Cortex-Analyzers/blob/master/analyzers/AnyRun",
+          "integration_type": null
+        },
+        {
           "name": "ANY.RUN Sandbox URL Android",
           "version": "1.1",
           "author": "ANY.RUN Integrations Team",
@@ -375,6 +390,36 @@
           "file": ".upstream/cortex/analyzers/AnyRun/AnyRun_Sandbox_File_Android.json",
           "url": "https://raw.githubusercontent.com/StrangeBeeCorp/integrations/refs/heads/main/.upstream/cortex/analyzers/AnyRun/AnyRun_Sandbox_File_Android.json",
           "github_url": "https://github.com/StrangeBeeCorp/integrations/blob/main/.upstream/cortex/analyzers/AnyRun/AnyRun_Sandbox_File_Android.json",
+          "upstream_url": "https://github.com/TheHive-Project/Cortex-Analyzers/blob/master/analyzers/AnyRun",
+          "integration_type": null
+        },
+        {
+          "name": "ANY.RUN Sandbox File Android",
+          "version": "1.1",
+          "author": "ANY.RUN Integrations Team",
+          "license": "AGPL-V3",
+          "description": "Submit files for Android sandbox analysis and retrieve verdicts, IOCs, reports and tags.",
+          "dataTypes": [
+            "file"
+          ],
+          "file": ".upstream/cortex/analyzers/AnyRun/AnyRun_Sandbox_File_Android.json",
+          "url": "https://raw.githubusercontent.com/StrangeBeeCorp/integrations/refs/heads/main/.upstream/cortex/analyzers/AnyRun/AnyRun_Sandbox_File_Android.json",
+          "github_url": "https://github.com/StrangeBeeCorp/integrations/blob/main/.upstream/cortex/analyzers/AnyRun/AnyRun_Sandbox_File_Android.json",
+          "upstream_url": "https://github.com/TheHive-Project/Cortex-Analyzers/blob/master/analyzers/AnyRun",
+          "integration_type": null
+        },
+        {
+          "name": "ANY.RUN Sandbox File Windows",
+          "version": "1.1",
+          "author": "ANY.RUN Integrations Team",
+          "license": "AGPL-V3",
+          "description": "Submit files for Windows sandbox analysis and retrieve verdicts, IOCs, reports and tags.",
+          "dataTypes": [
+            "file"
+          ],
+          "file": ".upstream/cortex/analyzers/AnyRun/AnyRun_Sandbox_File_Windows.json",
+          "url": "https://raw.githubusercontent.com/StrangeBeeCorp/integrations/refs/heads/main/.upstream/cortex/analyzers/AnyRun/AnyRun_Sandbox_File_Windows.json",
+          "github_url": "https://github.com/StrangeBeeCorp/integrations/blob/main/.upstream/cortex/analyzers/AnyRun/AnyRun_Sandbox_File_Windows.json",
           "upstream_url": "https://github.com/TheHive-Project/Cortex-Analyzers/blob/master/analyzers/AnyRun",
           "integration_type": null
         }
@@ -592,6 +637,23 @@
     "integrations": {
       "analyzers": [
         {
+          "name": "BackscatterIO GetObservations",
+          "version": "1.0",
+          "author": "brandon@backscatter.io",
+          "license": "APLv2",
+          "description": "Determine whether a value has known scanning activity using Backscatter.io data.",
+          "dataTypes": [
+            "ip",
+            "network",
+            "autonomous-system"
+          ],
+          "file": ".upstream/cortex/analyzers/BackscatterIO/BackscatterIO_GetObservations.json",
+          "url": "https://raw.githubusercontent.com/StrangeBeeCorp/integrations/refs/heads/main/.upstream/cortex/analyzers/BackscatterIO/BackscatterIO_GetObservations.json",
+          "github_url": "https://github.com/StrangeBeeCorp/integrations/blob/main/.upstream/cortex/analyzers/BackscatterIO/BackscatterIO_GetObservations.json",
+          "upstream_url": "https://github.com/TheHive-Project/Cortex-Analyzers/blob/master/analyzers/BackscatterIO",
+          "integration_type": null
+        },
+        {
           "name": "BackscatterIO Enrichment",
           "version": "1.0",
           "author": "brandon@backscatter.io",
@@ -606,23 +668,6 @@
           "file": ".upstream/cortex/analyzers/BackscatterIO/BackscatterIO_Enrichment.json",
           "url": "https://raw.githubusercontent.com/StrangeBeeCorp/integrations/refs/heads/main/.upstream/cortex/analyzers/BackscatterIO/BackscatterIO_Enrichment.json",
           "github_url": "https://github.com/StrangeBeeCorp/integrations/blob/main/.upstream/cortex/analyzers/BackscatterIO/BackscatterIO_Enrichment.json",
-          "upstream_url": "https://github.com/TheHive-Project/Cortex-Analyzers/blob/master/analyzers/BackscatterIO",
-          "integration_type": null
-        },
-        {
-          "name": "BackscatterIO GetObservations",
-          "version": "1.0",
-          "author": "brandon@backscatter.io",
-          "license": "APLv2",
-          "description": "Determine whether a value has known scanning activity using Backscatter.io data.",
-          "dataTypes": [
-            "ip",
-            "network",
-            "autonomous-system"
-          ],
-          "file": ".upstream/cortex/analyzers/BackscatterIO/BackscatterIO_GetObservations.json",
-          "url": "https://raw.githubusercontent.com/StrangeBeeCorp/integrations/refs/heads/main/.upstream/cortex/analyzers/BackscatterIO/BackscatterIO_GetObservations.json",
-          "github_url": "https://github.com/StrangeBeeCorp/integrations/blob/main/.upstream/cortex/analyzers/BackscatterIO/BackscatterIO_GetObservations.json",
           "upstream_url": "https://github.com/TheHive-Project/Cortex-Analyzers/blob/master/analyzers/BackscatterIO",
           "integration_type": null
         }
@@ -1185,22 +1230,6 @@
           "version": "1.0",
           "author": "Fabien Bloume, StrangeBee",
           "license": "AGPL-V3",
-          "description": "Search for all emails from a sender address in Check Point Harmony Email & Collaboration. Accepts a mail observable or an .eml file (sender is extracted automatically, with forwarded email support).",
-          "dataTypes": [
-            "mail",
-            "file"
-          ],
-          "file": ".upstream/cortex/analyzers/CheckPointHEC/CheckPointHEC_SearchBySender.json",
-          "url": "https://raw.githubusercontent.com/StrangeBeeCorp/integrations/refs/heads/main/.upstream/cortex/analyzers/CheckPointHEC/CheckPointHEC_SearchBySender.json",
-          "github_url": "https://github.com/StrangeBeeCorp/integrations/blob/main/.upstream/cortex/analyzers/CheckPointHEC/CheckPointHEC_SearchBySender.json",
-          "upstream_url": "https://github.com/TheHive-Project/Cortex-Analyzers/blob/master/analyzers/CheckPointHEC",
-          "integration_type": null
-        },
-        {
-          "name": "CheckPointHEC SearchByURL",
-          "version": "1.0",
-          "author": "Fabien Bloume, StrangeBee",
-          "license": "AGPL-V3",
           "description": "Search for all emails containing a specific URL in Check Point Harmony Email & Collaboration and retrieve their security verdicts.",
           "dataTypes": [
             "url"
@@ -1208,22 +1237,6 @@
           "file": ".upstream/cortex/analyzers/CheckPointHEC/CheckPointHEC_SearchByURL.json",
           "url": "https://raw.githubusercontent.com/StrangeBeeCorp/integrations/refs/heads/main/.upstream/cortex/analyzers/CheckPointHEC/CheckPointHEC_SearchByURL.json",
           "github_url": "https://github.com/StrangeBeeCorp/integrations/blob/main/.upstream/cortex/analyzers/CheckPointHEC/CheckPointHEC_SearchByURL.json",
-          "upstream_url": "https://github.com/TheHive-Project/Cortex-Analyzers/blob/master/analyzers/CheckPointHEC",
-          "integration_type": null
-        },
-        {
-          "name": "CheckPointHEC SearchByDomain",
-          "version": "1.0",
-          "author": "Fabien Bloume, StrangeBee",
-          "license": "AGPL-V3",
-          "description": "Search for all emails from a sender domain in Check Point Harmony Email & Collaboration. Accepts a domain observable or an .eml file (sender domain is extracted automatically, with forwarded email support).",
-          "dataTypes": [
-            "domain",
-            "file"
-          ],
-          "file": ".upstream/cortex/analyzers/CheckPointHEC/CheckPointHEC_SearchByDomain.json",
-          "url": "https://raw.githubusercontent.com/StrangeBeeCorp/integrations/refs/heads/main/.upstream/cortex/analyzers/CheckPointHEC/CheckPointHEC_SearchByDomain.json",
-          "github_url": "https://github.com/StrangeBeeCorp/integrations/blob/main/.upstream/cortex/analyzers/CheckPointHEC/CheckPointHEC_SearchByDomain.json",
           "upstream_url": "https://github.com/TheHive-Project/Cortex-Analyzers/blob/master/analyzers/CheckPointHEC",
           "integration_type": null
         },
@@ -1240,6 +1253,38 @@
           "file": ".upstream/cortex/analyzers/CheckPointHEC/CheckPointHEC_SearchEmail.json",
           "url": "https://raw.githubusercontent.com/StrangeBeeCorp/integrations/refs/heads/main/.upstream/cortex/analyzers/CheckPointHEC/CheckPointHEC_SearchEmail.json",
           "github_url": "https://github.com/StrangeBeeCorp/integrations/blob/main/.upstream/cortex/analyzers/CheckPointHEC/CheckPointHEC_SearchEmail.json",
+          "upstream_url": "https://github.com/TheHive-Project/Cortex-Analyzers/blob/master/analyzers/CheckPointHEC",
+          "integration_type": null
+        },
+        {
+          "name": "CheckPointHEC SearchByURL",
+          "version": "1.0",
+          "author": "Fabien Bloume, StrangeBee",
+          "license": "AGPL-V3",
+          "description": "Search for all emails from a sender address in Check Point Harmony Email & Collaboration. Accepts a mail observable or an .eml file (sender is extracted automatically, with forwarded email support).",
+          "dataTypes": [
+            "mail",
+            "file"
+          ],
+          "file": ".upstream/cortex/analyzers/CheckPointHEC/CheckPointHEC_SearchBySender.json",
+          "url": "https://raw.githubusercontent.com/StrangeBeeCorp/integrations/refs/heads/main/.upstream/cortex/analyzers/CheckPointHEC/CheckPointHEC_SearchBySender.json",
+          "github_url": "https://github.com/StrangeBeeCorp/integrations/blob/main/.upstream/cortex/analyzers/CheckPointHEC/CheckPointHEC_SearchBySender.json",
+          "upstream_url": "https://github.com/TheHive-Project/Cortex-Analyzers/blob/master/analyzers/CheckPointHEC",
+          "integration_type": null
+        },
+        {
+          "name": "CheckPointHEC SearchByDomain",
+          "version": "1.0",
+          "author": "Fabien Bloume, StrangeBee",
+          "license": "AGPL-V3",
+          "description": "Search for all emails from a sender domain in Check Point Harmony Email & Collaboration. Accepts a domain observable or an .eml file (sender domain is extracted automatically, with forwarded email support).",
+          "dataTypes": [
+            "domain",
+            "file"
+          ],
+          "file": ".upstream/cortex/analyzers/CheckPointHEC/CheckPointHEC_SearchByDomain.json",
+          "url": "https://raw.githubusercontent.com/StrangeBeeCorp/integrations/refs/heads/main/.upstream/cortex/analyzers/CheckPointHEC/CheckPointHEC_SearchByDomain.json",
+          "github_url": "https://github.com/StrangeBeeCorp/integrations/blob/main/.upstream/cortex/analyzers/CheckPointHEC/CheckPointHEC_SearchByDomain.json",
           "upstream_url": "https://github.com/TheHive-Project/Cortex-Analyzers/blob/master/analyzers/CheckPointHEC",
           "integration_type": null
         }
@@ -1779,6 +1824,21 @@
           "file": ".upstream/cortex/responders/CiscoDuo/DuoBypassUserAccount.json",
           "url": "https://raw.githubusercontent.com/StrangeBeeCorp/integrations/refs/heads/main/.upstream/cortex/responders/CiscoDuo/DuoBypassUserAccount.json",
           "github_url": "https://github.com/StrangeBeeCorp/integrations/blob/main/.upstream/cortex/responders/CiscoDuo/DuoBypassUserAccount.json",
+          "upstream_url": "https://github.com/TheHive-Project/Cortex-Analyzers/blob/master/responders/CiscoDuo",
+          "integration_type": null
+        },
+        {
+          "name": "DuoLockUserAccount",
+          "version": "1.0",
+          "author": "Sven Kutzer / Gyorgy Acs, @oscd_initiative",
+          "license": "AGPL-V3",
+          "description": "Lock User Account in Duo Security via AdminAPI (The user will not be able to log in)",
+          "dataTypes": [
+            "thehive:case_artifact"
+          ],
+          "file": ".upstream/cortex/responders/CiscoDuo/DuoLockUserAccount.json",
+          "url": "https://raw.githubusercontent.com/StrangeBeeCorp/integrations/refs/heads/main/.upstream/cortex/responders/CiscoDuo/DuoLockUserAccount.json",
+          "github_url": "https://github.com/StrangeBeeCorp/integrations/blob/main/.upstream/cortex/responders/CiscoDuo/DuoLockUserAccount.json",
           "upstream_url": "https://github.com/TheHive-Project/Cortex-Analyzers/blob/master/responders/CiscoDuo",
           "integration_type": null
         }
@@ -2477,21 +2537,6 @@
     },
     "useCases": [
       {
-        "name": "Ingest CrowdStrike Falcon Detections and Incidents into TheHive Using an External Script",
-        "description": "Install and configure the falcon2thehive connector to automatically ingest CrowdStrike Falcon detections and incidents into TheHive as alerts in real time.",
-        "documentation": {
-          "file": "integrations/vendors/CrowdstrikeFalcon/use-cases/ingest-crowdstrike-falcon-alerts-external-script.md",
-          "url": "https://raw.githubusercontent.com/StrangeBeeCorp/integrations/refs/heads/main/integrations/vendors/CrowdstrikeFalcon/use-cases/ingest-crowdstrike-falcon-alerts-external-script.md",
-          "github_url": "https://github.com/StrangeBeeCorp/integrations/blob/main/integrations/vendors/CrowdstrikeFalcon/use-cases/ingest-crowdstrike-falcon-alerts-external-script.md"
-        },
-        "tags": [
-          "alert-ingestion",
-          "crowdstrike",
-          "thehive",
-          "automation"
-        ]
-      },
-      {
         "name": "Synchronise status between TheHive alerts/cases and CrowdStrike detections/incidents",
         "description": "Keep case/alert status in sync between TheHive and CrowdStrike Falcon using notifications and the CrowdStrikeFalcon_Sync responder.",
         "documentation": {
@@ -2508,6 +2553,21 @@
         ],
         "thehive_version_required": "5.0",
         "license_required": "platinum"
+      },
+      {
+        "name": "Ingest CrowdStrike Falcon Detections and Incidents into TheHive Using an External Script",
+        "description": "Install and configure the falcon2thehive connector to automatically ingest CrowdStrike Falcon detections and incidents into TheHive as alerts in real time.",
+        "documentation": {
+          "file": "integrations/vendors/CrowdstrikeFalcon/use-cases/ingest-crowdstrike-falcon-alerts-external-script.md",
+          "url": "https://raw.githubusercontent.com/StrangeBeeCorp/integrations/refs/heads/main/integrations/vendors/CrowdstrikeFalcon/use-cases/ingest-crowdstrike-falcon-alerts-external-script.md",
+          "github_url": "https://github.com/StrangeBeeCorp/integrations/blob/main/integrations/vendors/CrowdstrikeFalcon/use-cases/ingest-crowdstrike-falcon-alerts-external-script.md"
+        },
+        "tags": [
+          "alert-ingestion",
+          "crowdstrike",
+          "thehive",
+          "automation"
+        ]
       }
     ],
     "notifier": false,
@@ -2644,6 +2704,21 @@
           "file": ".upstream/cortex/analyzers/CrowdstrikeFalcon/CrowdstrikeFalcon_ThreatIntel.json",
           "url": "https://raw.githubusercontent.com/StrangeBeeCorp/integrations/refs/heads/main/.upstream/cortex/analyzers/CrowdstrikeFalcon/CrowdstrikeFalcon_ThreatIntel.json",
           "github_url": "https://github.com/StrangeBeeCorp/integrations/blob/main/.upstream/cortex/analyzers/CrowdstrikeFalcon/CrowdstrikeFalcon_ThreatIntel.json",
+          "upstream_url": "https://github.com/TheHive-Project/Cortex-Analyzers/blob/master/analyzers/CrowdstrikeFalcon",
+          "integration_type": null
+        },
+        {
+          "name": "CrowdstrikeFalcon Sandbox Win10",
+          "version": "1.0",
+          "author": "Fabien Bloume, StrangeBee",
+          "license": "AGPL-V3",
+          "description": "Send a file to CrowdstrikeFalcon Sandbox",
+          "dataTypes": [
+            "file"
+          ],
+          "file": ".upstream/cortex/analyzers/CrowdstrikeFalcon/CrowdstrikeFalcon_Sandbox_Win10.json",
+          "url": "https://raw.githubusercontent.com/StrangeBeeCorp/integrations/refs/heads/main/.upstream/cortex/analyzers/CrowdstrikeFalcon/CrowdstrikeFalcon_Sandbox_Win10.json",
+          "github_url": "https://github.com/StrangeBeeCorp/integrations/blob/main/.upstream/cortex/analyzers/CrowdstrikeFalcon/CrowdstrikeFalcon_Sandbox_Win10.json",
           "upstream_url": "https://github.com/TheHive-Project/Cortex-Analyzers/blob/master/analyzers/CrowdstrikeFalcon",
           "integration_type": null
         },
@@ -2938,21 +3013,6 @@
     "integrations": {
       "analyzers": [
         {
-          "name": "CuckooSandbox Url Analysis",
-          "version": "1.2",
-          "author": "Andrea Garavaglia, LDO-CERT",
-          "license": "AGPL-V3",
-          "description": "Cuckoo Sandbox URL analysis.",
-          "dataTypes": [
-            "url"
-          ],
-          "file": ".upstream/cortex/analyzers/CuckooSandbox/CuckooSandbox_Url_Analysis.json",
-          "url": "https://raw.githubusercontent.com/StrangeBeeCorp/integrations/refs/heads/main/.upstream/cortex/analyzers/CuckooSandbox/CuckooSandbox_Url_Analysis.json",
-          "github_url": "https://github.com/StrangeBeeCorp/integrations/blob/main/.upstream/cortex/analyzers/CuckooSandbox/CuckooSandbox_Url_Analysis.json",
-          "upstream_url": "https://github.com/TheHive-Project/Cortex-Analyzers/blob/master/analyzers/CuckooSandbox",
-          "integration_type": null
-        },
-        {
           "name": "CuckooSandbox File Analysis Inet",
           "version": "1.2",
           "author": "Andrea Garavaglia, LDO-CERT",
@@ -2964,6 +3024,21 @@
           "file": ".upstream/cortex/analyzers/CuckooSandbox/CuckooSandbox_File_Analysis.json",
           "url": "https://raw.githubusercontent.com/StrangeBeeCorp/integrations/refs/heads/main/.upstream/cortex/analyzers/CuckooSandbox/CuckooSandbox_File_Analysis.json",
           "github_url": "https://github.com/StrangeBeeCorp/integrations/blob/main/.upstream/cortex/analyzers/CuckooSandbox/CuckooSandbox_File_Analysis.json",
+          "upstream_url": "https://github.com/TheHive-Project/Cortex-Analyzers/blob/master/analyzers/CuckooSandbox",
+          "integration_type": null
+        },
+        {
+          "name": "CuckooSandbox Url Analysis",
+          "version": "1.2",
+          "author": "Andrea Garavaglia, LDO-CERT",
+          "license": "AGPL-V3",
+          "description": "Cuckoo Sandbox URL analysis.",
+          "dataTypes": [
+            "url"
+          ],
+          "file": ".upstream/cortex/analyzers/CuckooSandbox/CuckooSandbox_Url_Analysis.json",
+          "url": "https://raw.githubusercontent.com/StrangeBeeCorp/integrations/refs/heads/main/.upstream/cortex/analyzers/CuckooSandbox/CuckooSandbox_Url_Analysis.json",
+          "github_url": "https://github.com/StrangeBeeCorp/integrations/blob/main/.upstream/cortex/analyzers/CuckooSandbox/CuckooSandbox_Url_Analysis.json",
           "upstream_url": "https://github.com/TheHive-Project/Cortex-Analyzers/blob/master/analyzers/CuckooSandbox",
           "integration_type": null
         }
@@ -3674,9 +3749,9 @@
           "integration_type": null
         },
         {
-          "name": "DomainTools WhoisLookup",
+          "name": "DomainTools HostingHistory",
           "version": "2.0",
-          "author": "CERT-BDF",
+          "author": "ANSSI",
           "license": "AGPL-V3",
           "description": "Use DomainTools to get the ownership record for a domain or an IP address with basic registration details parsed.",
           "dataTypes": [
@@ -3784,6 +3859,42 @@
           "github_url": "https://github.com/StrangeBeeCorp/integrations/blob/main/.upstream/cortex/analyzers/DomainTools/DomainTools_ReverseIPWhois.json",
           "upstream_url": "https://github.com/TheHive-Project/Cortex-Analyzers/blob/master/analyzers/DomainTools",
           "integration_type": null
+        },
+        {
+          "name": "DomainTools ReverseWhois",
+          "version": "2.0",
+          "author": "CERT-BDF",
+          "license": "AGPL-V3",
+          "description": "Use DomainTools to get a list of domain names which share the same registrant information.",
+          "dataTypes": [
+            "mail",
+            "ip",
+            "domain",
+            "other"
+          ],
+          "file": ".upstream/cortex/analyzers/DomainTools/DomainTools_ReverseWhois.json",
+          "url": "https://raw.githubusercontent.com/StrangeBeeCorp/integrations/refs/heads/main/.upstream/cortex/analyzers/DomainTools/DomainTools_ReverseWhois.json",
+          "github_url": "https://github.com/StrangeBeeCorp/integrations/blob/main/.upstream/cortex/analyzers/DomainTools/DomainTools_ReverseWhois.json",
+          "upstream_url": "https://github.com/TheHive-Project/Cortex-Analyzers/blob/master/analyzers/DomainTools",
+          "integration_type": null
+        },
+        {
+          "name": "DomainTools ReverseIPWhois",
+          "version": "2.0",
+          "author": "ANSSI",
+          "license": "AGPL-V3",
+          "description": "Use DomainTools to get a list of IP addresses which share the same registrant information.",
+          "dataTypes": [
+            "mail",
+            "ip",
+            "domain",
+            "other"
+          ],
+          "file": ".upstream/cortex/analyzers/DomainTools/DomainTools_ReverseIPWhois.json",
+          "url": "https://raw.githubusercontent.com/StrangeBeeCorp/integrations/refs/heads/main/.upstream/cortex/analyzers/DomainTools/DomainTools_ReverseIPWhois.json",
+          "github_url": "https://github.com/StrangeBeeCorp/integrations/blob/main/.upstream/cortex/analyzers/DomainTools/DomainTools_ReverseIPWhois.json",
+          "upstream_url": "https://github.com/TheHive-Project/Cortex-Analyzers/blob/master/analyzers/DomainTools",
+          "integration_type": null
         }
       ],
       "responders": [],
@@ -3859,21 +3970,6 @@
       ],
       "responders": [
         {
-          "name": "DomainToolsIris AddRiskyDNSTag",
-          "version": "1.0",
-          "author": "DomainTools",
-          "license": "AGPL-V3",
-          "description": "Add Tag saying that the case contains a risky DNS.",
-          "dataTypes": [
-            "thehive:case_artifact"
-          ],
-          "file": ".upstream/cortex/responders/DomainToolsIris/DomainToolsIris_AddRiskyDNSTag.json",
-          "url": "https://raw.githubusercontent.com/StrangeBeeCorp/integrations/refs/heads/main/.upstream/cortex/responders/DomainToolsIris/DomainToolsIris_AddRiskyDNSTag.json",
-          "github_url": "https://github.com/StrangeBeeCorp/integrations/blob/main/.upstream/cortex/responders/DomainToolsIris/DomainToolsIris_AddRiskyDNSTag.json",
-          "upstream_url": "https://github.com/TheHive-Project/Cortex-Analyzers/blob/master/responders/DomainToolsIris",
-          "integration_type": null
-        },
-        {
           "name": "DomainToolsIris CheckMaliciousTags",
           "version": "1.0",
           "author": "DomainTools",
@@ -3885,6 +3981,21 @@
           "file": ".upstream/cortex/responders/DomainToolsIris/DomainToolsIris_CheckMaliciousTags.json",
           "url": "https://raw.githubusercontent.com/StrangeBeeCorp/integrations/refs/heads/main/.upstream/cortex/responders/DomainToolsIris/DomainToolsIris_CheckMaliciousTags.json",
           "github_url": "https://github.com/StrangeBeeCorp/integrations/blob/main/.upstream/cortex/responders/DomainToolsIris/DomainToolsIris_CheckMaliciousTags.json",
+          "upstream_url": "https://github.com/TheHive-Project/Cortex-Analyzers/blob/master/responders/DomainToolsIris",
+          "integration_type": null
+        },
+        {
+          "name": "DomainToolsIris AddRiskyDNSTag",
+          "version": "1.0",
+          "author": "DomainTools",
+          "license": "AGPL-V3",
+          "description": "Add Tag saying that the case contains a risky DNS.",
+          "dataTypes": [
+            "thehive:case_artifact"
+          ],
+          "file": ".upstream/cortex/responders/DomainToolsIris/DomainToolsIris_AddRiskyDNSTag.json",
+          "url": "https://raw.githubusercontent.com/StrangeBeeCorp/integrations/refs/heads/main/.upstream/cortex/responders/DomainToolsIris/DomainToolsIris_AddRiskyDNSTag.json",
+          "github_url": "https://github.com/StrangeBeeCorp/integrations/blob/main/.upstream/cortex/responders/DomainToolsIris/DomainToolsIris_AddRiskyDNSTag.json",
           "upstream_url": "https://github.com/TheHive-Project/Cortex-Analyzers/blob/master/responders/DomainToolsIris",
           "integration_type": null
         }
@@ -4915,17 +5026,17 @@
           "integration_type": null
         },
         {
-          "name": "Gmail BlockDomain",
+          "name": "Gmail UnblockDomain",
           "version": "1.0",
           "author": "David Strassegger, @oscd_initiative",
           "license": "MIT",
-          "description": "Move emails from a given domain to trash",
+          "description": "Remove a message filter for a given domain",
           "dataTypes": [
             "thehive:case_artifact"
           ],
-          "file": ".upstream/cortex/responders/Gmail/Gmail_BlockDomain.json",
-          "url": "https://raw.githubusercontent.com/StrangeBeeCorp/integrations/refs/heads/main/.upstream/cortex/responders/Gmail/Gmail_BlockDomain.json",
-          "github_url": "https://github.com/StrangeBeeCorp/integrations/blob/main/.upstream/cortex/responders/Gmail/Gmail_BlockDomain.json",
+          "file": ".upstream/cortex/responders/Gmail/Gmail_UnblockDomain.json",
+          "url": "https://raw.githubusercontent.com/StrangeBeeCorp/integrations/refs/heads/main/.upstream/cortex/responders/Gmail/Gmail_UnblockDomain.json",
+          "github_url": "https://github.com/StrangeBeeCorp/integrations/blob/main/.upstream/cortex/responders/Gmail/Gmail_UnblockDomain.json",
           "upstream_url": "https://github.com/TheHive-Project/Cortex-Analyzers/blob/master/responders/Gmail",
           "integration_type": null
         },
@@ -5789,13 +5900,13 @@
           "integration_type": null
         },
         {
-          "name": "HarfangLab-GetPipes",
+          "name": "HarfangLab SearchDriverByHash",
           "version": "1.0",
           "author": "HarfangLab Product Team",
           "license": "AGPL-V3",
-          "description": "Get pipes on a host",
+          "description": "Search a driver load in HarfangLab EDR's telemetry per hash",
           "dataTypes": [
-            "thehive:case"
+            "thehive:case_artifact"
           ],
           "file": ".upstream/cortex/responders/HarfangLab/HarfangLab_GetPipes.json",
           "url": "https://raw.githubusercontent.com/StrangeBeeCorp/integrations/refs/heads/main/.upstream/cortex/responders/HarfangLab/HarfangLab_GetPipes.json",
@@ -5834,17 +5945,62 @@
           "integration_type": null
         },
         {
-          "name": "HarfangLab-GetArtifactMFT",
+          "name": "HarfangLab-GetArtifactUSN",
           "version": "1.0",
           "author": "HarfangLab Product Team",
           "license": "AGPL-V3",
-          "description": "Get MFT artifact",
+          "description": "Get USN logs artifact",
           "dataTypes": [
             "thehive:case"
           ],
-          "file": ".upstream/cortex/responders/HarfangLab/HarfangLab_GetArtifactMFT.json",
-          "url": "https://raw.githubusercontent.com/StrangeBeeCorp/integrations/refs/heads/main/.upstream/cortex/responders/HarfangLab/HarfangLab_GetArtifactMFT.json",
-          "github_url": "https://github.com/StrangeBeeCorp/integrations/blob/main/.upstream/cortex/responders/HarfangLab/HarfangLab_GetArtifactMFT.json",
+          "file": ".upstream/cortex/responders/HarfangLab/HarfangLab_GetArtifactUSN.json",
+          "url": "https://raw.githubusercontent.com/StrangeBeeCorp/integrations/refs/heads/main/.upstream/cortex/responders/HarfangLab/HarfangLab_GetArtifactUSN.json",
+          "github_url": "https://github.com/StrangeBeeCorp/integrations/blob/main/.upstream/cortex/responders/HarfangLab/HarfangLab_GetArtifactUSN.json",
+          "upstream_url": "https://github.com/TheHive-Project/Cortex-Analyzers/blob/master/responders/HarfangLab",
+          "integration_type": null
+        },
+        {
+          "name": "HarfangLab-SearchDestinationIP",
+          "version": "1.0",
+          "author": "HarfangLab Product Team",
+          "license": "AGPL-V3",
+          "description": "Search an IP in HarfangLab EDR's telemetry",
+          "dataTypes": [
+            "thehive:case_artifact"
+          ],
+          "file": ".upstream/cortex/responders/HarfangLab/HarfangLab_SearchDestinationIP.json",
+          "url": "https://raw.githubusercontent.com/StrangeBeeCorp/integrations/refs/heads/main/.upstream/cortex/responders/HarfangLab/HarfangLab_SearchDestinationIP.json",
+          "github_url": "https://github.com/StrangeBeeCorp/integrations/blob/main/.upstream/cortex/responders/HarfangLab/HarfangLab_SearchDestinationIP.json",
+          "upstream_url": "https://github.com/TheHive-Project/Cortex-Analyzers/blob/master/responders/HarfangLab",
+          "integration_type": null
+        },
+        {
+          "name": "HarfangLab-GetPersistence",
+          "version": "1.0",
+          "author": "HarfangLab Product Team",
+          "license": "AGPL-V3",
+          "description": "Get persistence items on a Linux host",
+          "dataTypes": [
+            "thehive:case"
+          ],
+          "file": ".upstream/cortex/responders/HarfangLab/HarfangLab_GetPersistence.json",
+          "url": "https://raw.githubusercontent.com/StrangeBeeCorp/integrations/refs/heads/main/.upstream/cortex/responders/HarfangLab/HarfangLab_GetPersistence.json",
+          "github_url": "https://github.com/StrangeBeeCorp/integrations/blob/main/.upstream/cortex/responders/HarfangLab/HarfangLab_GetPersistence.json",
+          "upstream_url": "https://github.com/TheHive-Project/Cortex-Analyzers/blob/master/responders/HarfangLab",
+          "integration_type": null
+        },
+        {
+          "name": "HarfangLab-GetArtifactHives",
+          "version": "1.0",
+          "author": "HarfangLab Product Team",
+          "license": "AGPL-V3",
+          "description": "Get Hives artifact",
+          "dataTypes": [
+            "thehive:case"
+          ],
+          "file": ".upstream/cortex/responders/HarfangLab/HarfangLab_GetArtifactHives.json",
+          "url": "https://raw.githubusercontent.com/StrangeBeeCorp/integrations/refs/heads/main/.upstream/cortex/responders/HarfangLab/HarfangLab_GetArtifactHives.json",
+          "github_url": "https://github.com/StrangeBeeCorp/integrations/blob/main/.upstream/cortex/responders/HarfangLab/HarfangLab_GetArtifactHives.json",
           "upstream_url": "https://github.com/TheHive-Project/Cortex-Analyzers/blob/master/responders/HarfangLab",
           "integration_type": null
         },
@@ -5890,6 +6046,97 @@
           "file": ".upstream/cortex/responders/HarfangLab/HarfangLab_GetArtifactPrefetch.json",
           "url": "https://raw.githubusercontent.com/StrangeBeeCorp/integrations/refs/heads/main/.upstream/cortex/responders/HarfangLab/HarfangLab_GetArtifactPrefetch.json",
           "github_url": "https://github.com/StrangeBeeCorp/integrations/blob/main/.upstream/cortex/responders/HarfangLab/HarfangLab_GetArtifactPrefetch.json",
+          "upstream_url": "https://github.com/TheHive-Project/Cortex-Analyzers/blob/master/responders/HarfangLab",
+          "integration_type": null
+        },
+        {
+          "name": "HarfangLab-KillProcess",
+          "version": "1.0",
+          "author": "HarfangLab Product Team",
+          "license": "AGPL-V3",
+          "description": "Kill a process",
+          "dataTypes": [
+            "thehive:case",
+            "thehive:alert"
+          ],
+          "file": ".upstream/cortex/responders/HarfangLab/HarfangLab_KillProcess.json",
+          "url": "https://raw.githubusercontent.com/StrangeBeeCorp/integrations/refs/heads/main/.upstream/cortex/responders/HarfangLab/HarfangLab_KillProcess.json",
+          "github_url": "https://github.com/StrangeBeeCorp/integrations/blob/main/.upstream/cortex/responders/HarfangLab/HarfangLab_KillProcess.json",
+          "upstream_url": "https://github.com/TheHive-Project/Cortex-Analyzers/blob/master/responders/HarfangLab",
+          "integration_type": null
+        },
+        {
+          "name": "HarfangLab-GetRunKeys",
+          "version": "1.0",
+          "author": "HarfangLab Product Team",
+          "license": "AGPL-V3",
+          "description": "Get RUN keys on a host",
+          "dataTypes": [
+            "thehive:case"
+          ],
+          "file": ".upstream/cortex/responders/HarfangLab/HarfangLab_GetRunKeys.json",
+          "url": "https://raw.githubusercontent.com/StrangeBeeCorp/integrations/refs/heads/main/.upstream/cortex/responders/HarfangLab/HarfangLab_GetRunKeys.json",
+          "github_url": "https://github.com/StrangeBeeCorp/integrations/blob/main/.upstream/cortex/responders/HarfangLab/HarfangLab_GetRunKeys.json",
+          "upstream_url": "https://github.com/TheHive-Project/Cortex-Analyzers/blob/master/responders/HarfangLab",
+          "integration_type": null
+        },
+        {
+          "name": "HarfangLab-GetArtifactFilesystem",
+          "version": "1.0",
+          "author": "HarfangLab Product Team",
+          "license": "AGPL-V3",
+          "description": "Get Linux filesystem artifact",
+          "dataTypes": [
+            "thehive:case"
+          ],
+          "file": ".upstream/cortex/responders/HarfangLab/HarfangLab_GetArtifactFilesystem.json",
+          "url": "https://raw.githubusercontent.com/StrangeBeeCorp/integrations/refs/heads/main/.upstream/cortex/responders/HarfangLab/HarfangLab_GetArtifactFilesystem.json",
+          "github_url": "https://github.com/StrangeBeeCorp/integrations/blob/main/.upstream/cortex/responders/HarfangLab/HarfangLab_GetArtifactFilesystem.json",
+          "upstream_url": "https://github.com/TheHive-Project/Cortex-Analyzers/blob/master/responders/HarfangLab",
+          "integration_type": null
+        },
+        {
+          "name": "HarfangLab-GetSessions",
+          "version": "1.0",
+          "author": "HarfangLab Product Team",
+          "license": "AGPL-V3",
+          "description": "Get sessions on a host",
+          "dataTypes": [
+            "thehive:case"
+          ],
+          "file": ".upstream/cortex/responders/HarfangLab/HarfangLab_GetSessions.json",
+          "url": "https://raw.githubusercontent.com/StrangeBeeCorp/integrations/refs/heads/main/.upstream/cortex/responders/HarfangLab/HarfangLab_GetSessions.json",
+          "github_url": "https://github.com/StrangeBeeCorp/integrations/blob/main/.upstream/cortex/responders/HarfangLab/HarfangLab_GetSessions.json",
+          "upstream_url": "https://github.com/TheHive-Project/Cortex-Analyzers/blob/master/responders/HarfangLab",
+          "integration_type": null
+        },
+        {
+          "name": "HarfangLab-SearchSourceIP",
+          "version": "1.0",
+          "author": "HarfangLab Product Team",
+          "license": "AGPL-V3",
+          "description": "Search an IP in HarfangLab EDR's telemetry",
+          "dataTypes": [
+            "thehive:case_artifact"
+          ],
+          "file": ".upstream/cortex/responders/HarfangLab/HarfangLab_SearchSourceIP.json",
+          "url": "https://raw.githubusercontent.com/StrangeBeeCorp/integrations/refs/heads/main/.upstream/cortex/responders/HarfangLab/HarfangLab_SearchSourceIP.json",
+          "github_url": "https://github.com/StrangeBeeCorp/integrations/blob/main/.upstream/cortex/responders/HarfangLab/HarfangLab_SearchSourceIP.json",
+          "upstream_url": "https://github.com/TheHive-Project/Cortex-Analyzers/blob/master/responders/HarfangLab",
+          "integration_type": null
+        },
+        {
+          "name": "HarfangLab-GetArtifactRamdump",
+          "version": "1.0",
+          "author": "HarfangLab Product Team",
+          "license": "AGPL-V3",
+          "description": "Get RAM dump artifact",
+          "dataTypes": [
+            "thehive:case"
+          ],
+          "file": ".upstream/cortex/responders/HarfangLab/HarfangLab_GetArtifactRamdump.json",
+          "url": "https://raw.githubusercontent.com/StrangeBeeCorp/integrations/refs/heads/main/.upstream/cortex/responders/HarfangLab/HarfangLab_GetArtifactRamdump.json",
+          "github_url": "https://github.com/StrangeBeeCorp/integrations/blob/main/.upstream/cortex/responders/HarfangLab/HarfangLab_GetArtifactRamdump.json",
           "upstream_url": "https://github.com/TheHive-Project/Cortex-Analyzers/blob/master/responders/HarfangLab",
           "integration_type": null
         },
@@ -8187,17 +8434,17 @@
           "integration_type": null
         },
         {
-          "name": "MetaDefenderCloud GetReport",
+          "name": "MetaDefenderCloud Scan",
           "version": "1.0",
           "author": "Davide Arcuri and Andrea Garavaglia, LDO-CERT",
           "license": "AGPL-V3",
-          "description": "Get the latest MetaDefender Cloud report for hash.",
+          "description": "Scan a file with MetaDefender Cloud",
           "dataTypes": [
-            "hash"
+            "file"
           ],
-          "file": ".upstream/cortex/analyzers/MetaDefender/MetaDefenderCloud_GetReport.json",
-          "url": "https://raw.githubusercontent.com/StrangeBeeCorp/integrations/refs/heads/main/.upstream/cortex/analyzers/MetaDefender/MetaDefenderCloud_GetReport.json",
-          "github_url": "https://github.com/StrangeBeeCorp/integrations/blob/main/.upstream/cortex/analyzers/MetaDefender/MetaDefenderCloud_GetReport.json",
+          "file": ".upstream/cortex/analyzers/MetaDefender/MetaDefenderCloud_Scan.json",
+          "url": "https://raw.githubusercontent.com/StrangeBeeCorp/integrations/refs/heads/main/.upstream/cortex/analyzers/MetaDefender/MetaDefenderCloud_Scan.json",
+          "github_url": "https://github.com/StrangeBeeCorp/integrations/blob/main/.upstream/cortex/analyzers/MetaDefender/MetaDefenderCloud_Scan.json",
           "upstream_url": "https://github.com/TheHive-Project/Cortex-Analyzers/blob/master/analyzers/MetaDefender",
           "integration_type": null
         },
@@ -8577,6 +8824,21 @@
     "integrations": {
       "analyzers": [
         {
+          "name": "MSDefenderForEndpoint HashReputation",
+          "version": "1.0",
+          "author": "Elina Galvao, StrangeBee",
+          "license": "AGPL-V3",
+          "description": "Check a file hash (SHA1 or SHA256) against Microsoft Defender for Endpoint: organization prevalence and related alerts.",
+          "dataTypes": [
+            "hash"
+          ],
+          "file": ".upstream/cortex/analyzers/MSDefenderForEndpoint/MSDefenderForEndpoint_HashReputation.json",
+          "url": "https://raw.githubusercontent.com/StrangeBeeCorp/integrations/refs/heads/main/.upstream/cortex/analyzers/MSDefenderForEndpoint/MSDefenderForEndpoint_HashReputation.json",
+          "github_url": "https://github.com/StrangeBeeCorp/integrations/blob/main/.upstream/cortex/analyzers/MSDefenderForEndpoint/MSDefenderForEndpoint_HashReputation.json",
+          "upstream_url": "https://github.com/TheHive-Project/Cortex-Analyzers/blob/master/analyzers/MSDefenderForEndpoint",
+          "integration_type": null
+        },
+        {
           "name": "MSDefenderForEndpoint DeviceLookup",
           "version": "1.0",
           "author": "Elina Galvao, StrangeBee",
@@ -8589,21 +8851,6 @@
           "file": ".upstream/cortex/analyzers/MSDefenderForEndpoint/MSDefenderForEndpoint_DeviceLookup.json",
           "url": "https://raw.githubusercontent.com/StrangeBeeCorp/integrations/refs/heads/main/.upstream/cortex/analyzers/MSDefenderForEndpoint/MSDefenderForEndpoint_DeviceLookup.json",
           "github_url": "https://github.com/StrangeBeeCorp/integrations/blob/main/.upstream/cortex/analyzers/MSDefenderForEndpoint/MSDefenderForEndpoint_DeviceLookup.json",
-          "upstream_url": "https://github.com/TheHive-Project/Cortex-Analyzers/blob/master/analyzers/MSDefenderForEndpoint",
-          "integration_type": null
-        },
-        {
-          "name": "MSDefenderForEndpoint HashReputation",
-          "version": "1.0",
-          "author": "Elina Galvao, StrangeBee",
-          "license": "AGPL-V3",
-          "description": "Check a file hash (SHA1 or SHA256) against Microsoft Defender for Endpoint: organization prevalence and related alerts.",
-          "dataTypes": [
-            "hash"
-          ],
-          "file": ".upstream/cortex/analyzers/MSDefenderForEndpoint/MSDefenderForEndpoint_HashReputation.json",
-          "url": "https://raw.githubusercontent.com/StrangeBeeCorp/integrations/refs/heads/main/.upstream/cortex/analyzers/MSDefenderForEndpoint/MSDefenderForEndpoint_HashReputation.json",
-          "github_url": "https://github.com/StrangeBeeCorp/integrations/blob/main/.upstream/cortex/analyzers/MSDefenderForEndpoint/MSDefenderForEndpoint_HashReputation.json",
           "upstream_url": "https://github.com/TheHive-Project/Cortex-Analyzers/blob/master/analyzers/MSDefenderForEndpoint",
           "integration_type": null
         }
@@ -8788,6 +9035,66 @@
           "github_url": "https://github.com/StrangeBeeCorp/integrations/blob/main/.upstream/cortex/responders/MSDefenderForEndpoint/MSDefenderForEndpoint_Unisolate.json",
           "upstream_url": "https://github.com/TheHive-Project/Cortex-Analyzers/blob/master/responders/MSDefenderForEndpoint",
           "integration_type": null
+        },
+        {
+          "name": "MSDefenderForEndpoint-RestrictAppExecution",
+          "version": "1.0",
+          "author": "Keijo Korte, Louis-Maximilien Dupouy",
+          "license": "AGPL-V3",
+          "description": "Restrict execution of all applications on the device except a predefined set",
+          "dataTypes": [
+            "thehive:case_artifact"
+          ],
+          "file": ".upstream/cortex/responders/MSDefenderForEndpoint/MSDefenderForEndpoint_RestrictAppExecution.json",
+          "url": "https://raw.githubusercontent.com/StrangeBeeCorp/integrations/refs/heads/main/.upstream/cortex/responders/MSDefenderForEndpoint/MSDefenderForEndpoint_RestrictAppExecution.json",
+          "github_url": "https://github.com/StrangeBeeCorp/integrations/blob/main/.upstream/cortex/responders/MSDefenderForEndpoint/MSDefenderForEndpoint_RestrictAppExecution.json",
+          "upstream_url": "https://github.com/TheHive-Project/Cortex-Analyzers/blob/master/responders/MSDefenderForEndpoint",
+          "integration_type": null
+        },
+        {
+          "name": "MSDefenderForEndpoint-IsolateMachine",
+          "version": "1.0",
+          "author": "Keijo Korte",
+          "license": "AGPL-V3",
+          "description": "Isolate machine with Microsoft Defender for Endpoints",
+          "dataTypes": [
+            "thehive:case_artifact"
+          ],
+          "file": ".upstream/cortex/responders/MSDefenderForEndpoint/MSDefenderForEndpoint_Isolate.json",
+          "url": "https://raw.githubusercontent.com/StrangeBeeCorp/integrations/refs/heads/main/.upstream/cortex/responders/MSDefenderForEndpoint/MSDefenderForEndpoint_Isolate.json",
+          "github_url": "https://github.com/StrangeBeeCorp/integrations/blob/main/.upstream/cortex/responders/MSDefenderForEndpoint/MSDefenderForEndpoint_Isolate.json",
+          "upstream_url": "https://github.com/TheHive-Project/Cortex-Analyzers/blob/master/responders/MSDefenderForEndpoint",
+          "integration_type": null
+        },
+        {
+          "name": "MSDefenderForEndpoint-UnRestrictAppExecution",
+          "version": "1.0",
+          "author": "Keijo Korte, Louis-Maximilien Dupouy",
+          "license": "AGPL-V3",
+          "description": "Enable execution of any application on the device",
+          "dataTypes": [
+            "thehive:case_artifact"
+          ],
+          "file": ".upstream/cortex/responders/MSDefenderForEndpoint/MSDefenderForEndpoint_UnRestrictAppExecution.json",
+          "url": "https://raw.githubusercontent.com/StrangeBeeCorp/integrations/refs/heads/main/.upstream/cortex/responders/MSDefenderForEndpoint/MSDefenderForEndpoint_UnRestrictAppExecution.json",
+          "github_url": "https://github.com/StrangeBeeCorp/integrations/blob/main/.upstream/cortex/responders/MSDefenderForEndpoint/MSDefenderForEndpoint_UnRestrictAppExecution.json",
+          "upstream_url": "https://github.com/TheHive-Project/Cortex-Analyzers/blob/master/responders/MSDefenderForEndpoint",
+          "integration_type": null
+        },
+        {
+          "name": "MSDefenderForEndpoint-UnisolateMachine",
+          "version": "1.0",
+          "author": "Keijo Korte",
+          "license": "AGPL-V3",
+          "description": "Unisolate machine with Microsoft Defender for Endpoints",
+          "dataTypes": [
+            "thehive:case_artifact"
+          ],
+          "file": ".upstream/cortex/responders/MSDefenderForEndpoint/MSDefenderForEndpoint_Unisolate.json",
+          "url": "https://raw.githubusercontent.com/StrangeBeeCorp/integrations/refs/heads/main/.upstream/cortex/responders/MSDefenderForEndpoint/MSDefenderForEndpoint_Unisolate.json",
+          "github_url": "https://github.com/StrangeBeeCorp/integrations/blob/main/.upstream/cortex/responders/MSDefenderForEndpoint/MSDefenderForEndpoint_Unisolate.json",
+          "upstream_url": "https://github.com/TheHive-Project/Cortex-Analyzers/blob/master/responders/MSDefenderForEndpoint",
+          "integration_type": null
         }
       ],
       "functions": []
@@ -8953,17 +9260,17 @@
           "integration_type": null
         },
         {
-          "name": "MSDefenderOffice365 allow",
+          "name": "MSDefenderOffice365 unblock",
           "version": "1.0",
-          "author": "Vito Piserchia",
+          "author": "Joe Lazaro",
           "license": "AGPL-V3",
-          "description": "Add entries to the Tenant Allow/Block List in the Microsoft 365 Defender",
+          "description": "Remove block entries from the Tenant Allow/Block List in the Microsoft 365 Defender",
           "dataTypes": [
             "thehive:case_artifact"
           ],
-          "file": ".upstream/cortex/responders/MSDefenderOffice365/MSDefenderOffice365_allow.json",
-          "url": "https://raw.githubusercontent.com/StrangeBeeCorp/integrations/refs/heads/main/.upstream/cortex/responders/MSDefenderOffice365/MSDefenderOffice365_allow.json",
-          "github_url": "https://github.com/StrangeBeeCorp/integrations/blob/main/.upstream/cortex/responders/MSDefenderOffice365/MSDefenderOffice365_allow.json",
+          "file": ".upstream/cortex/responders/MSDefenderOffice365/MSDefenderOffice365_unblock.json",
+          "url": "https://raw.githubusercontent.com/StrangeBeeCorp/integrations/refs/heads/main/.upstream/cortex/responders/MSDefenderOffice365/MSDefenderOffice365_unblock.json",
+          "github_url": "https://github.com/StrangeBeeCorp/integrations/blob/main/.upstream/cortex/responders/MSDefenderOffice365/MSDefenderOffice365_unblock.json",
           "upstream_url": "https://github.com/TheHive-Project/Cortex-Analyzers/blob/master/responders/MSDefenderOffice365",
           "integration_type": null
         }
@@ -9026,17 +9333,17 @@
     "integrations": {
       "analyzers": [
         {
-          "name": "MSEntraID GetDirectoryRoles",
+          "name": "MSEntraID GetSignInsByIP",
           "version": "1.0",
           "author": "3lina, StrangeBee",
           "license": "AGPL-V3",
-          "description": "List the Microsoft Entra ID directory roles (built-in admin roles) directly assigned to a user, to help prioritize investigations involving privileged accounts.",
+          "description": "Pull all Microsoft Entra ID sign ins across the tenant that originated from a given IP address, within the specified amount of time.",
           "dataTypes": [
-            "mail"
+            "ip"
           ],
-          "file": ".upstream/cortex/analyzers/MSEntraID/MSEntraID_GetDirectoryRoles.json",
-          "url": "https://raw.githubusercontent.com/StrangeBeeCorp/integrations/refs/heads/main/.upstream/cortex/analyzers/MSEntraID/MSEntraID_GetDirectoryRoles.json",
-          "github_url": "https://github.com/StrangeBeeCorp/integrations/blob/main/.upstream/cortex/analyzers/MSEntraID/MSEntraID_GetDirectoryRoles.json",
+          "file": ".upstream/cortex/analyzers/MSEntraID/MSEntraID_GetSignInsByIP.json",
+          "url": "https://raw.githubusercontent.com/StrangeBeeCorp/integrations/refs/heads/main/.upstream/cortex/analyzers/MSEntraID/MSEntraID_GetSignInsByIP.json",
+          "github_url": "https://github.com/StrangeBeeCorp/integrations/blob/main/.upstream/cortex/analyzers/MSEntraID/MSEntraID_GetSignInsByIP.json",
           "upstream_url": "https://github.com/TheHive-Project/Cortex-Analyzers/blob/master/analyzers/MSEntraID",
           "integration_type": null
         },
@@ -9136,6 +9443,51 @@
         }
       ],
       "responders": [
+        {
+          "name": "MSEntraID disableUser",
+          "version": "1.0",
+          "author": "nusatanra-self, StrangeBee",
+          "license": "AGPL-V3",
+          "description": "Disable user in Microsoft Entra ID for a User Principal Name. (mail)",
+          "dataTypes": [
+            "thehive:case_artifact"
+          ],
+          "file": ".upstream/cortex/responders/MSEntraID/MSEntraID_disableUser.json",
+          "url": "https://raw.githubusercontent.com/StrangeBeeCorp/integrations/refs/heads/main/.upstream/cortex/responders/MSEntraID/MSEntraID_disableUser.json",
+          "github_url": "https://github.com/StrangeBeeCorp/integrations/blob/main/.upstream/cortex/responders/MSEntraID/MSEntraID_disableUser.json",
+          "upstream_url": "https://github.com/TheHive-Project/Cortex-Analyzers/blob/master/responders/MSEntraID",
+          "integration_type": null
+        },
+        {
+          "name": "MSEntraID ForcePasswordReset",
+          "version": "1.0",
+          "author": "nusatanra-self, StrangeBee",
+          "license": "AGPL-V3",
+          "description": "Force password reset at next login for a User Principal Name. (mail)",
+          "dataTypes": [
+            "thehive:case_artifact"
+          ],
+          "file": ".upstream/cortex/responders/MSEntraID/MSEntraID_ForcePasswordReset.json",
+          "url": "https://raw.githubusercontent.com/StrangeBeeCorp/integrations/refs/heads/main/.upstream/cortex/responders/MSEntraID/MSEntraID_ForcePasswordReset.json",
+          "github_url": "https://github.com/StrangeBeeCorp/integrations/blob/main/.upstream/cortex/responders/MSEntraID/MSEntraID_ForcePasswordReset.json",
+          "upstream_url": "https://github.com/TheHive-Project/Cortex-Analyzers/blob/master/responders/MSEntraID",
+          "integration_type": null
+        },
+        {
+          "name": "MSEntraID ForcePasswordResetWithMFA",
+          "version": "1.0",
+          "author": "nusatanra-self, StrangeBee",
+          "license": "AGPL-V3",
+          "description": "Force password reset at next login with MFA verification before password change for a User Principal Name. (mail)",
+          "dataTypes": [
+            "thehive:case_artifact"
+          ],
+          "file": ".upstream/cortex/responders/MSEntraID/MSEntraID_ForcePasswordResetWithMFA.json",
+          "url": "https://raw.githubusercontent.com/StrangeBeeCorp/integrations/refs/heads/main/.upstream/cortex/responders/MSEntraID/MSEntraID_ForcePasswordResetWithMFA.json",
+          "github_url": "https://github.com/StrangeBeeCorp/integrations/blob/main/.upstream/cortex/responders/MSEntraID/MSEntraID_ForcePasswordResetWithMFA.json",
+          "upstream_url": "https://github.com/TheHive-Project/Cortex-Analyzers/blob/master/responders/MSEntraID",
+          "integration_type": null
+        },
         {
           "name": "MSEntraID revokeSignInSessions",
           "version": "1.1",
@@ -9403,15 +9755,14 @@
           "version": "1.0",
           "author": "RiskIQ",
           "license": "AGPL-V3",
-          "description": "RiskIQ: malware hashes from various sources associated with an IOC.",
+          "description": "RiskIQ: subdomains observed historically in pDNS records.",
           "dataTypes": [
-            "domain",
             "fqdn",
-            "ip"
+            "domain"
           ],
-          "file": ".upstream/cortex/analyzers/MSRiskIQ/RiskIQ_Malware.json",
-          "url": "https://raw.githubusercontent.com/StrangeBeeCorp/integrations/refs/heads/main/.upstream/cortex/analyzers/MSRiskIQ/RiskIQ_Malware.json",
-          "github_url": "https://github.com/StrangeBeeCorp/integrations/blob/main/.upstream/cortex/analyzers/MSRiskIQ/RiskIQ_Malware.json",
+          "file": ".upstream/cortex/analyzers/MSRiskIQ/RiskIQ_Subdomains.json",
+          "url": "https://raw.githubusercontent.com/StrangeBeeCorp/integrations/refs/heads/main/.upstream/cortex/analyzers/MSRiskIQ/RiskIQ_Subdomains.json",
+          "github_url": "https://github.com/StrangeBeeCorp/integrations/blob/main/.upstream/cortex/analyzers/MSRiskIQ/RiskIQ_Subdomains.json",
           "upstream_url": "https://github.com/TheHive-Project/Cortex-Analyzers/blob/master/analyzers/MSRiskIQ",
           "integration_type": null
         },
@@ -9600,28 +9951,28 @@
           "integration_type": null
         },
         {
-          "name": "RiskIQ Certificates",
+          "name": "RiskIQ Summary",
           "version": "1.0",
           "author": "RiskIQ",
           "license": "AGPL-V3",
-          "description": "RiskIQ: SSL/TLS certificates associated with an indicator.",
+          "description": "RiskIQ Illuminate and PassiveTotal datasets with records for an indicator.",
           "dataTypes": [
             "domain",
             "fqdn",
             "ip"
           ],
-          "file": ".upstream/cortex/analyzers/MSRiskIQ/RiskIQ_Certificates.json",
-          "url": "https://raw.githubusercontent.com/StrangeBeeCorp/integrations/refs/heads/main/.upstream/cortex/analyzers/MSRiskIQ/RiskIQ_Certificates.json",
-          "github_url": "https://github.com/StrangeBeeCorp/integrations/blob/main/.upstream/cortex/analyzers/MSRiskIQ/RiskIQ_Certificates.json",
+          "file": ".upstream/cortex/analyzers/MSRiskIQ/RiskIQ_Summary.json",
+          "url": "https://raw.githubusercontent.com/StrangeBeeCorp/integrations/refs/heads/main/.upstream/cortex/analyzers/MSRiskIQ/RiskIQ_Summary.json",
+          "github_url": "https://github.com/StrangeBeeCorp/integrations/blob/main/.upstream/cortex/analyzers/MSRiskIQ/RiskIQ_Summary.json",
           "upstream_url": "https://github.com/TheHive-Project/Cortex-Analyzers/blob/master/analyzers/MSRiskIQ",
           "integration_type": null
         },
         {
-          "name": "RiskIQ Resolutions",
+          "name": "RiskIQ HostpairParents",
           "version": "1.0",
           "author": "RiskIQ",
           "license": "AGPL-V3",
-          "description": "RiskIQ: PDNS resolutions for an IOC.",
+          "description": "RiskIQ: hosts with a parent web component relationship to an IOC.",
           "dataTypes": [
             "domain",
             "fqdn",
@@ -9739,6 +10090,23 @@
           "integration_type": null
         },
         {
+          "name": "PassiveTotal Host Pairs",
+          "version": "2.0",
+          "author": "Brandon Dixon (9bplus)",
+          "license": "AGPL-V3",
+          "description": "PassiveTotal Host Pairs Lookup.",
+          "dataTypes": [
+            "domain",
+            "fqdn",
+            "ip"
+          ],
+          "file": ".upstream/cortex/analyzers/MSRiskIQPassiveTotal/PassiveTotal_Host_Pairs.json",
+          "url": "https://raw.githubusercontent.com/StrangeBeeCorp/integrations/refs/heads/main/.upstream/cortex/analyzers/MSRiskIQPassiveTotal/PassiveTotal_Host_Pairs.json",
+          "github_url": "https://github.com/StrangeBeeCorp/integrations/blob/main/.upstream/cortex/analyzers/MSRiskIQPassiveTotal/PassiveTotal_Host_Pairs.json",
+          "upstream_url": "https://github.com/TheHive-Project/Cortex-Analyzers/blob/master/analyzers/MSRiskIQPassiveTotal",
+          "integration_type": null
+        },
+        {
           "name": "PassiveTotal Whois Details",
           "version": "2.0",
           "author": "CERT-BDF",
@@ -9758,7 +10126,7 @@
         {
           "name": "PassiveTotal Unique Resolutions",
           "version": "2.0",
-          "author": "CERT-BDF",
+          "author": "Brandon Dixon (9bplus)",
           "license": "AGPL-V3",
           "description": "PassiveTotal Unique Resolutions Lookup.",
           "dataTypes": [
@@ -10575,11 +10943,11 @@
     "integrations": {
       "analyzers": [
         {
-          "name": "OpenCTI v6 SearchObservables",
+          "name": "OpenCTI SearchExactObservable",
           "version": "2.0",
           "author": "ANSSI",
           "license": "AGPL-V3",
-          "description": "Query multiple OpenCTI v6 instances for a list of observables matching a pattern.",
+          "description": "Query multiple OpenCTI instances for a specific observable.",
           "dataTypes": [
             "domain",
             "ip",
@@ -10596,14 +10964,14 @@
             "filename",
             "mail-subject"
           ],
-          "file": ".upstream/cortex/analyzers/OpenCTI/OpenCTI_v6_SearchObservables.json",
-          "url": "https://raw.githubusercontent.com/StrangeBeeCorp/integrations/refs/heads/main/.upstream/cortex/analyzers/OpenCTI/OpenCTI_v6_SearchObservables.json",
-          "github_url": "https://github.com/StrangeBeeCorp/integrations/blob/main/.upstream/cortex/analyzers/OpenCTI/OpenCTI_v6_SearchObservables.json",
+          "file": ".upstream/cortex/analyzers/OpenCTI/OpenCTI_SearchExactObservable.json",
+          "url": "https://raw.githubusercontent.com/StrangeBeeCorp/integrations/refs/heads/main/.upstream/cortex/analyzers/OpenCTI/OpenCTI_SearchExactObservable.json",
+          "github_url": "https://github.com/StrangeBeeCorp/integrations/blob/main/.upstream/cortex/analyzers/OpenCTI/OpenCTI_SearchExactObservable.json",
           "upstream_url": "https://github.com/TheHive-Project/Cortex-Analyzers/blob/master/analyzers/OpenCTI",
           "integration_type": null
         },
         {
-          "name": "OpenCTI v6 SearchExactObservable",
+          "name": "OpenCTI SearchExactObservable",
           "version": "2.0",
           "author": "ANSSI",
           "license": "AGPL-V3",
@@ -10631,11 +10999,11 @@
           "integration_type": null
         },
         {
-          "name": "OpenCTI SearchExactObservable",
+          "name": "OpenCTI v6 SearchObservables",
           "version": "2.0",
           "author": "ANSSI",
           "license": "AGPL-V3",
-          "description": "Query multiple OpenCTI instances for a specific observable.",
+          "description": "Query multiple OpenCTI v6 instances for a list of observables matching a pattern.",
           "dataTypes": [
             "domain",
             "ip",
@@ -10652,9 +11020,9 @@
             "filename",
             "mail-subject"
           ],
-          "file": ".upstream/cortex/analyzers/OpenCTI/OpenCTI_SearchExactObservable.json",
-          "url": "https://raw.githubusercontent.com/StrangeBeeCorp/integrations/refs/heads/main/.upstream/cortex/analyzers/OpenCTI/OpenCTI_SearchExactObservable.json",
-          "github_url": "https://github.com/StrangeBeeCorp/integrations/blob/main/.upstream/cortex/analyzers/OpenCTI/OpenCTI_SearchExactObservable.json",
+          "file": ".upstream/cortex/analyzers/OpenCTI/OpenCTI_v6_SearchObservables.json",
+          "url": "https://raw.githubusercontent.com/StrangeBeeCorp/integrations/refs/heads/main/.upstream/cortex/analyzers/OpenCTI/OpenCTI_v6_SearchObservables.json",
+          "github_url": "https://github.com/StrangeBeeCorp/integrations/blob/main/.upstream/cortex/analyzers/OpenCTI/OpenCTI_v6_SearchObservables.json",
           "upstream_url": "https://github.com/TheHive-Project/Cortex-Analyzers/blob/master/analyzers/OpenCTI",
           "integration_type": null
         },
@@ -11048,6 +11416,21 @@
           "github_url": "https://github.com/StrangeBeeCorp/integrations/blob/main/.upstream/cortex/analyzers/PaloAltoAutofocus/Autofocus_GetSampleAnalysis.json",
           "upstream_url": "https://github.com/TheHive-Project/Cortex-Analyzers/blob/master/analyzers/PaloAltoAutofocus",
           "integration_type": null
+        },
+        {
+          "name": "Autofocus SearchJSON",
+          "version": "1.0",
+          "author": "ANSSI",
+          "license": "AGPL-V3",
+          "description": "Search samples in Autofocus with a full search query in JSON",
+          "dataTypes": [
+            "other"
+          ],
+          "file": ".upstream/cortex/analyzers/PaloAltoAutofocus/Autofocus_SearchJSON.json",
+          "url": "https://raw.githubusercontent.com/StrangeBeeCorp/integrations/refs/heads/main/.upstream/cortex/analyzers/PaloAltoAutofocus/Autofocus_SearchJSON.json",
+          "github_url": "https://github.com/StrangeBeeCorp/integrations/blob/main/.upstream/cortex/analyzers/PaloAltoAutofocus/Autofocus_SearchJSON.json",
+          "upstream_url": "https://github.com/TheHive-Project/Cortex-Analyzers/blob/master/analyzers/PaloAltoAutofocus",
+          "integration_type": null
         }
       ],
       "responders": [],
@@ -11169,13 +11552,13 @@
           "version": "1.0",
           "author": "Joe Lazaro",
           "license": "AGPL-V3",
-          "description": "Scan endpoints identified by hostname or IP list",
+          "description": "Isolate endpoints identified by hostname or IP list",
           "dataTypes": [
             "thehive:case_artifact"
           ],
-          "file": ".upstream/cortex/responders/PaloAltoCortexXDR/PaloAltoCortexXDR_scan.json",
-          "url": "https://raw.githubusercontent.com/StrangeBeeCorp/integrations/refs/heads/main/.upstream/cortex/responders/PaloAltoCortexXDR/PaloAltoCortexXDR_scan.json",
-          "github_url": "https://github.com/StrangeBeeCorp/integrations/blob/main/.upstream/cortex/responders/PaloAltoCortexXDR/PaloAltoCortexXDR_scan.json",
+          "file": ".upstream/cortex/responders/PaloAltoCortexXDR/PaloAltoCortexXDR_isolate.json",
+          "url": "https://raw.githubusercontent.com/StrangeBeeCorp/integrations/refs/heads/main/.upstream/cortex/responders/PaloAltoCortexXDR/PaloAltoCortexXDR_isolate.json",
+          "github_url": "https://github.com/StrangeBeeCorp/integrations/blob/main/.upstream/cortex/responders/PaloAltoCortexXDR/PaloAltoCortexXDR_isolate.json",
           "upstream_url": "https://github.com/TheHive-Project/Cortex-Analyzers/blob/master/responders/PaloAltoCortexXDR",
           "integration_type": null
         },
@@ -11206,6 +11589,21 @@
           "file": ".upstream/cortex/responders/PaloAltoCortexXDR/PaloAltoCortexXDR_unisolate.json",
           "url": "https://raw.githubusercontent.com/StrangeBeeCorp/integrations/refs/heads/main/.upstream/cortex/responders/PaloAltoCortexXDR/PaloAltoCortexXDR_unisolate.json",
           "github_url": "https://github.com/StrangeBeeCorp/integrations/blob/main/.upstream/cortex/responders/PaloAltoCortexXDR/PaloAltoCortexXDR_unisolate.json",
+          "upstream_url": "https://github.com/TheHive-Project/Cortex-Analyzers/blob/master/responders/PaloAltoCortexXDR",
+          "integration_type": null
+        },
+        {
+          "name": "PaloAltoCortexXDR block list",
+          "version": "1.0",
+          "author": "Joe Lazaro; Fabien Bloume, StrangeBee",
+          "license": "AGPL-V3",
+          "description": "Add a file hash to the Cortex XDR block list",
+          "dataTypes": [
+            "thehive:case_artifact"
+          ],
+          "file": ".upstream/cortex/responders/PaloAltoCortexXDR/PaloAltoCortexXDR_block_list.json",
+          "url": "https://raw.githubusercontent.com/StrangeBeeCorp/integrations/refs/heads/main/.upstream/cortex/responders/PaloAltoCortexXDR/PaloAltoCortexXDR_block_list.json",
+          "github_url": "https://github.com/StrangeBeeCorp/integrations/blob/main/.upstream/cortex/responders/PaloAltoCortexXDR/PaloAltoCortexXDR_block_list.json",
           "upstream_url": "https://github.com/TheHive-Project/Cortex-Analyzers/blob/master/responders/PaloAltoCortexXDR",
           "integration_type": null
         }
@@ -11253,7 +11651,7 @@
           "version": "1.0.0",
           "author": "Maxim Konakin, OSCD Initiative",
           "license": "AGPL-V3",
-          "description": "Unblock external user",
+          "description": "Unblock internal domain",
           "dataTypes": [
             "thehive:alert",
             "thehive:case_artifact",
@@ -11453,6 +11851,23 @@
           "integration_type": null
         },
         {
+          "name": "PaloAltoNGFW unblock external user",
+          "version": "1.0.0",
+          "author": "Maxim Konakin, OSCD Initiative",
+          "license": "AGPL-V3",
+          "description": "Unblock external user",
+          "dataTypes": [
+            "thehive:alert",
+            "thehive:case_artifact",
+            "thehive:case"
+          ],
+          "file": ".upstream/cortex/responders/PaloAltoNGFW/PaloAltoNGFW_unblock_external_user.json",
+          "url": "https://raw.githubusercontent.com/StrangeBeeCorp/integrations/refs/heads/main/.upstream/cortex/responders/PaloAltoNGFW/PaloAltoNGFW_unblock_external_user.json",
+          "github_url": "https://github.com/StrangeBeeCorp/integrations/blob/main/.upstream/cortex/responders/PaloAltoNGFW/PaloAltoNGFW_unblock_external_user.json",
+          "upstream_url": "https://github.com/TheHive-Project/Cortex-Analyzers/blob/master/responders/PaloAltoNGFW",
+          "integration_type": null
+        },
+        {
           "name": "PaloAltoNGFW block external IP address",
           "version": "2.0.0",
           "author": "Maxim Konakin, OSCD Initiative",
@@ -11508,15 +11923,134 @@
           "version": "1.0.0",
           "author": "Maxim Konakin, OSCD Initiative",
           "license": "AGPL-V3",
-          "description": "Unblock internal domain",
+          "description": "Block external domain",
           "dataTypes": [
             "thehive:alert",
             "thehive:case_artifact",
             "thehive:case"
           ],
-          "file": ".upstream/cortex/responders/PaloAltoNGFW/PaloAltoNGFW_unblock_internal_domain.json",
-          "url": "https://raw.githubusercontent.com/StrangeBeeCorp/integrations/refs/heads/main/.upstream/cortex/responders/PaloAltoNGFW/PaloAltoNGFW_unblock_internal_domain.json",
-          "github_url": "https://github.com/StrangeBeeCorp/integrations/blob/main/.upstream/cortex/responders/PaloAltoNGFW/PaloAltoNGFW_unblock_internal_domain.json",
+          "file": ".upstream/cortex/responders/PaloAltoNGFW/PaloAltoNGFW_block_external_domain.json",
+          "url": "https://raw.githubusercontent.com/StrangeBeeCorp/integrations/refs/heads/main/.upstream/cortex/responders/PaloAltoNGFW/PaloAltoNGFW_block_external_domain.json",
+          "github_url": "https://github.com/StrangeBeeCorp/integrations/blob/main/.upstream/cortex/responders/PaloAltoNGFW/PaloAltoNGFW_block_external_domain.json",
+          "upstream_url": "https://github.com/TheHive-Project/Cortex-Analyzers/blob/master/responders/PaloAltoNGFW",
+          "integration_type": null
+        },
+        {
+          "name": "PaloAltoNGFW unblock port for internal communication",
+          "version": "1.0.0",
+          "author": "Maxim Konakin, OSCD Initiative",
+          "license": "AGPL-V3",
+          "description": "Unblock internal port communication",
+          "dataTypes": [
+            "thehive:alert",
+            "thehive:case_artifact",
+            "thehive:case"
+          ],
+          "file": ".upstream/cortex/responders/PaloAltoNGFW/PaloAltoNGFW_unblock_port_for_internal_communication.json",
+          "url": "https://raw.githubusercontent.com/StrangeBeeCorp/integrations/refs/heads/main/.upstream/cortex/responders/PaloAltoNGFW/PaloAltoNGFW_unblock_port_for_internal_communication.json",
+          "github_url": "https://github.com/StrangeBeeCorp/integrations/blob/main/.upstream/cortex/responders/PaloAltoNGFW/PaloAltoNGFW_unblock_port_for_internal_communication.json",
+          "upstream_url": "https://github.com/TheHive-Project/Cortex-Analyzers/blob/master/responders/PaloAltoNGFW",
+          "integration_type": null
+        },
+        {
+          "name": "PaloAltoNGFW block external user",
+          "version": "1.0.0",
+          "author": "Maxim Konakin, OSCD Initiative",
+          "license": "AGPL-V3",
+          "description": "Block external user",
+          "dataTypes": [
+            "thehive:alert",
+            "thehive:case_artifact",
+            "thehive:case"
+          ],
+          "file": ".upstream/cortex/responders/PaloAltoNGFW/PaloAltoNGFW_block_external_user.json",
+          "url": "https://raw.githubusercontent.com/StrangeBeeCorp/integrations/refs/heads/main/.upstream/cortex/responders/PaloAltoNGFW/PaloAltoNGFW_block_external_user.json",
+          "github_url": "https://github.com/StrangeBeeCorp/integrations/blob/main/.upstream/cortex/responders/PaloAltoNGFW/PaloAltoNGFW_block_external_user.json",
+          "upstream_url": "https://github.com/TheHive-Project/Cortex-Analyzers/blob/master/responders/PaloAltoNGFW",
+          "integration_type": null
+        },
+        {
+          "name": "PaloAltoNGFW block internal IP address",
+          "version": "2.0.0",
+          "author": "Maxim Konakin, OSCD Initiative",
+          "license": "AGPL-V3",
+          "description": "Block internal IP address",
+          "dataTypes": [
+            "thehive:alert",
+            "thehive:case_artifact",
+            "thehive:case"
+          ],
+          "file": ".upstream/cortex/responders/PaloAltoNGFW/PaloAltoNGFW_block_internal_IP_address.json",
+          "url": "https://raw.githubusercontent.com/StrangeBeeCorp/integrations/refs/heads/main/.upstream/cortex/responders/PaloAltoNGFW/PaloAltoNGFW_block_internal_IP_address.json",
+          "github_url": "https://github.com/StrangeBeeCorp/integrations/blob/main/.upstream/cortex/responders/PaloAltoNGFW/PaloAltoNGFW_block_internal_IP_address.json",
+          "upstream_url": "https://github.com/TheHive-Project/Cortex-Analyzers/blob/master/responders/PaloAltoNGFW",
+          "integration_type": null
+        },
+        {
+          "name": "PaloAltoNGFW unblock internal user",
+          "version": "1.0.0",
+          "author": "Maxim Konakin, OSCD Initiative",
+          "license": "AGPL-V3",
+          "description": "Unblock internal user",
+          "dataTypes": [
+            "thehive:alert",
+            "thehive:case_artifact",
+            "thehive:case"
+          ],
+          "file": ".upstream/cortex/responders/PaloAltoNGFW/PaloAltoNGFW_unblock_internal_user.json",
+          "url": "https://raw.githubusercontent.com/StrangeBeeCorp/integrations/refs/heads/main/.upstream/cortex/responders/PaloAltoNGFW/PaloAltoNGFW_unblock_internal_user.json",
+          "github_url": "https://github.com/StrangeBeeCorp/integrations/blob/main/.upstream/cortex/responders/PaloAltoNGFW/PaloAltoNGFW_unblock_internal_user.json",
+          "upstream_url": "https://github.com/TheHive-Project/Cortex-Analyzers/blob/master/responders/PaloAltoNGFW",
+          "integration_type": null
+        },
+        {
+          "name": "PaloAltoNGFW unblock port for external communication",
+          "version": "1.0.0",
+          "author": "Maxim Konakin, OSCD Initiative",
+          "license": "AGPL-V3",
+          "description": "Unblock external port communication",
+          "dataTypes": [
+            "thehive:alert",
+            "thehive:case_artifact",
+            "thehive:case"
+          ],
+          "file": ".upstream/cortex/responders/PaloAltoNGFW/PaloAltoNGFW_unblock_port_for_external_communication.json",
+          "url": "https://raw.githubusercontent.com/StrangeBeeCorp/integrations/refs/heads/main/.upstream/cortex/responders/PaloAltoNGFW/PaloAltoNGFW_unblock_port_for_external_communication.json",
+          "github_url": "https://github.com/StrangeBeeCorp/integrations/blob/main/.upstream/cortex/responders/PaloAltoNGFW/PaloAltoNGFW_unblock_port_for_external_communication.json",
+          "upstream_url": "https://github.com/TheHive-Project/Cortex-Analyzers/blob/master/responders/PaloAltoNGFW",
+          "integration_type": null
+        },
+        {
+          "name": "PaloAltoNGFW block internal domain",
+          "version": "2.0.0",
+          "author": "Maxim Konakin, OSCD Initiative",
+          "license": "AGPL-V3",
+          "description": "Block internal domain",
+          "dataTypes": [
+            "thehive:alert",
+            "thehive:case_artifact",
+            "thehive:case"
+          ],
+          "file": ".upstream/cortex/responders/PaloAltoNGFW/PaloAltoNGFW_block_internal_domain.json",
+          "url": "https://raw.githubusercontent.com/StrangeBeeCorp/integrations/refs/heads/main/.upstream/cortex/responders/PaloAltoNGFW/PaloAltoNGFW_block_internal_domain.json",
+          "github_url": "https://github.com/StrangeBeeCorp/integrations/blob/main/.upstream/cortex/responders/PaloAltoNGFW/PaloAltoNGFW_block_internal_domain.json",
+          "upstream_url": "https://github.com/TheHive-Project/Cortex-Analyzers/blob/master/responders/PaloAltoNGFW",
+          "integration_type": null
+        },
+        {
+          "name": "PaloAltoNGFW unblock external IP address",
+          "version": "1.0.0",
+          "author": "Maxim Konakin, OSCD Initiative",
+          "license": "AGPL-V3",
+          "description": "Unblock external ip",
+          "dataTypes": [
+            "thehive:alert",
+            "thehive:case_artifact",
+            "thehive:case"
+          ],
+          "file": ".upstream/cortex/responders/PaloAltoNGFW/PaloAltoNGFW_unblock_external_IP_address.json",
+          "url": "https://raw.githubusercontent.com/StrangeBeeCorp/integrations/refs/heads/main/.upstream/cortex/responders/PaloAltoNGFW/PaloAltoNGFW_unblock_external_IP_address.json",
+          "github_url": "https://github.com/StrangeBeeCorp/integrations/blob/main/.upstream/cortex/responders/PaloAltoNGFW/PaloAltoNGFW_unblock_external_IP_address.json",
           "upstream_url": "https://github.com/TheHive-Project/Cortex-Analyzers/blob/master/responders/PaloAltoNGFW",
           "integration_type": null
         }
@@ -11689,21 +12223,6 @@
     "integrations": {
       "analyzers": [
         {
-          "name": "PayloadSecurity File Analysis",
-          "version": "1.0",
-          "author": "Emmanuel Torquato",
-          "license": "AGPL-V3",
-          "description": "PayloadSecurity Sandbox File Analysis",
-          "dataTypes": [
-            "file"
-          ],
-          "file": ".upstream/cortex/analyzers/PayloadSecurity/PayloadSecurity_File_Analysis.json",
-          "url": "https://raw.githubusercontent.com/StrangeBeeCorp/integrations/refs/heads/main/.upstream/cortex/analyzers/PayloadSecurity/PayloadSecurity_File_Analysis.json",
-          "github_url": "https://github.com/StrangeBeeCorp/integrations/blob/main/.upstream/cortex/analyzers/PayloadSecurity/PayloadSecurity_File_Analysis.json",
-          "upstream_url": "https://github.com/TheHive-Project/Cortex-Analyzers/blob/master/analyzers/PayloadSecurity",
-          "integration_type": null
-        },
-        {
           "name": "PayloadSecurity Url Analysis",
           "version": "1.0",
           "author": "Emmanuel Torquato",
@@ -11715,6 +12234,21 @@
           "file": ".upstream/cortex/analyzers/PayloadSecurity/PayloadSecurity_Url_Analysis.json",
           "url": "https://raw.githubusercontent.com/StrangeBeeCorp/integrations/refs/heads/main/.upstream/cortex/analyzers/PayloadSecurity/PayloadSecurity_Url_Analysis.json",
           "github_url": "https://github.com/StrangeBeeCorp/integrations/blob/main/.upstream/cortex/analyzers/PayloadSecurity/PayloadSecurity_Url_Analysis.json",
+          "upstream_url": "https://github.com/TheHive-Project/Cortex-Analyzers/blob/master/analyzers/PayloadSecurity",
+          "integration_type": null
+        },
+        {
+          "name": "PayloadSecurity File Analysis",
+          "version": "1.0",
+          "author": "Emmanuel Torquato",
+          "license": "AGPL-V3",
+          "description": "PayloadSecurity Sandbox File Analysis",
+          "dataTypes": [
+            "file"
+          ],
+          "file": ".upstream/cortex/analyzers/PayloadSecurity/PayloadSecurity_File_Analysis.json",
+          "url": "https://raw.githubusercontent.com/StrangeBeeCorp/integrations/refs/heads/main/.upstream/cortex/analyzers/PayloadSecurity/PayloadSecurity_File_Analysis.json",
+          "github_url": "https://github.com/StrangeBeeCorp/integrations/blob/main/.upstream/cortex/analyzers/PayloadSecurity/PayloadSecurity_File_Analysis.json",
           "upstream_url": "https://github.com/TheHive-Project/Cortex-Analyzers/blob/master/analyzers/PayloadSecurity",
           "integration_type": null
         }
@@ -11816,21 +12350,6 @@
     "integrations": {
       "analyzers": [
         {
-          "name": "PhishingInitiative Scan",
-          "version": "1.0",
-          "author": "Remi Pointel",
-          "license": "AGPL-V3",
-          "description": "Use Phishing Initiative to scan a URL.",
-          "dataTypes": [
-            "url"
-          ],
-          "file": ".upstream/cortex/analyzers/PhishingInitiative/PhishingInitiative_Scan.json",
-          "url": "https://raw.githubusercontent.com/StrangeBeeCorp/integrations/refs/heads/main/.upstream/cortex/analyzers/PhishingInitiative/PhishingInitiative_Scan.json",
-          "github_url": "https://github.com/StrangeBeeCorp/integrations/blob/main/.upstream/cortex/analyzers/PhishingInitiative/PhishingInitiative_Scan.json",
-          "upstream_url": "https://github.com/TheHive-Project/Cortex-Analyzers/blob/master/analyzers/PhishingInitiative",
-          "integration_type": null
-        },
-        {
           "name": "PhishingInitiative Lookup",
           "version": "2.0",
           "author": "CERT-BDF",
@@ -11842,6 +12361,21 @@
           "file": ".upstream/cortex/analyzers/PhishingInitiative/PhishingInitiative_Lookup.json",
           "url": "https://raw.githubusercontent.com/StrangeBeeCorp/integrations/refs/heads/main/.upstream/cortex/analyzers/PhishingInitiative/PhishingInitiative_Lookup.json",
           "github_url": "https://github.com/StrangeBeeCorp/integrations/blob/main/.upstream/cortex/analyzers/PhishingInitiative/PhishingInitiative_Lookup.json",
+          "upstream_url": "https://github.com/TheHive-Project/Cortex-Analyzers/blob/master/analyzers/PhishingInitiative",
+          "integration_type": null
+        },
+        {
+          "name": "PhishingInitiative Scan",
+          "version": "1.0",
+          "author": "Remi Pointel",
+          "license": "AGPL-V3",
+          "description": "Use Phishing Initiative to scan a URL.",
+          "dataTypes": [
+            "url"
+          ],
+          "file": ".upstream/cortex/analyzers/PhishingInitiative/PhishingInitiative_Scan.json",
+          "url": "https://raw.githubusercontent.com/StrangeBeeCorp/integrations/refs/heads/main/.upstream/cortex/analyzers/PhishingInitiative/PhishingInitiative_Scan.json",
+          "github_url": "https://github.com/StrangeBeeCorp/integrations/blob/main/.upstream/cortex/analyzers/PhishingInitiative/PhishingInitiative_Scan.json",
           "upstream_url": "https://github.com/TheHive-Project/Cortex-Analyzers/blob/master/analyzers/PhishingInitiative",
           "integration_type": null
         }
@@ -12524,6 +13058,22 @@
           "github_url": "https://github.com/StrangeBeeCorp/integrations/blob/main/.upstream/cortex/analyzers/Robtex/Robtex_Reverse_PDNS_Query.json",
           "upstream_url": "https://github.com/TheHive-Project/Cortex-Analyzers/blob/master/analyzers/Robtex",
           "integration_type": null
+        },
+        {
+          "name": "Robtex Forward PDNS Query",
+          "version": "1.0",
+          "author": "Nils Kuhnert",
+          "license": "AGPL-V3",
+          "description": "Check domains and FQDNs using the Robtex passive DNS API.",
+          "dataTypes": [
+            "domain",
+            "fqdn"
+          ],
+          "file": ".upstream/cortex/analyzers/Robtex/Robtex_Forward_PDNS_Query.json",
+          "url": "https://raw.githubusercontent.com/StrangeBeeCorp/integrations/refs/heads/main/.upstream/cortex/analyzers/Robtex/Robtex_Forward_PDNS_Query.json",
+          "github_url": "https://github.com/StrangeBeeCorp/integrations/blob/main/.upstream/cortex/analyzers/Robtex/Robtex_Forward_PDNS_Query.json",
+          "upstream_url": "https://github.com/TheHive-Project/Cortex-Analyzers/blob/master/analyzers/Robtex",
+          "integration_type": null
         }
       ],
       "responders": [],
@@ -13093,7 +13643,7 @@
         {
           "name": "Shodan Host History",
           "version": "1.0",
-          "author": "ANSSI",
+          "author": "Sebastien Larinier @Sebdraven",
           "license": "AGPL-V3",
           "description": "Retrieve Shodan history scan results  for an IP address.",
           "dataTypes": [
@@ -13106,18 +13656,17 @@
           "integration_type": null
         },
         {
-          "name": "Shodan InfoDomain",
+          "name": "Shodan Host History",
           "version": "1.0",
           "author": "ANSSI",
           "license": "AGPL-V3",
-          "description": "Retrieve key Shodan information on a domain.",
+          "description": "Retrieve Shodan history scan results  for an IP address.",
           "dataTypes": [
-            "domain",
-            "fqdn"
+            "ip"
           ],
-          "file": ".upstream/cortex/analyzers/Shodan/Shodan_InfoDomain.json",
-          "url": "https://raw.githubusercontent.com/StrangeBeeCorp/integrations/refs/heads/main/.upstream/cortex/analyzers/Shodan/Shodan_InfoDomain.json",
-          "github_url": "https://github.com/StrangeBeeCorp/integrations/blob/main/.upstream/cortex/analyzers/Shodan/Shodan_InfoDomain.json",
+          "file": ".upstream/cortex/analyzers/Shodan/Shodan_Host_History.json",
+          "url": "https://raw.githubusercontent.com/StrangeBeeCorp/integrations/refs/heads/main/.upstream/cortex/analyzers/Shodan/Shodan_Host_History.json",
+          "github_url": "https://github.com/StrangeBeeCorp/integrations/blob/main/.upstream/cortex/analyzers/Shodan/Shodan_Host_History.json",
           "upstream_url": "https://github.com/TheHive-Project/Cortex-Analyzers/blob/master/analyzers/Shodan",
           "integration_type": null
         },
@@ -13334,12 +13883,12 @@
     },
     "useCases": [
       {
-        "name": "Notify Slack When an Alert Is Created in TheHive",
-        "description": "For each new alert in TheHive, create a Slack block message with a title, severity & link to the alert.",
+        "name": "Notify Slack When a Case Assignee Changes in TheHive",
+        "description": "For each assignee change for a case in TheHive, create a Slack block message and link to the case. @here will inform only active users.",
         "documentation": {
-          "file": "integrations/vendors/Slack/use-cases/slack-notifier-alert-creation.md",
-          "url": "https://raw.githubusercontent.com/StrangeBeeCorp/integrations/refs/heads/main/integrations/vendors/Slack/use-cases/slack-notifier-alert-creation.md",
-          "github_url": "https://github.com/StrangeBeeCorp/integrations/blob/main/integrations/vendors/Slack/use-cases/slack-notifier-alert-creation.md"
+          "file": "integrations/vendors/Slack/use-cases/slack-case-assignee-change.md",
+          "url": "https://raw.githubusercontent.com/StrangeBeeCorp/integrations/refs/heads/main/integrations/vendors/Slack/use-cases/slack-case-assignee-change.md",
+          "github_url": "https://github.com/StrangeBeeCorp/integrations/blob/main/integrations/vendors/Slack/use-cases/slack-case-assignee-change.md"
         },
         "tags": [
           "slack",
@@ -13348,12 +13897,12 @@
         ]
       },
       {
-        "name": "Notify Slack When a Case Assignee Changes in TheHive",
-        "description": "For each assignee change for a case in TheHive, create a Slack block message and link to the case. @here will inform only active users.",
+        "name": "Notify Slack When an Alert Is Created in TheHive",
+        "description": "For each new alert in TheHive, create a Slack block message with a title, severity & link to the alert.",
         "documentation": {
-          "file": "integrations/vendors/Slack/use-cases/slack-case-assignee-change.md",
-          "url": "https://raw.githubusercontent.com/StrangeBeeCorp/integrations/refs/heads/main/integrations/vendors/Slack/use-cases/slack-case-assignee-change.md",
-          "github_url": "https://github.com/StrangeBeeCorp/integrations/blob/main/integrations/vendors/Slack/use-cases/slack-case-assignee-change.md"
+          "file": "integrations/vendors/Slack/use-cases/slack-notifier-alert-creation.md",
+          "url": "https://raw.githubusercontent.com/StrangeBeeCorp/integrations/refs/heads/main/integrations/vendors/Slack/use-cases/slack-notifier-alert-creation.md",
+          "github_url": "https://github.com/StrangeBeeCorp/integrations/blob/main/integrations/vendors/Slack/use-cases/slack-notifier-alert-creation.md"
         },
         "tags": [
           "slack",
@@ -13815,13 +14364,13 @@
     "integrations": {
       "analyzers": [
         {
-          "name": "Splunk Search User Agent",
+          "name": "Splunk Search IP",
           "version": "3.0",
           "author": "Unit777, LetMeR00t",
           "license": "AGPL-V3",
-          "description": "Execute a savedsearch on a Splunk instance with a user agent as argument",
+          "description": "Execute a savedsearch on a Splunk instance with an IP as argument",
           "dataTypes": [
-            "user-agent"
+            "ip"
           ],
           "file": ".upstream/cortex/analyzers/Splunk/Splunk_Search_user_agent.json",
           "url": "https://raw.githubusercontent.com/StrangeBeeCorp/integrations/refs/heads/main/.upstream/cortex/analyzers/Splunk/Splunk_Search_user_agent.json",
@@ -13877,14 +14426,13 @@
           "integration_type": null
         },
         {
-          "name": "Splunk Search URL URI Path",
+          "name": "Splunk Search Registry",
           "version": "3.0",
           "author": "Unit777, LetMeR00t",
           "license": "AGPL-V3",
-          "description": "Execute a savedsearch on a Splunk instance with an URL or a URI path as argument",
+          "description": "Execute a savedsearch on a Splunk instance with a registry data as argument",
           "dataTypes": [
-            "url",
-            "uri_path"
+            "registry"
           ],
           "file": ".upstream/cortex/analyzers/Splunk/Splunk_Search_url_uri_path.json",
           "url": "https://raw.githubusercontent.com/StrangeBeeCorp/integrations/refs/heads/main/.upstream/cortex/analyzers/Splunk/Splunk_Search_url_uri_path.json",
@@ -13958,10 +14506,10 @@
           "version": "3.0",
           "author": "Unit777, LetMeR00t",
           "license": "AGPL-V3",
-          "description": "Execute a savedsearch on a Splunk instance with a file/filename as argument",
+          "description": "Execute a savedsearch on a Splunk instance with an URL or a URI path as argument",
           "dataTypes": [
-            "file",
-            "filename"
+            "url",
+            "uri_path"
           ],
           "file": ".upstream/cortex/analyzers/Splunk/Splunk_Search_file_filename.json",
           "url": "https://raw.githubusercontent.com/StrangeBeeCorp/integrations/refs/heads/main/.upstream/cortex/analyzers/Splunk/Splunk_Search_file_filename.json",
@@ -13981,6 +14529,68 @@
           "file": ".upstream/cortex/analyzers/Splunk/Splunk_Search_registry.json",
           "url": "https://raw.githubusercontent.com/StrangeBeeCorp/integrations/refs/heads/main/.upstream/cortex/analyzers/Splunk/Splunk_Search_registry.json",
           "github_url": "https://github.com/StrangeBeeCorp/integrations/blob/main/.upstream/cortex/analyzers/Splunk/Splunk_Search_registry.json",
+          "upstream_url": "https://github.com/TheHive-Project/Cortex-Analyzers/blob/master/analyzers/Splunk",
+          "integration_type": null
+        },
+        {
+          "name": "Splunk Search File Filename",
+          "version": "3.0",
+          "author": "Unit777, LetMeR00t",
+          "license": "AGPL-V3",
+          "description": "Execute a savedsearch on a Splunk instance with a file/filename as argument",
+          "dataTypes": [
+            "file",
+            "filename"
+          ],
+          "file": ".upstream/cortex/analyzers/Splunk/Splunk_Search_file_filename.json",
+          "url": "https://raw.githubusercontent.com/StrangeBeeCorp/integrations/refs/heads/main/.upstream/cortex/analyzers/Splunk/Splunk_Search_file_filename.json",
+          "github_url": "https://github.com/StrangeBeeCorp/integrations/blob/main/.upstream/cortex/analyzers/Splunk/Splunk_Search_file_filename.json",
+          "upstream_url": "https://github.com/TheHive-Project/Cortex-Analyzers/blob/master/analyzers/Splunk",
+          "integration_type": null
+        },
+        {
+          "name": "Splunk Search Hash",
+          "version": "3.0",
+          "author": "Unit777, LetMeR00t",
+          "license": "AGPL-V3",
+          "description": "Execute a savedsearch on a Splunk instance with a hash as argument",
+          "dataTypes": [
+            "hash"
+          ],
+          "file": ".upstream/cortex/analyzers/Splunk/Splunk_Search_hash.json",
+          "url": "https://raw.githubusercontent.com/StrangeBeeCorp/integrations/refs/heads/main/.upstream/cortex/analyzers/Splunk/Splunk_Search_hash.json",
+          "github_url": "https://github.com/StrangeBeeCorp/integrations/blob/main/.upstream/cortex/analyzers/Splunk/Splunk_Search_hash.json",
+          "upstream_url": "https://github.com/TheHive-Project/Cortex-Analyzers/blob/master/analyzers/Splunk",
+          "integration_type": null
+        },
+        {
+          "name": "Splunk Search User Agent",
+          "version": "3.0",
+          "author": "Unit777, LetMeR00t",
+          "license": "AGPL-V3",
+          "description": "Execute a savedsearch on a Splunk instance with a user agent as argument",
+          "dataTypes": [
+            "user-agent"
+          ],
+          "file": ".upstream/cortex/analyzers/Splunk/Splunk_Search_user_agent.json",
+          "url": "https://raw.githubusercontent.com/StrangeBeeCorp/integrations/refs/heads/main/.upstream/cortex/analyzers/Splunk/Splunk_Search_user_agent.json",
+          "github_url": "https://github.com/StrangeBeeCorp/integrations/blob/main/.upstream/cortex/analyzers/Splunk/Splunk_Search_user_agent.json",
+          "upstream_url": "https://github.com/TheHive-Project/Cortex-Analyzers/blob/master/analyzers/Splunk",
+          "integration_type": null
+        },
+        {
+          "name": "Splunk Search Mail Subject",
+          "version": "3.0",
+          "author": "Unit777, LetMeR00t",
+          "license": "AGPL-V3",
+          "description": "Execute a savedsearch on a Splunk instance with a mail subject as argument",
+          "dataTypes": [
+            "mail_subject",
+            "mail-subject"
+          ],
+          "file": ".upstream/cortex/analyzers/Splunk/Splunk_Search_mail_subject.json",
+          "url": "https://raw.githubusercontent.com/StrangeBeeCorp/integrations/refs/heads/main/.upstream/cortex/analyzers/Splunk/Splunk_Search_mail_subject.json",
+          "github_url": "https://github.com/StrangeBeeCorp/integrations/blob/main/.upstream/cortex/analyzers/Splunk/Splunk_Search_mail_subject.json",
           "upstream_url": "https://github.com/TheHive-Project/Cortex-Analyzers/blob/master/analyzers/Splunk",
           "integration_type": null
         }
@@ -15305,6 +15915,23 @@
     "integrations": {
       "analyzers": [
         {
+          "name": "Urlscan.io Scan",
+          "version": "0.2.0",
+          "author": "ninoseki; Kyle Parrish (@arnydo); Fabien Bloume, StrangeBee",
+          "license": "MIT",
+          "description": "Scan URLs on urlscan.io",
+          "dataTypes": [
+            "url",
+            "domain",
+            "fqdn"
+          ],
+          "file": ".upstream/cortex/analyzers/Urlscan.io/Urlscan_Scan.json",
+          "url": "https://raw.githubusercontent.com/StrangeBeeCorp/integrations/refs/heads/main/.upstream/cortex/analyzers/Urlscan.io/Urlscan_Scan.json",
+          "github_url": "https://github.com/StrangeBeeCorp/integrations/blob/main/.upstream/cortex/analyzers/Urlscan.io/Urlscan_Scan.json",
+          "upstream_url": "https://github.com/TheHive-Project/Cortex-Analyzers/blob/master/analyzers/Urlscan.io",
+          "integration_type": null
+        },
+        {
           "name": "Urlscan.io Search",
           "version": "0.2.0",
           "author": "ninoseki, Kyle Parrish (@arnydo)",
@@ -15320,23 +15947,6 @@
           "file": ".upstream/cortex/analyzers/Urlscan.io/Urlscan_Search.json",
           "url": "https://raw.githubusercontent.com/StrangeBeeCorp/integrations/refs/heads/main/.upstream/cortex/analyzers/Urlscan.io/Urlscan_Search.json",
           "github_url": "https://github.com/StrangeBeeCorp/integrations/blob/main/.upstream/cortex/analyzers/Urlscan.io/Urlscan_Search.json",
-          "upstream_url": "https://github.com/TheHive-Project/Cortex-Analyzers/blob/master/analyzers/Urlscan.io",
-          "integration_type": null
-        },
-        {
-          "name": "Urlscan.io Scan",
-          "version": "0.2.0",
-          "author": "ninoseki; Kyle Parrish (@arnydo); Fabien Bloume, StrangeBee",
-          "license": "MIT",
-          "description": "Scan URLs on urlscan.io",
-          "dataTypes": [
-            "url",
-            "domain",
-            "fqdn"
-          ],
-          "file": ".upstream/cortex/analyzers/Urlscan.io/Urlscan_Scan.json",
-          "url": "https://raw.githubusercontent.com/StrangeBeeCorp/integrations/refs/heads/main/.upstream/cortex/analyzers/Urlscan.io/Urlscan_Scan.json",
-          "github_url": "https://github.com/StrangeBeeCorp/integrations/blob/main/.upstream/cortex/analyzers/Urlscan.io/Urlscan_Scan.json",
           "upstream_url": "https://github.com/TheHive-Project/Cortex-Analyzers/blob/master/analyzers/Urlscan.io",
           "integration_type": null
         }
@@ -15713,18 +16323,17 @@
           "integration_type": null
         },
         {
-          "name": "VirusTotal Scan",
+          "name": "VirusTotal Rescan",
           "version": "3.1",
-          "author": "CERT-BDF, StrangeBee",
+          "author": "CERT-LDO",
           "license": "AGPL-V3",
-          "description": "Use VirusTotal to scan a file or URL.",
+          "description": "Use VirusTotal to run new analysis on hash.",
           "dataTypes": [
-            "file",
-            "url"
+            "hash"
           ],
-          "file": ".upstream/cortex/analyzers/VirusTotal/VirusTotal_Scan.json",
-          "url": "https://raw.githubusercontent.com/StrangeBeeCorp/integrations/refs/heads/main/.upstream/cortex/analyzers/VirusTotal/VirusTotal_Scan.json",
-          "github_url": "https://github.com/StrangeBeeCorp/integrations/blob/main/.upstream/cortex/analyzers/VirusTotal/VirusTotal_Scan.json",
+          "file": ".upstream/cortex/analyzers/VirusTotal/VirusTotal_Rescan.json",
+          "url": "https://raw.githubusercontent.com/StrangeBeeCorp/integrations/refs/heads/main/.upstream/cortex/analyzers/VirusTotal/VirusTotal_Rescan.json",
+          "github_url": "https://github.com/StrangeBeeCorp/integrations/blob/main/.upstream/cortex/analyzers/VirusTotal/VirusTotal_Rescan.json",
           "upstream_url": "https://github.com/TheHive-Project/Cortex-Analyzers/blob/master/analyzers/VirusTotal",
           "integration_type": null
         },
@@ -16052,6 +16661,36 @@
           "file": ".upstream/cortex/responders/Watcher/Watcher_Transfer.json",
           "url": "https://raw.githubusercontent.com/StrangeBeeCorp/integrations/refs/heads/main/.upstream/cortex/responders/Watcher/Watcher_Transfer.json",
           "github_url": "https://github.com/StrangeBeeCorp/integrations/blob/main/.upstream/cortex/responders/Watcher/Watcher_Transfer.json",
+          "upstream_url": "https://github.com/TheHive-Project/Cortex-Analyzers/blob/master/responders/Watcher",
+          "integration_type": null
+        },
+        {
+          "name": "Watcher Update",
+          "version": "1.2",
+          "author": "THA-CERT // YNE",
+          "license": "AGPL-V3",
+          "description": "Update domain in Watcher. Required tags: watcher:module=LegitDomain|WebsiteMonitoring. For LegitDomain: watcher:repurchased=Yes/No, watcher:contact=email (optional). For WebsiteMonitoring: watcher:legitimacy=2-6, watcher:takedown_request=Yes/No, watcher:legal_team=Yes/No, watcher:blocking_request=Yes/No",
+          "dataTypes": [
+            "thehive:case_artifact"
+          ],
+          "file": ".upstream/cortex/responders/Watcher/Watcher_Update.json",
+          "url": "https://raw.githubusercontent.com/StrangeBeeCorp/integrations/refs/heads/main/.upstream/cortex/responders/Watcher/Watcher_Update.json",
+          "github_url": "https://github.com/StrangeBeeCorp/integrations/blob/main/.upstream/cortex/responders/Watcher/Watcher_Update.json",
+          "upstream_url": "https://github.com/TheHive-Project/Cortex-Analyzers/blob/master/responders/Watcher",
+          "integration_type": null
+        },
+        {
+          "name": "Watcher Remove",
+          "version": "1.2",
+          "author": "THA-CERT // YNE",
+          "license": "AGPL-V3",
+          "description": "Remove domain from Watcher. Required tag: watcher:module=LegitDomain|WebsiteMonitoring",
+          "dataTypes": [
+            "thehive:case_artifact"
+          ],
+          "file": ".upstream/cortex/responders/Watcher/Watcher_Remove.json",
+          "url": "https://raw.githubusercontent.com/StrangeBeeCorp/integrations/refs/heads/main/.upstream/cortex/responders/Watcher/Watcher_Remove.json",
+          "github_url": "https://github.com/StrangeBeeCorp/integrations/blob/main/.upstream/cortex/responders/Watcher/Watcher_Remove.json",
           "upstream_url": "https://github.com/TheHive-Project/Cortex-Analyzers/blob/master/responders/Watcher",
           "integration_type": null
         }
@@ -16569,21 +17208,6 @@
           "integration_type": null
         },
         {
-          "name": "ZscalerZIA RemoveFromURLCategory",
-          "version": "1.0",
-          "author": "Fabien Bloume, StrangeBee",
-          "license": "AGPL-V3",
-          "description": "Remove observables (domain, fqdn, url, ip, cidr) from a custom ZIA URL category",
-          "dataTypes": [
-            "thehive:case_artifact"
-          ],
-          "file": ".upstream/cortex/responders/Zscaler/ZscalerZIA_RemoveFromURLCategory.json",
-          "url": "https://raw.githubusercontent.com/StrangeBeeCorp/integrations/refs/heads/main/.upstream/cortex/responders/Zscaler/ZscalerZIA_RemoveFromURLCategory.json",
-          "github_url": "https://github.com/StrangeBeeCorp/integrations/blob/main/.upstream/cortex/responders/Zscaler/ZscalerZIA_RemoveFromURLCategory.json",
-          "upstream_url": "https://github.com/TheHive-Project/Cortex-Analyzers/blob/master/responders/Zscaler",
-          "integration_type": null
-        },
-        {
           "name": "ZscalerZIA AddToURLCategoryWildcard",
           "version": "1.0",
           "author": "Fabien Bloume, StrangeBee",
@@ -16629,6 +17253,36 @@
           "integration_type": null
         },
         {
+          "name": "ZscalerZIA RemoveFromATPDenylistWildcard",
+          "version": "1.0",
+          "author": "Fabien Bloume, StrangeBee",
+          "license": "AGPL-V3",
+          "description": "Remove a domain and all its subdomains from the ZIA ATP Denylist (Policy > Security > Advanced Threat Protection > Blocked Malicious URLs)",
+          "dataTypes": [
+            "thehive:case_artifact"
+          ],
+          "file": ".upstream/cortex/responders/Zscaler/ZscalerZIA_RemoveFromATPDenylistWildcard.json",
+          "url": "https://raw.githubusercontent.com/StrangeBeeCorp/integrations/refs/heads/main/.upstream/cortex/responders/Zscaler/ZscalerZIA_RemoveFromATPDenylistWildcard.json",
+          "github_url": "https://github.com/StrangeBeeCorp/integrations/blob/main/.upstream/cortex/responders/Zscaler/ZscalerZIA_RemoveFromATPDenylistWildcard.json",
+          "upstream_url": "https://github.com/TheHive-Project/Cortex-Analyzers/blob/master/responders/Zscaler",
+          "integration_type": null
+        },
+        {
+          "name": "ZscalerZIA RemoveFromATPDenylistWildcard",
+          "version": "1.0",
+          "author": "Fabien Bloume, StrangeBee",
+          "license": "AGPL-V3",
+          "description": "Remove observables (domain, fqdn, url, ip, cidr) from a custom ZIA URL category",
+          "dataTypes": [
+            "thehive:case_artifact"
+          ],
+          "file": ".upstream/cortex/responders/Zscaler/ZscalerZIA_RemoveFromURLCategory.json",
+          "url": "https://raw.githubusercontent.com/StrangeBeeCorp/integrations/refs/heads/main/.upstream/cortex/responders/Zscaler/ZscalerZIA_RemoveFromURLCategory.json",
+          "github_url": "https://github.com/StrangeBeeCorp/integrations/blob/main/.upstream/cortex/responders/Zscaler/ZscalerZIA_RemoveFromURLCategory.json",
+          "upstream_url": "https://github.com/TheHive-Project/Cortex-Analyzers/blob/master/responders/Zscaler",
+          "integration_type": null
+        },
+        {
           "name": "ZscalerZIA AddToATPSecurityExceptions",
           "version": "1.0",
           "author": "Fabien Bloume, StrangeBee",
@@ -16644,17 +17298,32 @@
           "integration_type": null
         },
         {
-          "name": "ZscalerZIA RemoveFromATPDenylistWildcard",
+          "name": "ZscalerZIA RemoveFromCloudFirewallRule",
           "version": "1.0",
           "author": "Fabien Bloume, StrangeBee",
           "license": "AGPL-V3",
-          "description": "Remove a domain and all its subdomains from the ZIA ATP Denylist (Policy > Security > Advanced Threat Protection > Blocked Malicious URLs)",
+          "description": "Remove an IP address or CIDR from the destination address list of a ZIA Cloud Firewall rule - network-layer block, all ports/protocols (Policy > Cloud Firewall)",
           "dataTypes": [
             "thehive:case_artifact"
           ],
-          "file": ".upstream/cortex/responders/Zscaler/ZscalerZIA_RemoveFromATPDenylistWildcard.json",
-          "url": "https://raw.githubusercontent.com/StrangeBeeCorp/integrations/refs/heads/main/.upstream/cortex/responders/Zscaler/ZscalerZIA_RemoveFromATPDenylistWildcard.json",
-          "github_url": "https://github.com/StrangeBeeCorp/integrations/blob/main/.upstream/cortex/responders/Zscaler/ZscalerZIA_RemoveFromATPDenylistWildcard.json",
+          "file": ".upstream/cortex/responders/Zscaler/ZscalerZIA_RemoveFromCloudFirewallRule.json",
+          "url": "https://raw.githubusercontent.com/StrangeBeeCorp/integrations/refs/heads/main/.upstream/cortex/responders/Zscaler/ZscalerZIA_RemoveFromCloudFirewallRule.json",
+          "github_url": "https://github.com/StrangeBeeCorp/integrations/blob/main/.upstream/cortex/responders/Zscaler/ZscalerZIA_RemoveFromCloudFirewallRule.json",
+          "upstream_url": "https://github.com/TheHive-Project/Cortex-Analyzers/blob/master/responders/Zscaler",
+          "integration_type": null
+        },
+        {
+          "name": "ZscalerZIA RemoveFromURLCategoryWildcard",
+          "version": "1.0",
+          "author": "Fabien Bloume, StrangeBee",
+          "license": "AGPL-V3",
+          "description": "Remove a domain and all its subdomains from a custom ZIA URL category",
+          "dataTypes": [
+            "thehive:case_artifact"
+          ],
+          "file": ".upstream/cortex/responders/Zscaler/ZscalerZIA_RemoveFromURLCategoryWildcard.json",
+          "url": "https://raw.githubusercontent.com/StrangeBeeCorp/integrations/refs/heads/main/.upstream/cortex/responders/Zscaler/ZscalerZIA_RemoveFromURLCategoryWildcard.json",
+          "github_url": "https://github.com/StrangeBeeCorp/integrations/blob/main/.upstream/cortex/responders/Zscaler/ZscalerZIA_RemoveFromURLCategoryWildcard.json",
           "upstream_url": "https://github.com/TheHive-Project/Cortex-Analyzers/blob/master/responders/Zscaler",
           "integration_type": null
         },

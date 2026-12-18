@@ -14,7 +14,7 @@ RiskIQ: malware hashes from various sources associated with an IOC.
 
 - **Author:** RiskIQ
 - **License:** AGPL-V3
-- **Data Types:** `domain`, `fqdn`, `ip`
+- **Data Types:** `fqdn`, `domain`
 
 #### [RiskIQ Summary v1.0](https://github.com/TheHive-Project/Cortex-Analyzers/blob/master/analyzers/MSRiskIQ)
 RiskIQ Illuminate and PassiveTotal datasets with records for an indicator.

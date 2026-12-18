@@ -90,21 +90,6 @@
         "integration_type": null
       },
       {
-        "name": "ZscalerZIA RemoveFromURLCategory",
-        "version": "1.0",
-        "author": "Fabien Bloume, StrangeBee",
-        "license": "AGPL-V3",
-        "description": "Remove observables (domain, fqdn, url, ip, cidr) from a custom ZIA URL category",
-        "dataTypes": [
-          "thehive:case_artifact"
-        ],
-        "file": ".upstream/cortex/responders/Zscaler/ZscalerZIA_RemoveFromURLCategory.json",
-        "url": "https://raw.githubusercontent.com/StrangeBeeCorp/integrations/refs/heads/main/.upstream/cortex/responders/Zscaler/ZscalerZIA_RemoveFromURLCategory.json",
-        "github_url": "https://github.com/StrangeBeeCorp/integrations/blob/main/.upstream/cortex/responders/Zscaler/ZscalerZIA_RemoveFromURLCategory.json",
-        "upstream_url": "https://github.com/TheHive-Project/Cortex-Analyzers/blob/master/responders/Zscaler",
-        "integration_type": null
-      },
-      {
         "name": "ZscalerZIA AddToURLCategoryWildcard",
         "version": "1.0",
         "author": "Fabien Bloume, StrangeBee",
@@ -150,6 +135,36 @@
         "integration_type": null
       },
       {
+        "name": "ZscalerZIA RemoveFromATPDenylistWildcard",
+        "version": "1.0",
+        "author": "Fabien Bloume, StrangeBee",
+        "license": "AGPL-V3",
+        "description": "Remove a domain and all its subdomains from the ZIA ATP Denylist (Policy > Security > Advanced Threat Protection > Blocked Malicious URLs)",
+        "dataTypes": [
+          "thehive:case_artifact"
+        ],
+        "file": ".upstream/cortex/responders/Zscaler/ZscalerZIA_RemoveFromATPDenylistWildcard.json",
+        "url": "https://raw.githubusercontent.com/StrangeBeeCorp/integrations/refs/heads/main/.upstream/cortex/responders/Zscaler/ZscalerZIA_RemoveFromATPDenylistWildcard.json",
+        "github_url": "https://github.com/StrangeBeeCorp/integrations/blob/main/.upstream/cortex/responders/Zscaler/ZscalerZIA_RemoveFromATPDenylistWildcard.json",
+        "upstream_url": "https://github.com/TheHive-Project/Cortex-Analyzers/blob/master/responders/Zscaler",
+        "integration_type": null
+      },
+      {
+        "name": "ZscalerZIA RemoveFromATPDenylistWildcard",
+        "version": "1.0",
+        "author": "Fabien Bloume, StrangeBee",
+        "license": "AGPL-V3",
+        "description": "Remove observables (domain, fqdn, url, ip, cidr) from a custom ZIA URL category",
+        "dataTypes": [
+          "thehive:case_artifact"
+        ],
+        "file": ".upstream/cortex/responders/Zscaler/ZscalerZIA_RemoveFromURLCategory.json",
+        "url": "https://raw.githubusercontent.com/StrangeBeeCorp/integrations/refs/heads/main/.upstream/cortex/responders/Zscaler/ZscalerZIA_RemoveFromURLCategory.json",
+        "github_url": "https://github.com/StrangeBeeCorp/integrations/blob/main/.upstream/cortex/responders/Zscaler/ZscalerZIA_RemoveFromURLCategory.json",
+        "upstream_url": "https://github.com/TheHive-Project/Cortex-Analyzers/blob/master/responders/Zscaler",
+        "integration_type": null
+      },
+      {
         "name": "ZscalerZIA AddToATPSecurityExceptions",
         "version": "1.0",
         "author": "Fabien Bloume, StrangeBee",
@@ -165,17 +180,32 @@
         "integration_type": null
       },
       {
-        "name": "ZscalerZIA RemoveFromATPDenylistWildcard",
+        "name": "ZscalerZIA RemoveFromCloudFirewallRule",
         "version": "1.0",
         "author": "Fabien Bloume, StrangeBee",
         "license": "AGPL-V3",
-        "description": "Remove a domain and all its subdomains from the ZIA ATP Denylist (Policy > Security > Advanced Threat Protection > Blocked Malicious URLs)",
+        "description": "Remove an IP address or CIDR from the destination address list of a ZIA Cloud Firewall rule - network-layer block, all ports/protocols (Policy > Cloud Firewall)",
         "dataTypes": [
           "thehive:case_artifact"
         ],
-        "file": ".upstream/cortex/responders/Zscaler/ZscalerZIA_RemoveFromATPDenylistWildcard.json",
-        "url": "https://raw.githubusercontent.com/StrangeBeeCorp/integrations/refs/heads/main/.upstream/cortex/responders/Zscaler/ZscalerZIA_RemoveFromATPDenylistWildcard.json",
-        "github_url": "https://github.com/StrangeBeeCorp/integrations/blob/main/.upstream/cortex/responders/Zscaler/ZscalerZIA_RemoveFromATPDenylistWildcard.json",
+        "file": ".upstream/cortex/responders/Zscaler/ZscalerZIA_RemoveFromCloudFirewallRule.json",
+        "url": "https://raw.githubusercontent.com/StrangeBeeCorp/integrations/refs/heads/main/.upstream/cortex/responders/Zscaler/ZscalerZIA_RemoveFromCloudFirewallRule.json",
+        "github_url": "https://github.com/StrangeBeeCorp/integrations/blob/main/.upstream/cortex/responders/Zscaler/ZscalerZIA_RemoveFromCloudFirewallRule.json",
+        "upstream_url": "https://github.com/TheHive-Project/Cortex-Analyzers/blob/master/responders/Zscaler",
+        "integration_type": null
+      },
+      {
+        "name": "ZscalerZIA RemoveFromURLCategoryWildcard",
+        "version": "1.0",
+        "author": "Fabien Bloume, StrangeBee",
+        "license": "AGPL-V3",
+        "description": "Remove a domain and all its subdomains from a custom ZIA URL category",
+        "dataTypes": [
+          "thehive:case_artifact"
+        ],
+        "file": ".upstream/cortex/responders/Zscaler/ZscalerZIA_RemoveFromURLCategoryWildcard.json",
+        "url": "https://raw.githubusercontent.com/StrangeBeeCorp/integrations/refs/heads/main/.upstream/cortex/responders/Zscaler/ZscalerZIA_RemoveFromURLCategoryWildcard.json",
+        "github_url": "https://github.com/StrangeBeeCorp/integrations/blob/main/.upstream/cortex/responders/Zscaler/ZscalerZIA_RemoveFromURLCategoryWildcard.json",
         "upstream_url": "https://github.com/TheHive-Project/Cortex-Analyzers/blob/master/responders/Zscaler",
         "integration_type": null
       },

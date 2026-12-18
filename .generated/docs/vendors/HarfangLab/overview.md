@@ -217,7 +217,35 @@ Kill a process
 
 - **Author:** HarfangLab Product Team
 - **License:** AGPL-V3
-- **Data Types:** `thehive:case`, `thehive:alert`
+- **Data Types:** `thehive:case`
+
+#### [HarfangLab-SearchHash v1.0](https://github.com/TheHive-Project/Cortex-Analyzers/blob/master/responders/HarfangLab)
+Search a hash in HarfangLab EDR's telemetry
+
+- **Author:** HarfangLab Product Team
+- **License:** AGPL-V3
+- **Data Types:** `thehive:case_artifact`
+
+#### [HarfangLab-GetProcesses v1.0](https://github.com/TheHive-Project/Cortex-Analyzers/blob/master/responders/HarfangLab)
+Get processes running on a host
+
+- **Author:** HarfangLab Product Team
+- **License:** AGPL-V3
+- **Data Types:** `thehive:case`
+
+#### [HarfangLab-GetArtifactUSN v1.0](https://github.com/TheHive-Project/Cortex-Analyzers/blob/master/responders/HarfangLab)
+Get USN logs artifact
+
+- **Author:** HarfangLab Product Team
+- **License:** AGPL-V3
+- **Data Types:** `thehive:case`
+
+#### [HarfangLab-SearchDestinationIP v1.0](https://github.com/TheHive-Project/Cortex-Analyzers/blob/master/responders/HarfangLab)
+Search an IP in HarfangLab EDR's telemetry
+
+- **Author:** HarfangLab Product Team
+- **License:** AGPL-V3
+- **Data Types:** `thehive:case_artifact`
 
 ---
 

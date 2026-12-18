@@ -41,17 +41,17 @@ free_subscription: false
 vendor_internal_page_content_url: https://raw.githubusercontent.com/StrangeBeeCorp/integrations/refs/heads/main/.generated/docs/vendors/MSEntraID/overview.md
 integrations:
   analyzers:
-  - name: MSEntraID GetDirectoryRoles
+  - name: MSEntraID GetSignInsByIP
     version: '1.0'
     author: 3lina, StrangeBee
     license: AGPL-V3
-    description: List the Microsoft Entra ID directory roles (built-in admin roles) directly assigned to a user, to help prioritize
-      investigations involving privileged accounts.
+    description: Pull all Microsoft Entra ID sign ins across the tenant that originated from a given IP address, within the
+      specified amount of time.
     dataTypes:
-    - mail
-    file: .upstream/cortex/analyzers/MSEntraID/MSEntraID_GetDirectoryRoles.json
-    url: https://raw.githubusercontent.com/StrangeBeeCorp/integrations/refs/heads/main/.upstream/cortex/analyzers/MSEntraID/MSEntraID_GetDirectoryRoles.json
-    github_url: https://github.com/StrangeBeeCorp/integrations/blob/main/.upstream/cortex/analyzers/MSEntraID/MSEntraID_GetDirectoryRoles.json
+    - ip
+    file: .upstream/cortex/analyzers/MSEntraID/MSEntraID_GetSignInsByIP.json
+    url: https://raw.githubusercontent.com/StrangeBeeCorp/integrations/refs/heads/main/.upstream/cortex/analyzers/MSEntraID/MSEntraID_GetSignInsByIP.json
+    github_url: https://github.com/StrangeBeeCorp/integrations/blob/main/.upstream/cortex/analyzers/MSEntraID/MSEntraID_GetSignInsByIP.json
     upstream_url: https://github.com/TheHive-Project/Cortex-Analyzers/blob/master/analyzers/MSEntraID
     integration_type: null
   - name: MSEntraID GetDirectoryAuditLogs
@@ -133,6 +133,43 @@ integrations:
     upstream_url: https://github.com/TheHive-Project/Cortex-Analyzers/blob/master/analyzers/MSEntraID
     integration_type: null
   responders:
+  - name: MSEntraID disableUser
+    version: '1.0'
+    author: nusatanra-self, StrangeBee
+    license: AGPL-V3
+    description: Disable user in Microsoft Entra ID for a User Principal Name. (mail)
+    dataTypes:
+    - thehive:case_artifact
+    file: .upstream/cortex/responders/MSEntraID/MSEntraID_disableUser.json
+    url: https://raw.githubusercontent.com/StrangeBeeCorp/integrations/refs/heads/main/.upstream/cortex/responders/MSEntraID/MSEntraID_disableUser.json
+    github_url: https://github.com/StrangeBeeCorp/integrations/blob/main/.upstream/cortex/responders/MSEntraID/MSEntraID_disableUser.json
+    upstream_url: https://github.com/TheHive-Project/Cortex-Analyzers/blob/master/responders/MSEntraID
+    integration_type: null
+  - name: MSEntraID ForcePasswordReset
+    version: '1.0'
+    author: nusatanra-self, StrangeBee
+    license: AGPL-V3
+    description: Force password reset at next login for a User Principal Name. (mail)
+    dataTypes:
+    - thehive:case_artifact
+    file: .upstream/cortex/responders/MSEntraID/MSEntraID_ForcePasswordReset.json
+    url: https://raw.githubusercontent.com/StrangeBeeCorp/integrations/refs/heads/main/.upstream/cortex/responders/MSEntraID/MSEntraID_ForcePasswordReset.json
+    github_url: https://github.com/StrangeBeeCorp/integrations/blob/main/.upstream/cortex/responders/MSEntraID/MSEntraID_ForcePasswordReset.json
+    upstream_url: https://github.com/TheHive-Project/Cortex-Analyzers/blob/master/responders/MSEntraID
+    integration_type: null
+  - name: MSEntraID ForcePasswordResetWithMFA
+    version: '1.0'
+    author: nusatanra-self, StrangeBee
+    license: AGPL-V3
+    description: Force password reset at next login with MFA verification before password change for a User Principal Name.
+      (mail)
+    dataTypes:
+    - thehive:case_artifact
+    file: .upstream/cortex/responders/MSEntraID/MSEntraID_ForcePasswordResetWithMFA.json
+    url: https://raw.githubusercontent.com/StrangeBeeCorp/integrations/refs/heads/main/.upstream/cortex/responders/MSEntraID/MSEntraID_ForcePasswordResetWithMFA.json
+    github_url: https://github.com/StrangeBeeCorp/integrations/blob/main/.upstream/cortex/responders/MSEntraID/MSEntraID_ForcePasswordResetWithMFA.json
+    upstream_url: https://github.com/TheHive-Project/Cortex-Analyzers/blob/master/responders/MSEntraID
+    integration_type: null
   - name: MSEntraID revokeSignInSessions
     version: '1.1'
     author: Daniel Weiner @dmweiner; revised by @jahamilto; Fabien Bloume, StrangeBee

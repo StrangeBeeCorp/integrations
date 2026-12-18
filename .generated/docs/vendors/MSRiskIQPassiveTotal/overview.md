@@ -16,6 +16,13 @@ PassiveTotal Malware Lookup.
 - **License:** AGPL-V3
 - **Data Types:** `domain`, `fqdn`, `ip`
 
+#### [PassiveTotal Host Pairs v2.0](https://github.com/TheHive-Project/Cortex-Analyzers/blob/master/analyzers/MSRiskIQPassiveTotal)
+PassiveTotal Host Pairs Lookup.
+
+- **Author:** Brandon Dixon (9bplus)
+- **License:** AGPL-V3
+- **Data Types:** `domain`, `fqdn`, `ip`
+
 #### [PassiveTotal Whois Details v2.0](https://github.com/TheHive-Project/Cortex-Analyzers/blob/master/analyzers/MSRiskIQPassiveTotal)
 PassiveTotal Whois Details Lookup.
 

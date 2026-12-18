@@ -313,11 +313,11 @@ integrations:
     github_url: https://github.com/StrangeBeeCorp/integrations/blob/main/.upstream/cortex/responders/HarfangLab/HarfangLab_GetStartupFiles.json
     upstream_url: https://github.com/TheHive-Project/Cortex-Analyzers/blob/master/responders/HarfangLab
     integration_type: null
-  - name: HarfangLab-GetPipes
+  - name: HarfangLab SearchDriverByHash
     version: '1.0'
     author: HarfangLab Product Team
     license: AGPL-V3
-    description: Get pipes on a host
+    description: Search a driver load in HarfangLab EDR's telemetry per hash
     dataTypes:
     - thehive:case
     file: .upstream/cortex/responders/HarfangLab/HarfangLab_GetPipes.json
@@ -349,16 +349,52 @@ integrations:
     github_url: https://github.com/StrangeBeeCorp/integrations/blob/main/.upstream/cortex/responders/HarfangLab/HarfangLab_GetBinary.json
     upstream_url: https://github.com/TheHive-Project/Cortex-Analyzers/blob/master/responders/HarfangLab
     integration_type: null
-  - name: HarfangLab-GetArtifactMFT
+  - name: HarfangLab-GetArtifactUSN
     version: '1.0'
     author: HarfangLab Product Team
     license: AGPL-V3
-    description: Get MFT artifact
+    description: Get USN logs artifact
     dataTypes:
     - thehive:case
-    file: .upstream/cortex/responders/HarfangLab/HarfangLab_GetArtifactMFT.json
-    url: https://raw.githubusercontent.com/StrangeBeeCorp/integrations/refs/heads/main/.upstream/cortex/responders/HarfangLab/HarfangLab_GetArtifactMFT.json
-    github_url: https://github.com/StrangeBeeCorp/integrations/blob/main/.upstream/cortex/responders/HarfangLab/HarfangLab_GetArtifactMFT.json
+    file: .upstream/cortex/responders/HarfangLab/HarfangLab_GetArtifactUSN.json
+    url: https://raw.githubusercontent.com/StrangeBeeCorp/integrations/refs/heads/main/.upstream/cortex/responders/HarfangLab/HarfangLab_GetArtifactUSN.json
+    github_url: https://github.com/StrangeBeeCorp/integrations/blob/main/.upstream/cortex/responders/HarfangLab/HarfangLab_GetArtifactUSN.json
+    upstream_url: https://github.com/TheHive-Project/Cortex-Analyzers/blob/master/responders/HarfangLab
+    integration_type: null
+  - name: HarfangLab-SearchDestinationIP
+    version: '1.0'
+    author: HarfangLab Product Team
+    license: AGPL-V3
+    description: Search an IP in HarfangLab EDR's telemetry
+    dataTypes:
+    - thehive:case_artifact
+    file: .upstream/cortex/responders/HarfangLab/HarfangLab_SearchDestinationIP.json
+    url: https://raw.githubusercontent.com/StrangeBeeCorp/integrations/refs/heads/main/.upstream/cortex/responders/HarfangLab/HarfangLab_SearchDestinationIP.json
+    github_url: https://github.com/StrangeBeeCorp/integrations/blob/main/.upstream/cortex/responders/HarfangLab/HarfangLab_SearchDestinationIP.json
+    upstream_url: https://github.com/TheHive-Project/Cortex-Analyzers/blob/master/responders/HarfangLab
+    integration_type: null
+  - name: HarfangLab-GetPersistence
+    version: '1.0'
+    author: HarfangLab Product Team
+    license: AGPL-V3
+    description: Get persistence items on a Linux host
+    dataTypes:
+    - thehive:case
+    file: .upstream/cortex/responders/HarfangLab/HarfangLab_GetPersistence.json
+    url: https://raw.githubusercontent.com/StrangeBeeCorp/integrations/refs/heads/main/.upstream/cortex/responders/HarfangLab/HarfangLab_GetPersistence.json
+    github_url: https://github.com/StrangeBeeCorp/integrations/blob/main/.upstream/cortex/responders/HarfangLab/HarfangLab_GetPersistence.json
+    upstream_url: https://github.com/TheHive-Project/Cortex-Analyzers/blob/master/responders/HarfangLab
+    integration_type: null
+  - name: HarfangLab-GetArtifactHives
+    version: '1.0'
+    author: HarfangLab Product Team
+    license: AGPL-V3
+    description: Get Hives artifact
+    dataTypes:
+    - thehive:case
+    file: .upstream/cortex/responders/HarfangLab/HarfangLab_GetArtifactHives.json
+    url: https://raw.githubusercontent.com/StrangeBeeCorp/integrations/refs/heads/main/.upstream/cortex/responders/HarfangLab/HarfangLab_GetArtifactHives.json
+    github_url: https://github.com/StrangeBeeCorp/integrations/blob/main/.upstream/cortex/responders/HarfangLab/HarfangLab_GetArtifactHives.json
     upstream_url: https://github.com/TheHive-Project/Cortex-Analyzers/blob/master/responders/HarfangLab
     integration_type: null
   - name: HarfangLab-GetSessions
@@ -395,6 +431,79 @@ integrations:
     file: .upstream/cortex/responders/HarfangLab/HarfangLab_GetArtifactPrefetch.json
     url: https://raw.githubusercontent.com/StrangeBeeCorp/integrations/refs/heads/main/.upstream/cortex/responders/HarfangLab/HarfangLab_GetArtifactPrefetch.json
     github_url: https://github.com/StrangeBeeCorp/integrations/blob/main/.upstream/cortex/responders/HarfangLab/HarfangLab_GetArtifactPrefetch.json
+    upstream_url: https://github.com/TheHive-Project/Cortex-Analyzers/blob/master/responders/HarfangLab
+    integration_type: null
+  - name: HarfangLab-KillProcess
+    version: '1.0'
+    author: HarfangLab Product Team
+    license: AGPL-V3
+    description: Kill a process
+    dataTypes:
+    - thehive:case
+    - thehive:alert
+    file: .upstream/cortex/responders/HarfangLab/HarfangLab_KillProcess.json
+    url: https://raw.githubusercontent.com/StrangeBeeCorp/integrations/refs/heads/main/.upstream/cortex/responders/HarfangLab/HarfangLab_KillProcess.json
+    github_url: https://github.com/StrangeBeeCorp/integrations/blob/main/.upstream/cortex/responders/HarfangLab/HarfangLab_KillProcess.json
+    upstream_url: https://github.com/TheHive-Project/Cortex-Analyzers/blob/master/responders/HarfangLab
+    integration_type: null
+  - name: HarfangLab-GetRunKeys
+    version: '1.0'
+    author: HarfangLab Product Team
+    license: AGPL-V3
+    description: Get RUN keys on a host
+    dataTypes:
+    - thehive:case
+    file: .upstream/cortex/responders/HarfangLab/HarfangLab_GetRunKeys.json
+    url: https://raw.githubusercontent.com/StrangeBeeCorp/integrations/refs/heads/main/.upstream/cortex/responders/HarfangLab/HarfangLab_GetRunKeys.json
+    github_url: https://github.com/StrangeBeeCorp/integrations/blob/main/.upstream/cortex/responders/HarfangLab/HarfangLab_GetRunKeys.json
+    upstream_url: https://github.com/TheHive-Project/Cortex-Analyzers/blob/master/responders/HarfangLab
+    integration_type: null
+  - name: HarfangLab-GetArtifactFilesystem
+    version: '1.0'
+    author: HarfangLab Product Team
+    license: AGPL-V3
+    description: Get Linux filesystem artifact
+    dataTypes:
+    - thehive:case
+    file: .upstream/cortex/responders/HarfangLab/HarfangLab_GetArtifactFilesystem.json
+    url: https://raw.githubusercontent.com/StrangeBeeCorp/integrations/refs/heads/main/.upstream/cortex/responders/HarfangLab/HarfangLab_GetArtifactFilesystem.json
+    github_url: https://github.com/StrangeBeeCorp/integrations/blob/main/.upstream/cortex/responders/HarfangLab/HarfangLab_GetArtifactFilesystem.json
+    upstream_url: https://github.com/TheHive-Project/Cortex-Analyzers/blob/master/responders/HarfangLab
+    integration_type: null
+  - name: HarfangLab-GetSessions
+    version: '1.0'
+    author: HarfangLab Product Team
+    license: AGPL-V3
+    description: Get sessions on a host
+    dataTypes:
+    - thehive:case
+    file: .upstream/cortex/responders/HarfangLab/HarfangLab_GetSessions.json
+    url: https://raw.githubusercontent.com/StrangeBeeCorp/integrations/refs/heads/main/.upstream/cortex/responders/HarfangLab/HarfangLab_GetSessions.json
+    github_url: https://github.com/StrangeBeeCorp/integrations/blob/main/.upstream/cortex/responders/HarfangLab/HarfangLab_GetSessions.json
+    upstream_url: https://github.com/TheHive-Project/Cortex-Analyzers/blob/master/responders/HarfangLab
+    integration_type: null
+  - name: HarfangLab-SearchSourceIP
+    version: '1.0'
+    author: HarfangLab Product Team
+    license: AGPL-V3
+    description: Search an IP in HarfangLab EDR's telemetry
+    dataTypes:
+    - thehive:case_artifact
+    file: .upstream/cortex/responders/HarfangLab/HarfangLab_SearchSourceIP.json
+    url: https://raw.githubusercontent.com/StrangeBeeCorp/integrations/refs/heads/main/.upstream/cortex/responders/HarfangLab/HarfangLab_SearchSourceIP.json
+    github_url: https://github.com/StrangeBeeCorp/integrations/blob/main/.upstream/cortex/responders/HarfangLab/HarfangLab_SearchSourceIP.json
+    upstream_url: https://github.com/TheHive-Project/Cortex-Analyzers/blob/master/responders/HarfangLab
+    integration_type: null
+  - name: HarfangLab-GetArtifactRamdump
+    version: '1.0'
+    author: HarfangLab Product Team
+    license: AGPL-V3
+    description: Get RAM dump artifact
+    dataTypes:
+    - thehive:case
+    file: .upstream/cortex/responders/HarfangLab/HarfangLab_GetArtifactRamdump.json
+    url: https://raw.githubusercontent.com/StrangeBeeCorp/integrations/refs/heads/main/.upstream/cortex/responders/HarfangLab/HarfangLab_GetArtifactRamdump.json
+    github_url: https://github.com/StrangeBeeCorp/integrations/blob/main/.upstream/cortex/responders/HarfangLab/HarfangLab_GetArtifactRamdump.json
     upstream_url: https://github.com/TheHive-Project/Cortex-Analyzers/blob/master/responders/HarfangLab
     integration_type: null
   - name: HarfangLab-KillProcess

@@ -86,6 +86,13 @@ Unblock internal port communication
 - **License:** AGPL-V3
 - **Data Types:** `thehive:alert`, `thehive:case_artifact`, `thehive:case`
 
+#### [PaloAltoNGFW unblock external user v1.0.0](https://github.com/TheHive-Project/Cortex-Analyzers/blob/master/responders/PaloAltoNGFW)
+Unblock external user
+
+- **Author:** Maxim Konakin, OSCD Initiative
+- **License:** AGPL-V3
+- **Data Types:** `thehive:alert`, `thehive:case_artifact`, `thehive:case`
+
 #### [PaloAltoNGFW block external IP address v2.0.0](https://github.com/TheHive-Project/Cortex-Analyzers/blob/master/responders/PaloAltoNGFW)
 Block external IP address
 

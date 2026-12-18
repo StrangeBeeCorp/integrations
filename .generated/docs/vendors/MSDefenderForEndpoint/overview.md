@@ -2,19 +2,19 @@
 
 ### Enrich observables with intelligence
 
-#### [MSDefenderForEndpoint DeviceLookup v1.0](https://github.com/TheHive-Project/Cortex-Analyzers/blob/master/analyzers/MSDefenderForEndpoint)
-Look up a device (by IP or hostname/FQDN) in Microsoft Defender for Endpoint: risk score, exposure level, health status and related alerts.
-
-- **Author:** Elina Galvao, StrangeBee
-- **License:** AGPL-V3
-- **Data Types:** `ip`, `fqdn`
-
 #### [MSDefenderForEndpoint HashReputation v1.0](https://github.com/TheHive-Project/Cortex-Analyzers/blob/master/analyzers/MSDefenderForEndpoint)
 Check a file hash (SHA1 or SHA256) against Microsoft Defender for Endpoint: organization prevalence and related alerts.
 
 - **Author:** Elina Galvao, StrangeBee
 - **License:** AGPL-V3
 - **Data Types:** `hash`
+
+#### [MSDefenderForEndpoint DeviceLookup v1.0](https://github.com/TheHive-Project/Cortex-Analyzers/blob/master/analyzers/MSDefenderForEndpoint)
+Look up a device (by IP or hostname/FQDN) in Microsoft Defender for Endpoint: risk score, exposure level, health status and related alerts.
+
+- **Author:** Elina Galvao, StrangeBee
+- **License:** AGPL-V3
+- **Data Types:** `ip`, `fqdn`
 
 ---
 
@@ -57,8 +57,15 @@ Push IOC to Defender client. Warn mode (Microsoft Defender for Cloud only)
 - **License:** AGPL-V3
 - **Data Types:** `thehive:case_artifact`
 
-#### [MSDefenderForEndpoint-RestrictAppExecution v1.0](https://github.com/TheHive-Project/Cortex-Analyzers/blob/master/responders/MSDefenderForEndpoint)
-Restrict execution of all applications on the device except a predefined set
+#### [MSDefenderForEndpoint-StopAndQuarantineFile v1.0](https://github.com/TheHive-Project/Cortex-Analyzers/blob/master/responders/MSDefenderForEndpoint)
+Stop execution of a file and delete it on every machine where it was seen (SHA1 hashes only)
+
+- **Author:** Elina Galvao, StrangeBee
+- **License:** AGPL-V3
+- **Data Types:** `thehive:case_artifact`
+
+#### [MSDefenderForEndpoint-AutoInvestigation v1.0](https://github.com/TheHive-Project/Cortex-Analyzers/blob/master/responders/MSDefenderForEndpoint)
+Start an automated investigation on a device
 
 - **Author:** Keijo Korte, Louis-Maximilien Dupouy
 - **License:** AGPL-V3
@@ -95,7 +102,7 @@ Run full virus scan to machine with Microsoft Defender for Endpoints
 #### [MSDefenderForEndpoint-StopAndQuarantineFile v1.0](https://github.com/TheHive-Project/Cortex-Analyzers/blob/master/responders/MSDefenderForEndpoint)
 Stop execution of a file and delete it on every machine where it was seen (SHA1 hashes only)
 
-- **Author:** Elina Galvao, StrangeBee
+- **Author:** Keijo Korte, Louis-Maximilien Dupouy
 - **License:** AGPL-V3
 - **Data Types:** `thehive:case_artifact`
 

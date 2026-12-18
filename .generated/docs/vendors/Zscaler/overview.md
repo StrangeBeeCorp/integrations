@@ -36,13 +36,6 @@ Remove a domain and all its subdomains from a custom ZIA URL category
 - **License:** AGPL-V3
 - **Data Types:** `thehive:case_artifact`
 
-#### [ZscalerZIA RemoveFromURLCategory v1.0](https://github.com/TheHive-Project/Cortex-Analyzers/blob/master/responders/Zscaler)
-Remove observables (domain, fqdn, url, ip, cidr) from a custom ZIA URL category
-
-- **Author:** Fabien Bloume, StrangeBee
-- **License:** AGPL-V3
-- **Data Types:** `thehive:case_artifact`
-
 #### [ZscalerZIA AddToURLCategoryWildcard v1.0](https://github.com/TheHive-Project/Cortex-Analyzers/blob/master/responders/Zscaler)
 Add a domain and all its subdomains to a custom ZIA URL category
 
@@ -64,8 +57,8 @@ Remove an IP address or CIDR from the destination address list of a ZIA Cloud Fi
 - **License:** AGPL-V3
 - **Data Types:** `thehive:case_artifact`
 
-#### [ZscalerZIA AddToATPSecurityExceptions v1.0](https://github.com/TheHive-Project/Cortex-Analyzers/blob/master/responders/Zscaler)
-Add domains, FQDNs and URLs to ZIA Security Exceptions - bypasses ATP content scanning (Policy > Security > Advanced Threat Protection > Security Exceptions)
+#### [ZscalerZIA RemoveFromATPDenylistWildcard v1.0](https://github.com/TheHive-Project/Cortex-Analyzers/blob/master/responders/Zscaler)
+Remove a domain and all its subdomains from the ZIA ATP Denylist (Policy > Security > Advanced Threat Protection > Blocked Malicious URLs)
 
 - **Author:** Fabien Bloume, StrangeBee
 - **License:** AGPL-V3

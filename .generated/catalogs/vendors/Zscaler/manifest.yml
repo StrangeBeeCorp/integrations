@@ -81,18 +81,6 @@ integrations:
     github_url: https://github.com/StrangeBeeCorp/integrations/blob/main/.upstream/cortex/responders/Zscaler/ZscalerZIA_RemoveFromURLCategoryWildcard.json
     upstream_url: https://github.com/TheHive-Project/Cortex-Analyzers/blob/master/responders/Zscaler
     integration_type: null
-  - name: ZscalerZIA RemoveFromURLCategory
-    version: '1.0'
-    author: Fabien Bloume, StrangeBee
-    license: AGPL-V3
-    description: Remove observables (domain, fqdn, url, ip, cidr) from a custom ZIA URL category
-    dataTypes:
-    - thehive:case_artifact
-    file: .upstream/cortex/responders/Zscaler/ZscalerZIA_RemoveFromURLCategory.json
-    url: https://raw.githubusercontent.com/StrangeBeeCorp/integrations/refs/heads/main/.upstream/cortex/responders/Zscaler/ZscalerZIA_RemoveFromURLCategory.json
-    github_url: https://github.com/StrangeBeeCorp/integrations/blob/main/.upstream/cortex/responders/Zscaler/ZscalerZIA_RemoveFromURLCategory.json
-    upstream_url: https://github.com/TheHive-Project/Cortex-Analyzers/blob/master/responders/Zscaler
-    integration_type: null
   - name: ZscalerZIA AddToURLCategoryWildcard
     version: '1.0'
     author: Fabien Bloume, StrangeBee

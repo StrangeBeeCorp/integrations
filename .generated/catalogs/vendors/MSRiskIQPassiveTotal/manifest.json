@@ -55,6 +55,23 @@
         "integration_type": null
       },
       {
+        "name": "PassiveTotal Host Pairs",
+        "version": "2.0",
+        "author": "Brandon Dixon (9bplus)",
+        "license": "AGPL-V3",
+        "description": "PassiveTotal Host Pairs Lookup.",
+        "dataTypes": [
+          "domain",
+          "fqdn",
+          "ip"
+        ],
+        "file": ".upstream/cortex/analyzers/MSRiskIQPassiveTotal/PassiveTotal_Host_Pairs.json",
+        "url": "https://raw.githubusercontent.com/StrangeBeeCorp/integrations/refs/heads/main/.upstream/cortex/analyzers/MSRiskIQPassiveTotal/PassiveTotal_Host_Pairs.json",
+        "github_url": "https://github.com/StrangeBeeCorp/integrations/blob/main/.upstream/cortex/analyzers/MSRiskIQPassiveTotal/PassiveTotal_Host_Pairs.json",
+        "upstream_url": "https://github.com/TheHive-Project/Cortex-Analyzers/blob/master/analyzers/MSRiskIQPassiveTotal",
+        "integration_type": null
+      },
+      {
         "name": "PassiveTotal Whois Details",
         "version": "2.0",
         "author": "CERT-BDF",
@@ -74,7 +91,7 @@
       {
         "name": "PassiveTotal Unique Resolutions",
         "version": "2.0",
-        "author": "CERT-BDF",
+        "author": "Brandon Dixon (9bplus)",
         "license": "AGPL-V3",
         "description": "PassiveTotal Unique Resolutions Lookup.",
         "dataTypes": [
