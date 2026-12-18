@@ -20,23 +20,57 @@
   "free_subscription": false,
   "vendor_internal_page_content_url": "https://raw.githubusercontent.com/StrangeBeeCorp/integrations/refs/heads/main/.generated/docs/vendors/JAMFProtect/overview.md",
   "integrations": {
-    "analyzers": [],
-    "responders": [
+    "analyzers": [
       {
-        "name": "JAMFProtect removeHashfromPreventList",
+        "name": "JAMFProtect ComplianceReport",
         "version": "1.0",
         "author": "Fabien Bloume, StrangeBee",
         "license": "AGPL-V3",
-        "description": "Remove IOC on JAMF Protect - removes associated custom prevent list(s) containing the hash",
+        "description": "Get the JAMF Protect compliance scorecard (pass/fail/disabled technical controls) for a hostname",
         "dataTypes": [
-          "thehive:case_artifact"
+          "hostname",
+          "fqdn"
         ],
-        "file": ".upstream/cortex/responders/JAMFProtect/JAMFProtect_removeHashfromPreventList.json",
-        "url": "https://raw.githubusercontent.com/StrangeBeeCorp/integrations/refs/heads/main/.upstream/cortex/responders/JAMFProtect/JAMFProtect_removeHashfromPreventList.json",
-        "github_url": "https://github.com/StrangeBeeCorp/integrations/blob/main/.upstream/cortex/responders/JAMFProtect/JAMFProtect_removeHashfromPreventList.json",
-        "upstream_url": "https://github.com/TheHive-Project/Cortex-Analyzers/blob/master/responders/JAMFProtect",
-        "integration_type": null
+        "file": ".upstream/cortex/analyzers/JAMFProtect/JAMFProtect_ComplianceReport.json",
+        "url": "https://raw.githubusercontent.com/StrangeBeeCorp/integrations/refs/heads/main/.upstream/cortex/analyzers/JAMFProtect/JAMFProtect_ComplianceReport.json",
+        "github_url": "https://github.com/StrangeBeeCorp/integrations/blob/main/.upstream/cortex/analyzers/JAMFProtect/JAMFProtect_ComplianceReport.json",
+        "upstream_url": "https://github.com/TheHive-Project/Cortex-Analyzers/blob/master/analyzers/JAMFProtect",
+        "integration_type": "external_api"
       },
+      {
+        "name": "JAMFProtect ComputerReport",
+        "version": "1.0",
+        "author": "Fabien Bloume, StrangeBee",
+        "license": "AGPL-V3",
+        "description": "Get the JAMF Protect computer/device report (OS, agent version, connection status, plan, full disk access, ...) for a hostname",
+        "dataTypes": [
+          "hostname",
+          "fqdn"
+        ],
+        "file": ".upstream/cortex/analyzers/JAMFProtect/JAMFProtect_ComputerReport.json",
+        "url": "https://raw.githubusercontent.com/StrangeBeeCorp/integrations/refs/heads/main/.upstream/cortex/analyzers/JAMFProtect/JAMFProtect_ComputerReport.json",
+        "github_url": "https://github.com/StrangeBeeCorp/integrations/blob/main/.upstream/cortex/analyzers/JAMFProtect/JAMFProtect_ComputerReport.json",
+        "upstream_url": "https://github.com/TheHive-Project/Cortex-Analyzers/blob/master/analyzers/JAMFProtect",
+        "integration_type": "external_api"
+      },
+      {
+        "name": "JAMFProtect GetAlerts",
+        "version": "1.0",
+        "author": "Fabien Bloume, StrangeBee",
+        "license": "AGPL-V3",
+        "description": "Get recent JAMF Protect alerts (analytics matches, device control events, ...) for a hostname",
+        "dataTypes": [
+          "hostname",
+          "fqdn"
+        ],
+        "file": ".upstream/cortex/analyzers/JAMFProtect/JAMFProtect_GetAlerts.json",
+        "url": "https://raw.githubusercontent.com/StrangeBeeCorp/integrations/refs/heads/main/.upstream/cortex/analyzers/JAMFProtect/JAMFProtect_GetAlerts.json",
+        "github_url": "https://github.com/StrangeBeeCorp/integrations/blob/main/.upstream/cortex/analyzers/JAMFProtect/JAMFProtect_GetAlerts.json",
+        "upstream_url": "https://github.com/TheHive-Project/Cortex-Analyzers/blob/master/analyzers/JAMFProtect",
+        "integration_type": "external_api"
+      }
+    ],
+    "responders": [
       {
         "name": "JAMFProtect addHashtoPreventList",
         "version": "1.0",
@@ -49,6 +83,21 @@
         "file": ".upstream/cortex/responders/JAMFProtect/JAMFProtect_addHashtoPreventList.json",
         "url": "https://raw.githubusercontent.com/StrangeBeeCorp/integrations/refs/heads/main/.upstream/cortex/responders/JAMFProtect/JAMFProtect_addHashtoPreventList.json",
         "github_url": "https://github.com/StrangeBeeCorp/integrations/blob/main/.upstream/cortex/responders/JAMFProtect/JAMFProtect_addHashtoPreventList.json",
+        "upstream_url": "https://github.com/TheHive-Project/Cortex-Analyzers/blob/master/responders/JAMFProtect",
+        "integration_type": null
+      },
+      {
+        "name": "JAMFProtect removeHashfromPreventList",
+        "version": "1.0",
+        "author": "Fabien Bloume, StrangeBee",
+        "license": "AGPL-V3",
+        "description": "Remove IOC on JAMF Protect - removes associated custom prevent list(s) containing the hash",
+        "dataTypes": [
+          "thehive:case_artifact"
+        ],
+        "file": ".upstream/cortex/responders/JAMFProtect/JAMFProtect_removeHashfromPreventList.json",
+        "url": "https://raw.githubusercontent.com/StrangeBeeCorp/integrations/refs/heads/main/.upstream/cortex/responders/JAMFProtect/JAMFProtect_removeHashfromPreventList.json",
+        "github_url": "https://github.com/StrangeBeeCorp/integrations/blob/main/.upstream/cortex/responders/JAMFProtect/JAMFProtect_removeHashfromPreventList.json",
         "upstream_url": "https://github.com/TheHive-Project/Cortex-Analyzers/blob/master/responders/JAMFProtect",
         "integration_type": null
       }
@@ -68,7 +117,7 @@
     ]
   },
   "stats": {
-    "totalAnalyzers": 0,
+    "totalAnalyzers": 3,
     "totalResponders": 2,
     "totalFunctions": 1,
     "totalUseCases": 0,
@@ -76,6 +125,6 @@
     "totalNotifiers": 0,
     "totalFlow": 0,
     "totalWorkflows": 0,
-    "total": 3
+    "total": 6
   }
 }

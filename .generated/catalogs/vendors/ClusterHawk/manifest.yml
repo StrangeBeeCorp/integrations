@@ -24,10 +24,11 @@ vendor_internal_page_content_url: https://raw.githubusercontent.com/StrangeBeeCo
 integrations:
   analyzers:
   - name: ClusterHawk
-    version: '1.0'
+    version: '2.0'
     author: Marvin Uku, Chawkr
     license: AGPL-V3
-    description: ClusterHawk prediction analyzer for IP address threat intelligence using pre-trained models
+    description: Place a public IP address on one of your ClusterHawk models and report its cluster, the kind of prediction
+      and the signals behind it
     dataTypes:
     - ip
     file: .upstream/cortex/analyzers/ClusterHawk/ClusterHawk.json

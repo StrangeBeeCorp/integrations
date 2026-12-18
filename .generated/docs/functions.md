@@ -15,84 +15,84 @@ Example functions for TheHive. Use them as-is or as inspiration for your own.
 
 These functions are vendor-agnostic and can be used across all TheHive installations:
 
-### [alertfeeder_ingestSentinelIncidents](alertfeeder_ingestsentinelincidents.md) `v1.0.0`
+### [alertfeeder_ingestSentinelIncidents](functions/alertfeeder_ingestsentinelincidents.md) `v1.0.0`
 
 **Type:** Feeder
 **Mode:** Enabled
 
 Ingests Microsoft Sentinel incidents from the Microsoft 365 Defender API and creates TheHive alerts, one per incident
 
-[View full documentation](alertfeeder_ingestsentinelincidents.md)
+[View full documentation](functions/alertfeeder_ingestsentinelincidents.md)
 
 ---
 
-### [assignAlert](assignalert.md) `v1.0.0`
+### [assignAlert](functions/assignalert.md) `v1.0.0`
 
 **Type:** Notifier
 **Mode:** Enabled
 
 This function is designed to trigger on alert creation event. It automatically assignes severity High & Critical alerts to a given user
 
-[View full documentation](assignalert.md)
+[View full documentation](functions/assignalert.md)
 
 ---
 
-### [assignToMe](assigntome.md) `v1.0.0`
+### [assignToMe](functions/assigntome.md) `v1.0.0`
 
 **Type:** Action:Case
 **Mode:** Enabled
 
 This function changes the assignee of the Case and all the associated tasks to the user who launches the function
 
-[View full documentation](assigntome.md)
+[View full documentation](functions/assigntome.md)
 
 ---
 
-### [automatedIgnoreSimilarityForNoisyObservables](automatedignoresimilarityfornoisyobservables.md) `v1.0.0`
+### [automatedIgnoreSimilarityForNoisyObservables](functions/automatedignoresimilarityfornoisyobservables.md) `v1.0.0`
 
 **Type:** Notifier
 **Mode:** Enabled
 
 This function is intended to be triggered on ObservableCreated events. It automatically sets ignoreSimilarity to true for observables matching a known list of common, noisy, or non-actionable values (such as localhost, private IPs, and generic hostnames..). This reduces alert noise and avoids false correlation in TheHive. Note that it is a workaround, and such issues are better managed in your alert ingestion pipeline(s)
 
-[View full documentation](automatedignoresimilarityfornoisyobservables.md)
+[View full documentation](functions/automatedignoresimilarityfornoisyobservables.md)
 
 ---
 
-### [changeImportedAlertStatus](changeimportedalertstatus.md) `v1.0.0`
+### [changeImportedAlertStatus](functions/changeimportedalertstatus.md) `v1.0.0`
 
 **Type:** Notifier
 **Mode:** Enabled
 
 This function is designed to trigger on case closed event. It automatically changes imported alerts to a given custom status
 
-[View full documentation](changeimportedalertstatus.md)
+[View full documentation](functions/changeimportedalertstatus.md)
 
 ---
 
-### [Check IP RFC 1918/4193](check-ip-rfc-1918-4193.md) `v1.0.0`
+### [Check IP RFC 1918/4193](functions/check-ip-rfc-1918-4193.md) `v1.0.0`
 
 **Type:** Notifier
 **Mode:** Enabled
 
 Checks the IP Observable type and tags it as "ip:public", "ip:private", or "ip:invalid" based on RFC 1918/4193. For both IPv4 and IPv6.
 
-[View full documentation](check-ip-rfc-1918-4193.md)
+[View full documentation](functions/check-ip-rfc-1918-4193.md)
 
 ---
 
-### [coldCaseAutomation](coldcaseautomation.md) `v1.0.0`
+### [coldCaseAutomation](functions/coldcaseautomation.md) `v1.0.0`
 
 **Type:** API
 **Mode:** Enabled
 
 This function will find the "New" or "InProgress" cases that were not updated since one month. For each case, add a tag "cold-case"
 
-[View full documentation](coldcaseautomation.md)
+[View full documentation](functions/coldcaseautomation.md)
 
 ---
 
-### [computeCustomMetrics](computecustommetrics.md) `v2.0.0`
+### [computeCustomMetrics](functions/computecustommetrics.md) `v2.0.0`
 
 **Type:** Notifier
 **Mode:** Enabled
@@ -143,51 +143,51 @@ Metric definitions follow SOC-101 and the SANS Incident Handler's Handbook.
 Adapt task groups, field names, and computation logic to fit your workflows.
 
 
-[View full documentation](computecustommetrics.md)
+[View full documentation](functions/computecustommetrics.md)
 
 ---
 
-### [computeTotalTimeSpent](computetotaltimespent.md) `v1.0.0`
+### [computeTotalTimeSpent](functions/computetotaltimespent.md) `v1.0.0`
 
 **Type:** Notifier
 **Mode:** Enabled
 
 On task closure, compute the duration of the task rounded up to the nearest minute. It's then added to the TASK_TIME_CUSTOMFIELD integer customfield at the case level. Use a trigger "task closed"
 
-[View full documentation](computetotaltimespent.md)
+[View full documentation](functions/computetotaltimespent.md)
 
 ---
 
-### [deleteIPObsFromAlert](deleteipobsfromalert.md) `v1.0.0`
+### [deleteIPObsFromAlert](functions/deleteipobsfromalert.md) `v1.0.0`
 
 **Type:** Action:Alert
 **Mode:** Enabled
 
 This function will delete all the IP Observable from an alert
 
-[View full documentation](deleteipobsfromalert.md)
+[View full documentation](functions/deleteipobsfromalert.md)
 
 ---
 
-### [externalAccessAutomation](externalaccessautomation.md) `v1.0.0`
+### [externalAccessAutomation](functions/externalaccessautomation.md) `v1.0.0`
 
 **Type:** Notifier
 **Mode:** Enabled
 
 Automatically grants external case access to client users when a case is closed. It reads the client custom field from the case, extracts the company domain label, and retrieves the external users linked to the case. Users whose email domain matches the client domain are identified and granted external access to the case.
 
-[View full documentation](externalaccessautomation.md)
+[View full documentation](functions/externalaccessautomation.md)
 
 ---
 
-### [flagCase](flagcase.md) `v1.0.0`
+### [flagCase](functions/flagcase.md) `v1.0.0`
 
 **Type:** Notifier
 **Mode:** Enabled
 
 Flags the case it is invoked for. Works as a Notifier on a Case event such as a FilteredEvent on Case update, and as an Action run manually from a case (create it with type Action:Case). Alerts cannot be flagged in TheHive 5, so this function only targets cases. Already flagged cases are left untouched to avoid update loops on a Case update trigger.
 
-[View full documentation](flagcase.md)
+[View full documentation](functions/flagcase.md)
 
 ---
 
@@ -195,86 +195,86 @@ Flags the case it is invoked for. Works as a Notifier on a Case event such as a 
 
 ### Airtable
 
-**Vendor:** [Airtable](../vendors/Airtable/overview)
+**Vendor:** [Airtable](vendors/Airtable/overview)
 
-#### [alertFromAirtable](airtable-alertfromairtable.md) `v1.0.0`
+#### [alertFromAirtable](functions/airtable-alertfromairtable.md) `v1.0.0`
 **Kind:** `function`
 
 This function creates alerts from data coming from a Airtable database. It checks the alert does not already exist, then creates the alert, and completes type, source, source-ref, title, description and tags
 
-[View full documentation](airtable-alertfromairtable.md)
+[View full documentation](functions/airtable-alertfromairtable.md)
 
 ---
 
 ### JAMFProtect
 
-**Vendor:** [JAMFProtect](../vendors/JAMFProtect/overview)
+**Vendor:** [JAMFProtect](vendors/JAMFProtect/overview)
 
-#### [createAlertFromJAMFProtect](jamfprotect-createalertfromjamfprotect.md) `v1.0.0`
+#### [createAlertFromJAMFProtect](functions/jamfprotect-createalertfromjamfprotect.md) `v1.0.0`
 **Kind:** `function`
 
 Ingests alerts from JAMF Protect. Extracts analytic details, host and user information, MITRE ATT&CK tags, and file/path data. The function constructs a TheHive alert, including a title, markdown-formatted description (with original alert JSON), relevant observables (IP, hostname, file, hash, URL, FQDN, URI path, user agent), MITRE ATT&CK enrichment, and a link to the JAMF alert. Handles default values and supports tagging and mapping of MITRE tactics for easier triage and investigation. For the setup in JAMF Protect, go to Configuration > Actions > *your action* > Add an HTTP data endpoint + your Authorization Header and Bearer as value
 
-[View full documentation](jamfprotect-createalertfromjamfprotect.md)
+[View full documentation](functions/jamfprotect-createalertfromjamfprotect.md)
 
 ---
 
 ### Jira Cloud
 
-**Vendor:** [Jira Cloud](../vendors/JIRA/overview)
+**Vendor:** [Jira Cloud](vendors/JIRA/overview)
 
-#### [alertFromJIRA](jira-cloud-alertfromjira.md) `v1.0.0`
+#### [alertFromJIRA](functions/jira-cloud-alertfromjira.md) `v1.0.0`
 **Kind:** `function`
 
 This function creates alerts from JIRA issues. It checks if the alert already exists, then creates it with type, source, source-ref, title, and description
 
-[View full documentation](jira-cloud-alertfromjira.md)
+[View full documentation](functions/jira-cloud-alertfromjira.md)
 
 ---
 
 ### Microsoft Sentinel
 
-**Vendor:** [Microsoft Sentinel](../vendors/MSSentinel/overview)
+**Vendor:** [Microsoft Sentinel](vendors/MSSentinel/overview)
 
-#### [alertfeeder_ingestSentinelIncidents](microsoft-sentinel-alertfeeder_ingestsentinelincidents.md) `v1.0.0`
+#### [alertfeeder_ingestSentinelIncidents](functions/microsoft-sentinel-alertfeeder_ingestsentinelincidents.md) `v1.0.0`
 **Kind:** `function`
 
 Polls Microsoft Sentinel/Defender alerts from the Microsoft Graph Security API (/security/alerts_v2), groups them by incidentId, and creates one TheHive alert per incident
 
-[View full documentation](microsoft-sentinel-alertfeeder_ingestsentinelincidents.md)
+[View full documentation](functions/microsoft-sentinel-alertfeeder_ingestsentinelincidents.md)
 
 ---
 
 ### Proofpoint
 
-**Vendor:** [Proofpoint](../vendors/Proofpoint/overview)
+**Vendor:** [Proofpoint](vendors/Proofpoint/overview)
 
-#### [alertFeeder_ProofPoint_clicksPermitted](proofpoint-alertfeeder_proofpoint_clickspermitted.md) `v1.0.0`
+#### [alertFeeder_ProofPoint_clicksPermitted](functions/proofpoint-alertfeeder_proofpoint_clickspermitted.md) `v1.0.0`
 **Kind:** `function`
 
 Ingests ProofPoint clicksPermitted alerts in TheHive
 
-[View full documentation](proofpoint-alertfeeder_proofpoint_clickspermitted.md)
+[View full documentation](functions/proofpoint-alertfeeder_proofpoint_clickspermitted.md)
 
-#### [alertFeeder_ProofPoint_messageDelivered](proofpoint-alertfeeder_proofpoint_messagedelivered.md) `v1.0.0`
+#### [alertFeeder_ProofPoint_messageDelivered](functions/proofpoint-alertfeeder_proofpoint_messagedelivered.md) `v1.0.0`
 **Kind:** `function`
 
 Ingests ProofPoint messageDelivered alerts in TheHive
 
-[View full documentation](proofpoint-alertfeeder_proofpoint_messagedelivered.md)
+[View full documentation](functions/proofpoint-alertfeeder_proofpoint_messagedelivered.md)
 
 ---
 
 ### Splunk
 
-**Vendor:** [Splunk](../vendors/Splunk/overview)
+**Vendor:** [Splunk](vendors/Splunk/overview)
 
-#### [createAlertFromSplunk](splunk-createalertfromsplunk.md) `v1.0.0`
+#### [createAlertFromSplunk](functions/splunk-createalertfromsplunk.md) `v1.0.0`
 **Kind:** `function`
 
 This function creates a TheHive Alert based on an input coming from Splunk, and matches the Splunk fields to TheHive fields. In Splunk, you'll need to configure the webhook URL to point to the TheHive function URL
 
-[View full documentation](splunk-createalertfromsplunk.md)
+[View full documentation](functions/splunk-createalertfromsplunk.md)
 
 ---
 

@@ -63,36 +63,6 @@
         "integration_type": null
       },
       {
-        "name": "Shodan Search",
-        "version": "2.0",
-        "author": "Sebastien Larinier @Sebdraven",
-        "license": "AGPL-V3",
-        "description": "Search query on Shodan",
-        "dataTypes": [
-          "other"
-        ],
-        "file": ".upstream/cortex/analyzers/Shodan/Shodan_Search.json",
-        "url": "https://raw.githubusercontent.com/StrangeBeeCorp/integrations/refs/heads/main/.upstream/cortex/analyzers/Shodan/Shodan_Search.json",
-        "github_url": "https://github.com/StrangeBeeCorp/integrations/blob/main/.upstream/cortex/analyzers/Shodan/Shodan_Search.json",
-        "upstream_url": "https://github.com/TheHive-Project/Cortex-Analyzers/blob/master/analyzers/Shodan",
-        "integration_type": null
-      },
-      {
-        "name": "Shodan ReverseDNS",
-        "version": "1.0",
-        "author": "ANSSI",
-        "license": "AGPL-V3",
-        "description": "Retrieve ip reverse DNS resolutions on Shodan.",
-        "dataTypes": [
-          "ip"
-        ],
-        "file": ".upstream/cortex/analyzers/Shodan/Shodan_ReverseDNS.json",
-        "url": "https://raw.githubusercontent.com/StrangeBeeCorp/integrations/refs/heads/main/.upstream/cortex/analyzers/Shodan/Shodan_ReverseDNS.json",
-        "github_url": "https://github.com/StrangeBeeCorp/integrations/blob/main/.upstream/cortex/analyzers/Shodan/Shodan_ReverseDNS.json",
-        "upstream_url": "https://github.com/TheHive-Project/Cortex-Analyzers/blob/master/analyzers/Shodan",
-        "integration_type": null
-      },
-      {
         "name": "Shodan InfoDomain",
         "version": "1.0",
         "author": "ANSSI",
@@ -121,6 +91,36 @@
         "file": ".upstream/cortex/analyzers/Shodan/Shodan_DNSResolve.json",
         "url": "https://raw.githubusercontent.com/StrangeBeeCorp/integrations/refs/heads/main/.upstream/cortex/analyzers/Shodan/Shodan_DNSResolve.json",
         "github_url": "https://github.com/StrangeBeeCorp/integrations/blob/main/.upstream/cortex/analyzers/Shodan/Shodan_DNSResolve.json",
+        "upstream_url": "https://github.com/TheHive-Project/Cortex-Analyzers/blob/master/analyzers/Shodan",
+        "integration_type": null
+      },
+      {
+        "name": "Shodan ReverseDNS",
+        "version": "1.0",
+        "author": "ANSSI",
+        "license": "AGPL-V3",
+        "description": "Retrieve ip reverse DNS resolutions on Shodan.",
+        "dataTypes": [
+          "ip"
+        ],
+        "file": ".upstream/cortex/analyzers/Shodan/Shodan_ReverseDNS.json",
+        "url": "https://raw.githubusercontent.com/StrangeBeeCorp/integrations/refs/heads/main/.upstream/cortex/analyzers/Shodan/Shodan_ReverseDNS.json",
+        "github_url": "https://github.com/StrangeBeeCorp/integrations/blob/main/.upstream/cortex/analyzers/Shodan/Shodan_ReverseDNS.json",
+        "upstream_url": "https://github.com/TheHive-Project/Cortex-Analyzers/blob/master/analyzers/Shodan",
+        "integration_type": null
+      },
+      {
+        "name": "Shodan Search",
+        "version": "2.0",
+        "author": "Sebastien Larinier @Sebdraven",
+        "license": "AGPL-V3",
+        "description": "Search query on Shodan",
+        "dataTypes": [
+          "other"
+        ],
+        "file": ".upstream/cortex/analyzers/Shodan/Shodan_Search.json",
+        "url": "https://raw.githubusercontent.com/StrangeBeeCorp/integrations/refs/heads/main/.upstream/cortex/analyzers/Shodan/Shodan_Search.json",
+        "github_url": "https://github.com/StrangeBeeCorp/integrations/blob/main/.upstream/cortex/analyzers/Shodan/Shodan_Search.json",
         "upstream_url": "https://github.com/TheHive-Project/Cortex-Analyzers/blob/master/analyzers/Shodan",
         "integration_type": null
       }

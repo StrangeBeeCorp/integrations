@@ -15,17 +15,25 @@ This catalog contains integrations built by StrangeBee and the community to help
 
 Built something useful? Contributions are welcome!
 
+## Browse the Catalogs
+
+- **[Functions](functions.md)** - Example functions and feeders for TheHive
+- **[Workflows](workflows.md)** - Ready-to-use workflows for TheHive Flow
+- **[Notification Filters](notifications.md)** - Ready-to-use notification filters for TheHive
+- **[External Integrations](external-integrations.md)** - Integrations built and hosted outside this repository
+- **[Free & Local Integrations](free-local.md)** - Analyzers and responders that are free to use or run locally
+
 ## Summary Statistics
 
-- **Total Vendors:** 206
-- **Total Analyzers:** 288
+- **Total Vendors:** 208
+- **Total Analyzers:** 293
 - **Total Responders:** 163
 - **Total Functions:** 7
 - **Total Notifiers:** 8
 - **Total TheHive Flow nodes:** 13
 - **Total Workflows:** 6
 - **Total External Integrations:** 12
-- **Total Integrations:** 497
+- **Total Integrations:** 502
 
 ## Vendors by Category
 
@@ -410,7 +418,7 @@ Built something useful? Contributions are welcome!
 
 **[IVRE](vendors/IVRE/overview.md)** (1 integrations)
 
-**[JAMFProtect](vendors/JAMFProtect/overview.md)** (3 integrations)
+**[JAMFProtect](vendors/JAMFProtect/overview.md)** (6 integrations)
 
 **[Joe Sandbox](vendors/JoeSandbox/overview.md)** (3 integrations)
 
@@ -512,6 +520,8 @@ Built something useful? Contributions are welcome!
 
 **[Triage](vendors/Triage/overview.md)** (1 integrations)
 
+**[TweetFeed](vendors/TweetFeed/overview.md)** (1 integrations)
+
 **[UnshortenLink](vendors/UnshortenLink/overview.md)** (1 integrations)
 
 **[urlDNA.io](vendors/urlDNA.io/overview.md)** (2 integrations)
@@ -521,6 +531,8 @@ Built something useful? Contributions are welcome!
 **[Verifalia](vendors/Verifalia/overview.md)** (1 integrations)
 
 **[VMRay](vendors/VMRay/overview.md)** (1 integrations)
+
+**[VPNDetection](vendors/VPNDetection/overview.md)** (1 integrations)
 
 **[Vulners](vendors/Vulners/overview.md)** (2 integrations)
 
@@ -681,7 +693,7 @@ Built something useful? Contributions are welcome!
 - **[IPVoid](vendors/IPVoid/overview.md)** - *Uncategorized* - 1 analyzers
 - **[isMalicious](vendors/isMalicious/overview.md)** - *Uncategorized* - 1 analyzers
 - **[IVRE](vendors/IVRE/overview.md)** - *Uncategorized* - 1 analyzers
-- **[JAMFProtect](vendors/JAMFProtect/overview.md)** - *Uncategorized* - 2 responders, 1 functions
+- **[JAMFProtect](vendors/JAMFProtect/overview.md)** - *Uncategorized* - 3 analyzers, 2 responders, 1 functions
 - **[Jira Cloud](vendors/JIRA/overview.md)** - *Collaboration* - 1 functions, TheHive Flow node, 1 workflows
 - **[Joe Sandbox](vendors/JoeSandbox/overview.md)** - *Uncategorized* - 3 analyzers
 - **[Jupyter](vendors/Jupyter/overview.md)** - *Uncategorized* - 1 analyzers, 1 responders
@@ -778,6 +790,7 @@ Built something useful? Contributions are welcome!
 - **[TorBlutmagie](vendors/TorBlutmagie/overview.md)** - *Uncategorized* - 1 analyzers
 - **[TorProject](vendors/TorProject/overview.md)** - *Uncategorized* - 1 analyzers
 - **[Triage](vendors/Triage/overview.md)** - *Uncategorized* - 1 analyzers
+- **[TweetFeed](vendors/TweetFeed/overview.md)** - *Uncategorized* - 1 analyzers
 - **[UnshortenLink](vendors/UnshortenLink/overview.md)** - *Uncategorized* - 1 analyzers
 - **[urlDNA.io](vendors/urlDNA.io/overview.md)** - *Uncategorized* - 2 analyzers
 - **[URLhaus](vendors/URLhaus/overview.md)** - *Threat Intelligence* - 1 analyzers
@@ -789,6 +802,7 @@ Built something useful? Contributions are welcome!
 - **[VirusShare](vendors/Virusshare/overview.md)** - *Malware Analysis* - 1 analyzers
 - **[VirusTotal](vendors/VirusTotal/overview.md)** - *Malware Analysis* - 4 analyzers, TheHive Flow node
 - **[VMRay](vendors/VMRay/overview.md)** - *Uncategorized* - 1 analyzers
+- **[VPNDetection](vendors/VPNDetection/overview.md)** - *Uncategorized* - 1 analyzers
 - **[Vulners](vendors/Vulners/overview.md)** - *Uncategorized* - 2 analyzers
 - **[Watcher](vendors/Watcher/overview.md)** - *Uncategorized* - 1 analyzers, 4 responders
 - **[Wazuh](vendors/Wazuh/overview.md)** - *SIEM & Analytics* - 1 responders

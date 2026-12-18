@@ -1,0 +1,54 @@
+# AUTO-GENERATED - DO NOT EDIT
+# Edit vendor.yml for vendor metadata, then re-run the generator
+
+id: TweetFeed
+name: TweetFeed
+description: ''
+category: ''
+tags: []
+homepage: ''
+logo: {}
+useCases: []
+notifier: false
+flow: {}
+workflows: []
+externalIntegrations: []
+displayOnWebsite: true
+visibility: 100
+analyzersTagline: ''
+analyzerDisplayName: ''
+registration_required: false
+subscription_required: false
+free_subscription: false
+vendor_internal_page_content_url: https://raw.githubusercontent.com/StrangeBeeCorp/integrations/refs/heads/main/.generated/docs/vendors/TweetFeed/overview.md
+integrations:
+  analyzers:
+  - name: TweetFeed
+    version: '1.0'
+    author: Daniel López, TweetFeed
+    license: AGPL-V3
+    description: Check an IP, domain, URL or hash (MD5, SHA256) against TweetFeed, a free feed of indicators of compromise
+      collected from posts on X by security researchers.
+    dataTypes:
+    - ip
+    - domain
+    - fqdn
+    - url
+    - hash
+    file: .upstream/cortex/analyzers/TweetFeed/TweetFeed.json
+    url: https://raw.githubusercontent.com/StrangeBeeCorp/integrations/refs/heads/main/.upstream/cortex/analyzers/TweetFeed/TweetFeed.json
+    github_url: https://github.com/StrangeBeeCorp/integrations/blob/main/.upstream/cortex/analyzers/TweetFeed/TweetFeed.json
+    upstream_url: https://github.com/TheHive-Project/Cortex-Analyzers/blob/master/analyzers/TweetFeed
+    integration_type: null
+  responders: []
+  functions: []
+stats:
+  totalAnalyzers: 1
+  totalResponders: 0
+  totalFunctions: 0
+  totalUseCases: 0
+  totalExternalIntegrations: 0
+  totalNotifiers: 0
+  totalFlow: 0
+  totalWorkflows: 0
+  total: 1

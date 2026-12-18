@@ -41,17 +41,22 @@
   "integrations": {
     "analyzers": [
       {
-        "name": "VirusTotal DownloadSample",
+        "name": "VirusTotal GetReport",
         "version": "3.1",
-        "author": "LDO-CERT",
+        "author": "CERT-BDF, StrangeBee",
         "license": "AGPL-V3",
-        "description": "Use VirusTotal to download the original file for an hash.",
+        "description": "Get the latest VirusTotal report for a file, hash, domain or an IP address.",
         "dataTypes": [
-          "hash"
+          "file",
+          "hash",
+          "domain",
+          "fqdn",
+          "ip",
+          "url"
         ],
-        "file": ".upstream/cortex/analyzers/VirusTotal/VirusTotal_DownloadSample.json",
-        "url": "https://raw.githubusercontent.com/StrangeBeeCorp/integrations/refs/heads/main/.upstream/cortex/analyzers/VirusTotal/VirusTotal_DownloadSample.json",
-        "github_url": "https://github.com/StrangeBeeCorp/integrations/blob/main/.upstream/cortex/analyzers/VirusTotal/VirusTotal_DownloadSample.json",
+        "file": ".upstream/cortex/analyzers/VirusTotal/VirusTotal_GetReport.json",
+        "url": "https://raw.githubusercontent.com/StrangeBeeCorp/integrations/refs/heads/main/.upstream/cortex/analyzers/VirusTotal/VirusTotal_GetReport.json",
+        "github_url": "https://github.com/StrangeBeeCorp/integrations/blob/main/.upstream/cortex/analyzers/VirusTotal/VirusTotal_GetReport.json",
         "upstream_url": "https://github.com/TheHive-Project/Cortex-Analyzers/blob/master/analyzers/VirusTotal",
         "integration_type": null
       },
@@ -72,22 +77,17 @@
         "integration_type": null
       },
       {
-        "name": "VirusTotal GetReport",
+        "name": "VirusTotal DownloadSample",
         "version": "3.1",
-        "author": "CERT-BDF, StrangeBee",
+        "author": "LDO-CERT",
         "license": "AGPL-V3",
-        "description": "Get the latest VirusTotal report for a file, hash, domain or an IP address.",
+        "description": "Use VirusTotal to download the original file for an hash.",
         "dataTypes": [
-          "file",
-          "hash",
-          "domain",
-          "fqdn",
-          "ip",
-          "url"
+          "hash"
         ],
-        "file": ".upstream/cortex/analyzers/VirusTotal/VirusTotal_GetReport.json",
-        "url": "https://raw.githubusercontent.com/StrangeBeeCorp/integrations/refs/heads/main/.upstream/cortex/analyzers/VirusTotal/VirusTotal_GetReport.json",
-        "github_url": "https://github.com/StrangeBeeCorp/integrations/blob/main/.upstream/cortex/analyzers/VirusTotal/VirusTotal_GetReport.json",
+        "file": ".upstream/cortex/analyzers/VirusTotal/VirusTotal_DownloadSample.json",
+        "url": "https://raw.githubusercontent.com/StrangeBeeCorp/integrations/refs/heads/main/.upstream/cortex/analyzers/VirusTotal/VirusTotal_DownloadSample.json",
+        "github_url": "https://github.com/StrangeBeeCorp/integrations/blob/main/.upstream/cortex/analyzers/VirusTotal/VirusTotal_DownloadSample.json",
         "upstream_url": "https://github.com/TheHive-Project/Cortex-Analyzers/blob/master/analyzers/VirusTotal",
         "integration_type": null
       },

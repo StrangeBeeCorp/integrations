@@ -28,10 +28,11 @@ vendor_internal_page_content_url: https://raw.githubusercontent.com/StrangeBeeCo
 integrations:
   analyzers:
   - name: Msg Parser
-    version: '3.1'
-    author: CERT-BDF
+    version: '4.0'
+    author: CERT-BDF; Fabien Bloume, StrangeBee
     license: AGPL-V3
-    description: Parse Outlook MSG files and extract the main artifacts.
+    description: 'Parse Outlook MSG files: sender, authentication results, body, links and attachments. Optionally shows a
+      picture of the message as the reader sees it and offers attached files and body pictures as observables.'
     dataTypes:
     - file
     file: .upstream/cortex/analyzers/MsgParser/Msg_Parser.json

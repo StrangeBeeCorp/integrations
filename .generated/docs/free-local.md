@@ -4,1011 +4,429 @@ Integrations that are either free to use or run locally without external depende
 
 ## Summary
 
-- **Total Analyzers:** 85 (14 local, 71 free)
+- **Total Analyzers:** 86 (14 local, 72 free)
 - **Total Responders:** 14 (2 local, 12 free)
-- **Total Integrations:** 99
+- **Total Integrations:** 100
 
-## Analyzers
+## Local Analyzers
 
-### Local Analyzers
+Run locally, without depending on an external service.
 
-<details>
-<summary><strong>Capa</strong> <code>v1.0</code> [Local] - CAPA</summary>
+### [CAPA](vendors/Capa/overview)
 
-**Vendor:** [CAPA](vendors/Capa/overview)
-**Data Types:** `file`
+- **Capa** `v1.0` - Analyze files with Capa
+    - **Data types:** `file`
 
-Analyze files with Capa
+### [ClamAV](vendors/ClamAV/overview)
 
-</details>
+- **ClamAV FileInfo** `v1.1` - Use Clamscan with custom rules
+    - **Data types:** `file`
 
-<details>
-<summary><strong>ClamAV FileInfo</strong> <code>v1.1</code> [Local] - ClamAV</summary>
+### [Domain Mail SPF DMARC](vendors/DomainMailSPFDMARC/overview)
 
-**Vendor:** [ClamAV](vendors/ClamAV/overview)
-**Data Types:** `file`
+- **DomainMailSPFDMARC** `v1.2` - Check SPF and DMARC records for a domain, FQDN, or sender domain in .eml file. Supports reported/forwarded emails by extracting the sender from the inner nested message.
+    - **Data types:** `domain`, `fqdn`, `file`
 
-Use Clamscan with custom rules
+### [EmlParser](vendors/EmlParser/overview)
 
-</details>
+- **EmlParser** `v2.1` - Parse and visualise EML email message. Submit a .eml formatted file and extract some useful information.
+    - **Data types:** `file`
 
-<details>
-<summary><strong>DomainMailSPFDMARC</strong> <code>v1.2</code> [Local] - Domain Mail SPF DMARC</summary>
+### [FileInfo](vendors/FileInfo/overview)
 
-**Vendor:** [Domain Mail SPF DMARC](vendors/DomainMailSPFDMARC/overview)
-**Data Types:** `domain`, `fqdn`, `file`
+- **FileInfo** `v8.0` - Parse files in several formats such as OLE and OpenXML to detect VBA macros, extract their source code, generate useful information on PE, PDF files...
+    - **Data types:** `file`
 
-Check SPF and DMARC records for a domain, FQDN, or sender domain in .eml file. Supports reported/forwarded emails by extracting the sender from the inner nested message.
+### [MsgParser](vendors/MsgParser/overview)
 
-</details>
+- **Msg Parser** `v4.0` - Parse Outlook MSG files: sender, authentication results, body, links and attachments. Optionally shows a picture of the message as the reader sees it and offers attached files and body pictures as observables.
+    - **Data types:** `file`
 
-<details>
-<summary><strong>EmlParser</strong> <code>v2.1</code> [Local] - EmlParser</summary>
+### [NSRL](vendors/NSRL/overview)
 
-**Vendor:** [EmlParser](vendors/EmlParser/overview)
-**Data Types:** `file`
+- **NSRL** `v1.0` - Query NSRL
+    - **Data types:** `hash`, `filename`
 
-Parse and visualise EML email message. Submit a .eml formatted file and extract some useful information.
+### [PDFPreview](vendors/PDFPreview/overview)
 
-</details>
+- **PDFPreview** `v1.0` - Minimal-attack-surface PDF preview: renders pages as images via poppler (and nothing more).
+    - **Data types:** `file`
 
-<details>
-<summary><strong>FileInfo</strong> <code>v8.0</code> [Local] - FileInfo</summary>
+### [QrDecode](vendors/QrDecode/overview)
 
-**Vendor:** [FileInfo](vendors/FileInfo/overview)
-**Data Types:** `file`
+- **QrDecode** `v1.0` - Extracts data from one or more QR codes.
+    - **Data types:** `file`
 
-Parse files in several formats such as OLE and OpenXML to detect VBA macros, extract their source code, generate useful information on PE, PDF files...
+### [Test Analyzer](vendors/TestAnalyzer/overview)
 
-</details>
+- **DevTools Echo Analyzer** `v1.0` - Development utility that simply echoes the (available) input received by the analyzer.
+    - **Data types:** `ip`, `domain`, `url`, `fqdn`, `mail`, `file`, `hash`, `filename`, `uri_path`, `user-agent`, `mail-subject`
+- **TestAnalyzer** `v1.0` - Just a simple test analyzer! No real-world use-case covered by this one, for testing, reference, dev and any other purpose only!
+    - **Data types:** `ip`, `domain`, `url`, `fqdn`, `mail`, `hash`, `filename`, `uri_path`, `user-agent`, `mail-subject`
 
-<details>
-<summary><strong>Msg Parser</strong> <code>v3.1</code> [Local] - MsgParser</summary>
+### [ValidateObservable](vendors/ValidateObservable/overview)
 
-**Vendor:** [MsgParser](vendors/MsgParser/overview)
-**Data Types:** `file`
+- **ValidateObservable** `v1.0` - Use regexes and libraries to indicate if observable is valid
+    - **Data types:** `ip`, `domain`, `url`, `fqdn`, `mail`, `hash`, `filename`, `uri_path`, `user-agent`
 
-Parse Outlook MSG files and extract the main artifacts.
+### [VirusShare](vendors/Virusshare/overview)
 
-</details>
+- **Virusshare** `v2.0` - Search for MD5 hashes in Virusshare.com hash list
+    - **Data types:** `hash`, `file`
 
-<details>
-<summary><strong>NSRL</strong> <code>v1.0</code> [Local] - NSRL</summary>
+### [YARA](vendors/Yara/overview)
 
-**Vendor:** [NSRL](vendors/NSRL/overview)
-**Data Types:** `hash`, `filename`
+- **Yara** `v3.0` - Check files against YARA rules, either from local filesystem or from one or multiple GitHub repositories. NOTE: Performance & execution time may be much longer according to the number of rules checked.
+    - **Data types:** `file`
 
-Query NSRL
+## Free Subscription Analyzers
 
-</details>
+Call an external service whose vendor offers a free subscription tier.
 
-<details>
-<summary><strong>PDFPreview</strong> <code>v1.0</code> [Local] - PDFPreview</summary>
+### [AbuseIPDB](vendors/AbuseIPDB/overview)
 
-**Vendor:** [PDFPreview](vendors/PDFPreview/overview)
-**Data Types:** `file`
+- **AbuseIPDB** `v2.0` - Check IP addresses or CIDR blocks against AbuseIPDB. Returns abuse confidence score, report categories, reporter countries, and detailed report history.
+    - **Data types:** `ip`
 
-Minimal-attack-surface PDF preview: renders pages as images via poppler (and nothing more).
+### [AIL Onion-Lookup](vendors/AILOnionLookup/overview)
 
-</details>
+- **AIL OnionLookup** `v1.0` - Checks the existence of Tor hidden services and retrieving their associated metadata. Onion-lookup relies on an AIL instance to obtain the metadata.
+    - **Data types:** `domain`, `url`, `fqdn`
 
-<details>
-<summary><strong>QrDecode</strong> <code>v1.0</code> [Local] - QrDecode</summary>
+### [AlienVault OTX](vendors/OTXQuery/overview)
 
-**Vendor:** [QrDecode](vendors/QrDecode/overview)
-**Data Types:** `file`
+- **OTXQuery** `v2.0` - Query AlienVault OTX for IPs, domains, URLs, or file hashes.
+    - **Data types:** `url`, `domain`, `file`, `hash`, `ip`
 
-Extracts data from one or more QR codes.
+### [CIRCL Hash Lookup](vendors/CIRCLHashlookup/overview)
 
-</details>
+- **CIRCLHashlookup** `v1.1` - CIRCL hashlookup uses a public API to lookup hash values against databases of known good files
+    - **Data types:** `hash`
 
-<details>
-<summary><strong>DevTools Echo Analyzer</strong> <code>v1.0</code> [Local] - Test Analyzer</summary>
+### [CIRCL Passive DNS](vendors/CIRCLPassiveDNS/overview)
 
-**Vendor:** [Test Analyzer](vendors/TestAnalyzer/overview)
-**Data Types:** `ip`, `domain`, `url`, `fqdn`, `mail`, `file`, `hash`, `filename`, `uri_path`, `user-agent`, `mail-subject`
+- **CIRCLPassiveDNS** `v2.0` - Check CIRCL's Passive DNS for a given domain or URL.
+    - **Data types:** `domain`, `url`, `ip`
 
-Development utility that simply echoes the (available) input received by the analyzer.
+### [CIRCL Passive SSL](vendors/CIRCLPassiveSSL/overview)
 
-</details>
+- **CIRCLPassiveSSL** `v2.0` - Check CIRCL's Passive SSL for a given IP address or a X509 certificate hash.
+    - **Data types:** `ip`, `certificate_hash`, `hash`
 
-<details>
-<summary><strong>TestAnalyzer</strong> <code>v1.0</code> [Local] - Test Analyzer</summary>
+### [CIRCL Vulnerability-Lookup](vendors/CIRCLVulnerabilityLookup/overview)
 
-**Vendor:** [Test Analyzer](vendors/TestAnalyzer/overview)
-**Data Types:** `ip`, `domain`, `url`, `fqdn`, `mail`, `hash`, `filename`, `uri_path`, `user-agent`, `mail-subject`
+- **CIRCLVulnerabilityLookup** `v1.0` - Queries the CIRCL Vulnerability Lookup API to retrieve detailed information on security vulnerabilities, including CVEs, severity (CVSS), exploit prediction (EPSS), affected products, advisories, and recent sightings.
+    - **Data types:** `cve`, `cve_id`, `vuln`, `vuln_id`, `vulnerability`, `vulnerability_id`, `cveid`, `other`
 
-Just a simple test analyzer! No real-world use-case covered by this one, for testing, reference, dev and any other purpose only!
+### [CrowdSec](vendors/Crowdsec/overview)
 
-</details>
+- **Crowdsec Analyzer** `v1.1` - Query Crowdsec API
+    - **Data types:** `ip`
 
-<details>
-<summary><strong>ValidateObservable</strong> <code>v1.0</code> [Local] - ValidateObservable</summary>
+### [Crtsh](vendors/Crtsh/overview)
 
-**Vendor:** [ValidateObservable](vendors/ValidateObservable/overview)
-**Data Types:** `ip`, `domain`, `url`, `fqdn`, `mail`, `hash`, `filename`, `uri_path`, `user-agent`
+- **Crt sh Transparency Logs** `v1.0` - Query domains against the certificate transparency lists available at crt.sh.
+    - **Data types:** `domain`
 
-Use regexes and libraries to indicate if observable is valid
+### [CyberCrime-Tracker](vendors/CyberCrime-Tracker/overview)
 
-</details>
+- **CyberCrime-Tracker** `v1.0` - Search cybercrime-tracker.net for C2 servers.
+    - **Data types:** `domain`, `fqdn`, `ip`, `url`, `other`
 
-<details>
-<summary><strong>Virusshare</strong> <code>v2.0</code> [Local] - VirusShare</summary>
+### [DShield](vendors/DShield/overview)
 
-**Vendor:** [VirusShare](vendors/Virusshare/overview)
-**Data Types:** `hash`, `file`
+- **DShield lookup** `v1.0` - Query the SANS ISC DShield API to check for an IP address reputation.
+    - **Data types:** `ip`
 
-Search for MD5 hashes in Virusshare.com hash list
+### [EchoTrail](vendors/EchoTrail/overview)
 
-</details>
+- **EchoTrail** `v1.0` - EchoTrail Insights takes a Windows filename or hash and provides several unique pieces of analytical context including prevalence & rank scores, process ancestry, behavioral analysis, and security analysis.
+    - **Data types:** `hash`, `filename`
 
-<details>
-<summary><strong>Yara</strong> <code>v3.0</code> [Local] - YARA</summary>
+### [Elasticsearch](vendors/Elasticsearch/overview)
 
-**Vendor:** [YARA](vendors/Yara/overview)
-**Data Types:** `file`
+- **Elasticsearch Analysis** `v1.0` - Search for IoCs in Elasticsearch
+    - **Data types:** `url`, `domain`, `ip`, `hash`, `filename`, `fqdn`, `mail`, `mail-subject`, `user-agent`, `hostname`, `username`
 
-Check files against YARA rules, either from local filesystem or from one or multiple GitHub repositories. NOTE: Performance & execution time may be much longer according to the number of rules checked.
+### [EmailRep](vendors/EmailRep/overview)
 
-</details>
+- **EmailRep** `v1.0` - emailrep.io lookup.
+    - **Data types:** `mail`
 
-### Free Subscription Analyzers
+### [FoxIO](vendors/FoxIO/overview)
 
-<details>
-<summary><strong>AbuseIPDB</strong> <code>v2.0</code> [Free] - AbuseIPDB</summary>
+- **JA4 FoxIO** `v1.0` - JA4 Fingerprint analysis with FoxIO Database
+    - **Data types:** `user-agent`, `ja4-fingerprint`
 
-**Vendor:** [AbuseIPDB](vendors/AbuseIPDB/overview)
-**Data Types:** `ip`
+### [GreyNoise](vendors/GreyNoise/overview)
 
-Check IP addresses or CIDR blocks against AbuseIPDB. Returns abuse confidence score, report categories, reporter countries, and detailed report history.
+- **GreyNoise** `v3.2` - Determine whether an IP has known scanning activity using GreyNoise.
+    - **Data types:** `ip`
 
-</details>
+### [Hashdd](vendors/Hashdd/overview)
 
-<details>
-<summary><strong>AIL OnionLookup</strong> <code>v1.0</code> [Free] - AIL Onion-Lookup</summary>
+- **Hashdd Detail** `v2.0` - Determine whether a hash is good or bad; if good then list what it is.
+    - **Data types:** `hash`
+- **Hashdd Status** `v2.0` - Determine whether a hash is good or bad.
+    - **Data types:** `hash`
 
-**Vendor:** [AIL Onion-Lookup](vendors/AILOnionLookup/overview)
-**Data Types:** `domain`, `url`, `fqdn`
+### [Hunter.io](vendors/Hunterio/overview)
 
-Checks the existence of Tor hidden services and retrieving their associated metadata. Onion-lookup relies on an AIL instance to obtain the metadata.
+- **Hunterio DomainSearch** `v1.0` - hunter.io is a service to find email addresses from a domain.
+    - **Data types:** `domain`, `fqdn`
 
-</details>
+### [Inoitsu](vendors/Inoitsu/overview)
 
-<details>
-<summary><strong>OTXQuery</strong> <code>v2.0</code> [Free] - AlienVault OTX</summary>
+- **Inoitsu** `v1.0` - Query Inoitsu for a compromised email address.
+    - **Data types:** `mail`
 
-**Vendor:** [AlienVault OTX](vendors/OTXQuery/overview)
-**Data Types:** `url`, `domain`, `file`, `hash`, `ip`
+### [IntezerCommunity](vendors/IntezerCommunity/overview)
 
-Query AlienVault OTX for IPs, domains, URLs, or file hashes.
+- **IntezerCommunity** `v1.0` - Analyze a possible malicious file with Intezer Analyzer
+    - **Data types:** `file`, `hash`
 
-</details>
+### [isMalicious](vendors/isMalicious/overview)
 
-<details>
-<summary><strong>CIRCLHashlookup</strong> <code>v1.1</code> [Free] - CIRCL Hash Lookup</summary>
+- **isMalicious GetReport** `v1.0` - Check if an IP address or domain is malicious using isMalicious.com threat intelligence. Returns risk score, threat categories, reputation data, and detection sources.
+    - **Data types:** `ip`, `domain`, `fqdn`
 
-**Vendor:** [CIRCL Hash Lookup](vendors/CIRCLHashlookup/overview)
-**Data Types:** `hash`
+### [Jupyter](vendors/Jupyter/overview)
 
-CIRCL hashlookup uses a public API to lookup hash values against databases of known good files
+- **Jupyter Run Notebook Analyzer** `v1.0` - Execute a parameterized notebook in Jupyter
+    - **Data types:** `domain`, `hostname`, `ip`, `url`, `fqdn`, `uri_path`, `user-agent`, `hash`, `mail`, `mail_subject`, `registry`, `regexp`, `other`, `filename`, `mail-subject`
 
-</details>
+### [Lookyloo](vendors/Lookyloo/overview)
 
-<details>
-<summary><strong>CIRCLPassiveDNS</strong> <code>v2.0</code> [Free] - CIRCL Passive DNS</summary>
+- **Lookyloo Screenshot** `v1.0` - Take a screenshot of an url, domain, FQDN or IP and report all HTTP redirections
+    - **Data types:** `url`, `domain`, `fqdn`, `ip`
 
-**Vendor:** [CIRCL Passive DNS](vendors/CIRCLPassiveDNS/overview)
-**Data Types:** `domain`, `url`, `ip`
+### [Macadress](vendors/Macadress/overview)
 
-Check CIRCL's Passive DNS for a given domain or URL.
+- **Macadress** `v1.0` - Identify the vendor, inferred device category, virtualization, special-use role and MAC-randomization confidence of a MAC address using macadress.com.
+    - **Data types:** `mac`, `other`
 
-</details>
+### [MalwareBazaar](vendors/MalwareBazaar/overview)
 
-<details>
-<summary><strong>CIRCLPassiveSSL</strong> <code>v2.0</code> [Free] - CIRCL Passive SSL</summary>
+- **MalwareBazaar** `v1.0` - Search hashes on MalwareBazaar.
+    - **Data types:** `hash`
 
-**Vendor:** [CIRCL Passive SSL](vendors/CIRCLPassiveSSL/overview)
-**Data Types:** `ip`, `certificate_hash`, `hash`
+### [Malwares](vendors/Malwares/overview)
 
-Check CIRCL's Passive SSL for a given IP address or a X509 certificate hash.
+- **Malwares GetReport** `v1.0` - Get the latest Malwares report for a file, hash, domain or an IP address.
+    - **Data types:** `file`, `hash`, `domain`, `ip`
+- **Malwares Scan** `v1.0` - Use Malwares' API to scan a file or URL.
+    - **Data types:** `file`
 
-</details>
+### [Microsoft Defender for Office 365](vendors/MSDefenderOffice365/overview)
 
-<details>
-<summary><strong>CIRCLVulnerabilityLookup</strong> <code>v1.0</code> [Free] - CIRCL Vulnerability-Lookup</summary>
+- **MSDefenderOffice365 SafeLinksDecoder** `v1.0` - Decodes Office 365 ATP Safe Links to extract original URLs. Supports url observables containing safelinks.protection.outlook.com domains.
+    - **Data types:** `url`
 
-**Vendor:** [CIRCL Vulnerability-Lookup](vendors/CIRCLVulnerabilityLookup/overview)
-**Data Types:** `cve`, `cve_id`, `vuln`, `vuln_id`, `vulnerability`, `vulnerability_id`, `cveid`, `other`
+### [MISP](vendors/MISP/overview)
 
-Queries the CIRCL Vulnerability Lookup API to retrieve detailed information on security vulnerabilities, including CVEs, severity (CVSS), exploit prediction (EPSS), affected products, advisories, and recent sightings.
+- **MISP** `v2.1` - Query multiple MISP instances for events containing an observable.
+    - **Data types:** `domain`, `ip`, `url`, `fqdn`, `uri_path`, `user-agent`, `hash`, `mail`, `mail_subject`, `registry`, `regexp`, `other`, `filename`, `mail-subject`
 
-</details>
+### [NERD](vendors/NERD/overview)
 
-<details>
-<summary><strong>Crowdsec Analyzer</strong> <code>v1.1</code> [Free] - CrowdSec</summary>
+- **NERD** `v1.1` - Get Reputation score and other basic information from Network Entity Reputation Database (NERD)
+    - **Data types:** `ip`
 
-**Vendor:** [CrowdSec](vendors/Crowdsec/overview)
-**Data Types:** `ip`
+### [ONYPHE](vendors/Onyphe/overview)
 
-Query Crowdsec API
+- **ONYPHE ASM** `v1.1` - Manage an attack surface from The Hive using ONYPHE riskscan category
+    - **Data types:** `ip`, `domain`, `fqdn`, `hash`
+- **ONYPHE Ctiscan** `v1.0` - Query ONYPHE Ctiscan threat hunting data for open services (takes ip, domain, fqdn, autonomous-system or hash.)
+    - **Data types:** `ip`, `domain`, `fqdn`, `hash`, `autonomous-system`, `other`
+- **ONYPHE Search** `v1.1` - Retrieve results from ONYPHE Search API for a given ip, domain, fqdn or hash (sha256 TLS fingerprint) from specified category
+    - **Data types:** `ip`, `domain`, `fqdn`, `hash`
+- **ONYPHE Summary API** `v1.2` - Retrieve summary information Onyphe has for given ip, domain, or fqdn.
+    - **Data types:** `ip`, `domain`, `fqdn`
+- **ONYPHE Vulnscan** `v1.1` - Retrieve vulnerability data from ONYPHE vulnscan category for a given ip, domain, fqdn or hash (sha256 TLS fingerprint)
+    - **Data types:** `ip`, `domain`, `fqdn`, `hash`
 
-</details>
+### [OpenCVE](vendors/OpenCVE/overview)
 
-<details>
-<summary><strong>Crt sh Transparency Logs</strong> <code>v1.0</code> [Free] - Crtsh</summary>
+- **OpenCVE** `v1.0` - Enrich a CVE with OpenCVE data: CVSS metrics, CISA KEV status, EPSS score, CWE weaknesses and affected vendors/products.
+    - **Data types:** `cve`
 
-**Vendor:** [Crtsh](vendors/Crtsh/overview)
-**Data Types:** `domain`
+### [PhishingInitiative](vendors/PhishingInitiative/overview)
 
-Query domains against the certificate transparency lists available at crt.sh.
+- **PhishingInitiative Lookup** `v2.0` - Use Phishing Initiative to check if a URL is a verified phishing site.
+    - **Data types:** `url`
+- **PhishingInitiative Scan** `v1.0` - Use Phishing Initiative to scan a URL.
+    - **Data types:** `url`
 
-</details>
+### [PhishTank](vendors/PhishTank/overview)
 
-<details>
-<summary><strong>CyberCrime-Tracker</strong> <code>v1.0</code> [Free] - CyberCrime-Tracker</summary>
+- **PhishTank CheckURL** `v2.1` - Use PhishTank to check if a URL is a verified phishing site.
+    - **Data types:** `url`
 
-**Vendor:** [CyberCrime-Tracker](vendors/CyberCrime-Tracker/overview)
-**Data Types:** `domain`, `fqdn`, `ip`, `url`, `other`
+### [RDAP](vendors/RDAP/overview)
 
-Search cybercrime-tracker.net for C2 servers.
+- **RDAP** `v1.0` - Look up domain and IP registration data over RDAP, the IETF successor to WHOIS. No API key required.
+    - **Data types:** `domain`, `ip`
 
-</details>
+### [ScanMalware](vendors/ScanMalware/overview)
 
-<details>
-<summary><strong>DShield lookup</strong> <code>v1.0</code> [Free] - DShield</summary>
+- **ScanMalware** `v1.0` - Look up a domain, URL or IP in the ScanMalware archive of sandboxed URL scans: scan statistics, the scans in which it was observed, and the scanner's risk verdict. No API key required.
+    - **Data types:** `domain`, `fqdn`, `url`, `ip`
 
-**Vendor:** [DShield](vendors/DShield/overview)
-**Data Types:** `ip`
+### [Shodan](vendors/Shodan/overview)
 
-Query the SANS ISC DShield API to check for an IP address reputation.
+- **Shodan DNSResolve** `v1.0` - Retrieve domain resolutions on Shodan.
+    - **Data types:** `domain`, `fqdn`
+- **Shodan Host** `v1.0` - Retrieve key Shodan information on an IP address.
+    - **Data types:** `ip`
+- **Shodan Host History** `v1.0` - Retrieve Shodan history scan results for an IP address.
+    - **Data types:** `ip`
+- **Shodan InfoDomain** `v1.0` - Retrieve key Shodan information on a domain.
+    - **Data types:** `domain`, `fqdn`
+- **Shodan ReverseDNS** `v1.0` - Retrieve ip reverse DNS resolutions on Shodan.
+    - **Data types:** `ip`
+- **Shodan Search** `v2.0` - Search query on Shodan
+    - **Data types:** `other`
 
-</details>
+### [Splunk](vendors/Splunk/overview)
 
-<details>
-<summary><strong>EchoTrail</strong> <code>v1.0</code> [Free] - EchoTrail</summary>
+- **Splunk Search Domain FQDN** `v3.0` - Execute a savedsearch on a Splunk instance with a domain or a FQDN as argument
+    - **Data types:** `domain`, `fqdn`
+- **Splunk Search File Filename** `v3.0` - Execute a savedsearch on a Splunk instance with a file/filename as argument
+    - **Data types:** `file`, `filename`
+- **Splunk Search Hash** `v3.0` - Execute a savedsearch on a Splunk instance with a hash as argument
+    - **Data types:** `hash`
+- **Splunk Search IP** `v3.0` - Execute a savedsearch on a Splunk instance with an IP as argument
+    - **Data types:** `ip`
+- **Splunk Search Mail Email** `v3.0` - Execute a savedsearch on a Splunk instance with a mail/email as argument
+    - **Data types:** `mail`, `email`
+- **Splunk Search Mail Subject** `v3.0` - Execute a savedsearch on a Splunk instance with a mail subject as argument
+    - **Data types:** `mail_subject`, `mail-subject`
+- **Splunk Search Other** `v3.0` - Execute a savedsearch on a Splunk instance with an unidentified data as argument
+    - **Data types:** `other`
+- **Splunk Search Registry** `v3.0` - Execute a savedsearch on a Splunk instance with a registry data as argument
+    - **Data types:** `registry`
+- **Splunk Search URL URI Path** `v3.0` - Execute a savedsearch on a Splunk instance with an URL or a URI path as argument
+    - **Data types:** `url`, `uri_path`
+- **Splunk Search User** `v3.0` - Execute a savedsearch on a Splunk instance with a user ID as argument
+    - **Data types:** `other`
+- **Splunk Search User Agent** `v3.0` - Execute a savedsearch on a Splunk instance with a user agent as argument
+    - **Data types:** `user-agent`
 
-**Vendor:** [EchoTrail](vendors/EchoTrail/overview)
-**Data Types:** `hash`, `filename`
+### [ThreatFox](vendors/ThreatFox/overview)
 
-EchoTrail Insights takes a Windows filename or hash and provides several unique pieces of analytical context including prevalence & rank scores, process ancestry, behavioral analysis, and security analysis.
+- **ThreatFox** `v1.0` - Check an IP, domain, URL or hash against ThreatFox (abuse.ch), a free platform for sharing indicators of compromise associated with malware.
+    - **Data types:** `ip`, `domain`, `fqdn`, `url`, `hash`
 
-</details>
+### [TorBlutmagie](vendors/TorBlutmagie/overview)
 
-<details>
-<summary><strong>Elasticsearch Analysis</strong> <code>v1.0</code> [Free] - Elasticsearch</summary>
+- **TorBlutmagie** `v1.0` - Query https://torstatus.rueckgr.at/query_export.php/Tor_query_EXPORT.csv (formerly TorBlutmagie) for TOR exit nodes IP addresses or names.
+    - **Data types:** `ip`, `domain`, `fqdn`
 
-**Vendor:** [Elasticsearch](vendors/Elasticsearch/overview)
-**Data Types:** `url`, `domain`, `ip`, `hash`, `filename`, `fqdn`, `mail`, `mail-subject`, `user-agent`, `hostname`, `username`
+### [Triage](vendors/Triage/overview)
 
-Search for IoCs in Elasticsearch
+- **Triage** `v2.0` - Submit artifacts to the Recorded Future Triage sandbox service. This analyzer requires a paid subscription for the Private and Recorded Future sandboxes.
+    - **Data types:** `ip`, `url`, `file`
 
-</details>
+### [urlDNA.io](vendors/urlDNA.io/overview)
 
-<details>
-<summary><strong>EmailRep</strong> <code>v1.0</code> [Free] - EmailRep</summary>
+- **UrlDNA New Scan** `v0.1.0` - Perform a new scan on urlDNA.io
+    - **Data types:** `url`
+- **UrlDNA Search** `v0.1.0` - Perform a search on urlDNA.io for IPs, domains or URLs
+    - **Data types:** `ip`, `domain`, `url`
 
-**Vendor:** [EmailRep](vendors/EmailRep/overview)
-**Data Types:** `mail`
+### [URLhaus](vendors/URLhaus/overview)
 
-emailrep.io lookup.
+- **URLhaus** `v2.0` - Search domains, IPs, URLs or hashes on URLhaus.
+    - **Data types:** `domain`, `fqdn`, `url`, `hash`, `ip`
 
-</details>
+### [URLScan.io](vendors/Urlscan.io/overview)
 
-<details>
-<summary><strong>JA4 FoxIO</strong> <code>v1.0</code> [Free] - FoxIO</summary>
+- **Urlscan.io Scan** `v0.2.0` - Scan URLs on urlscan.io
+    - **Data types:** `url`, `domain`, `fqdn`
+- **Urlscan.io Search** `v0.2.0` - Search IPs, domains, hashes or URLs on urlscan.io
+    - **Data types:** `ip`, `domain`, `hash`, `fqdn`, `url`
 
-**Vendor:** [FoxIO](vendors/FoxIO/overview)
-**Data Types:** `user-agent`, `ja4-fingerprint`
+### [VPNDetection](vendors/VPNDetection/overview)
 
-JA4 Fingerprint analysis with FoxIO Database
+- **VPNDetection** `v1.0` - Check an IP address for VPN, privacy relay, Tor, proxy, hosting and CDN use with VPNDetection. No API key needed.
+    - **Data types:** `ip`
 
-</details>
+### [Vulners](vendors/Vulners/overview)
 
-<details>
-<summary><strong>GreyNoise</strong> <code>v3.2</code> [Free] - GreyNoise</summary>
+- **Vulners CVE** `v1.0` - Get information about CVE from powerful Vulners database.
+    - **Data types:** `cve`
+- **Vulners IOC** `v1.0` - Get information from the RST Threat Feed, which integrated with Vulners, for a domain, url or an IP address.
+    - **Data types:** `url`, `domain`, `ip`
 
-**Vendor:** [GreyNoise](vendors/GreyNoise/overview)
-**Data Types:** `ip`
+### [XposedOrNot](vendors/XposedOrNot/overview)
 
-Determine whether an IP has known scanning activity using GreyNoise.
+- **XposedOrNot BreachAnalytics** `v1.0` - Detailed XposedOrNot breach analytics for an email address: per-breach detail (date, records, exposed data classes, password-storage risk), first/latest exposure and overall risk. Free, no API key required.
+    - **Data types:** `mail`
+- **XposedOrNot CheckEmail** `v1.0` - Fast check of an email address against the XposedOrNot data-breach database. Returns the list of breaches the address appears in. Free, no API key required.
+    - **Data types:** `mail`
 
-</details>
+## Local Responders
 
-<details>
-<summary><strong>Hashdd Detail</strong> <code>v2.0</code> [Free] - Hashdd</summary>
+Run locally, without depending on an external service.
 
-**Vendor:** [Hashdd](vendors/Hashdd/overview)
-**Data Types:** `hash`
+### [Test](vendors/Test/overview)
 
-Determine whether a hash is good or bad; if good then list what it is.
+- **DevTools Echo Responder** `v1.0` - Development utility that simply echoes the input received by the responder.
+    - **Data types:** `thehive:case`, `thehive:alert`, `thehive:case_artifact`, `thehive:case_task`, `thehive:case_task_log`
+- **Test** `v1.0` - test
+    - **Data types:** `thehive:case`, `thehive:alert`, `thehive:case_artifact`, `thehive:case_task`, `thehive:case_task_log`
 
-</details>
+## Free Subscription Responders
 
-<details>
-<summary><strong>Hashdd Status</strong> <code>v2.0</code> [Free] - Hashdd</summary>
+Call an external service whose vendor offers a free subscription tier.
 
-**Vendor:** [Hashdd](vendors/Hashdd/overview)
-**Data Types:** `hash`
+### [AbuseIPDB](vendors/AbuseIPDB/overview)
 
-Determine whether a hash is good or bad.
+- **AbuseIPDB Report** `v1.0` - Report an IP address to AbuseIPDB for abuse tracking and community sharing. Please, make sure to use the correct category in your Cortex responder configuration.
+    - **Data types:** `thehive:case_artifact`
 
-</details>
+### [Elasticsearch](vendors/Elasticsearch/overview)
 
-<details>
-<summary><strong>Hunterio DomainSearch</strong> <code>v1.0</code> [Free] - Hunter.io</summary>
+- **ElasticSecurity AlertStatusSync** `v1.0` - Sync TheHive case/alert status back to the corresponding Elastic Security detection alert(s), including a closing reason
+    - **Data types:** `thehive:case`, `thehive:alert`
 
-**Vendor:** [Hunter.io](vendors/Hunterio/overview)
-**Data Types:** `domain`, `fqdn`
+### [Jupyter](vendors/Jupyter/overview)
 
-hunter.io is a service to find email addresses from a domain.
+- **Jupyter Run Notebook Responder** `v1.0` - Execute a parameterized notebook in Jupyter
+    - **Data types:** `thehive:case`, `thehive:case_artifact`, `thehive:alert`, `thehive:case_task`, `thehive:case_task_log`
 
-</details>
+### [Microsoft Defender for Office 365](vendors/MSDefenderOffice365/overview)
 
-<details>
-<summary><strong>Inoitsu</strong> <code>v1.0</code> [Free] - Inoitsu</summary>
+- **MSDefenderOffice365 allow** `v1.0` - Add entries to the Tenant Allow/Block List in the Microsoft 365 Defender
+    - **Data types:** `thehive:case_artifact`
+- **MSDefenderOffice365 block** `v1.0` - Add entries to the Tenant Allow/Block List in the Microsoft 365 Defender
+    - **Data types:** `thehive:case_artifact`
+- **MSDefenderOffice365 disallow** `v1.0` - Remove allow entries from the Tenant Allow/Block List in the Microsoft 365 Defender
+    - **Data types:** `thehive:case_artifact`
+- **MSDefenderOffice365 unblock** `v1.0` - Remove block entries from the Tenant Allow/Block List in the Microsoft 365 Defender
+    - **Data types:** `thehive:case_artifact`
 
-**Vendor:** [Inoitsu](vendors/Inoitsu/overview)
-**Data Types:** `mail`
+### [n8n](vendors/n8n/overview)
 
-Query Inoitsu for a compromised email address.
+- **n8n** `v1.0` - Send data to n8n via webhook
+    - **Data types:** `thehive:case`, `thehive:alert`, `thehive:case_artifact`, `thehive:case_task`, `thehive:case_task_log`
 
-</details>
+### [Slack](vendors/Slack/overview)
 
-<details>
-<summary><strong>IntezerCommunity</strong> <code>v1.0</code> [Free] - IntezerCommunity</summary>
+- **Slack CreateChannel** `v1.0` - Creates a Slack channel for a TheHive case, invites participants, and optionally posts a case summary and description.
+    - **Data types:** `thehive:case`
+- **Slack SyncChannel** `v1.0` - Syncs Slack channel conversations to TheHive task logs. Imports messages chronologically with file attachments for traceability.
+    - **Data types:** `thehive:case`
 
-**Vendor:** [IntezerCommunity](vendors/IntezerCommunity/overview)
-**Data Types:** `file`, `hash`
+### [Splunk](vendors/Splunk/overview)
 
-Analyze a possible malicious file with Intezer Analyzer
+- **SplunkES NotableStatusSync** `v1.0` - Sync TheHive case/alert status back to the corresponding Splunk Enterprise Security notable event(s)
+    - **Data types:** `thehive:case`, `thehive:alert`
 
-</details>
+### [Telegram](vendors/Telegram/overview)
 
-<details>
-<summary><strong>isMalicious GetReport</strong> <code>v1.0</code> [Free] - isMalicious</summary>
-
-**Vendor:** [isMalicious](vendors/isMalicious/overview)
-**Data Types:** `ip`, `domain`, `fqdn`
-
-Check if an IP address or domain is malicious using isMalicious.com threat intelligence. Returns risk score, threat categories, reputation data, and detection sources.
-
-</details>
-
-<details>
-<summary><strong>Jupyter Run Notebook Analyzer</strong> <code>v1.0</code> [Free] - Jupyter</summary>
-
-**Vendor:** [Jupyter](vendors/Jupyter/overview)
-**Data Types:** `domain`, `hostname`, `ip`, `url`, `fqdn`, `uri_path`, `user-agent`, `hash`, `mail`, `mail_subject`, `registry`, `regexp`, `other`, `filename`, `mail-subject`
-
-Execute a parameterized notebook in Jupyter
-
-</details>
-
-<details>
-<summary><strong>Lookyloo Screenshot</strong> <code>v1.0</code> [Free] - Lookyloo</summary>
-
-**Vendor:** [Lookyloo](vendors/Lookyloo/overview)
-**Data Types:** `url`, `domain`, `fqdn`, `ip`
-
-Take a screenshot of an url, domain, FQDN or IP and report all HTTP redirections
-
-</details>
-
-<details>
-<summary><strong>Macadress</strong> <code>v1.0</code> [Free] - Macadress</summary>
-
-**Vendor:** [Macadress](vendors/Macadress/overview)
-**Data Types:** `mac`, `other`
-
-Identify the vendor, inferred device category, virtualization, special-use role and MAC-randomization confidence of a MAC address using macadress.com.
-
-</details>
-
-<details>
-<summary><strong>MalwareBazaar</strong> <code>v1.0</code> [Free] - MalwareBazaar</summary>
-
-**Vendor:** [MalwareBazaar](vendors/MalwareBazaar/overview)
-**Data Types:** `hash`
-
-Search hashes on MalwareBazaar.
-
-</details>
-
-<details>
-<summary><strong>Malwares GetReport</strong> <code>v1.0</code> [Free] - Malwares</summary>
-
-**Vendor:** [Malwares](vendors/Malwares/overview)
-**Data Types:** `file`, `hash`, `domain`, `ip`
-
-Get the latest Malwares report for a file, hash, domain or an IP address.
-
-</details>
-
-<details>
-<summary><strong>Malwares Scan</strong> <code>v1.0</code> [Free] - Malwares</summary>
-
-**Vendor:** [Malwares](vendors/Malwares/overview)
-**Data Types:** `file`
-
-Use Malwares' API to scan a file or URL.
-
-</details>
-
-<details>
-<summary><strong>MSDefenderOffice365 SafeLinksDecoder</strong> <code>v1.0</code> [Free] - Microsoft Defender for Office 365</summary>
-
-**Vendor:** [Microsoft Defender for Office 365](vendors/MSDefenderOffice365/overview)
-**Data Types:** `url`
-
-Decodes Office 365 ATP Safe Links to extract original URLs. Supports url observables containing safelinks.protection.outlook.com domains.
-
-</details>
-
-<details>
-<summary><strong>MISP</strong> <code>v2.1</code> [Free] - MISP</summary>
-
-**Vendor:** [MISP](vendors/MISP/overview)
-**Data Types:** `domain`, `ip`, `url`, `fqdn`, `uri_path`, `user-agent`, `hash`, `mail`, `mail_subject`, `registry`, `regexp`, `other`, `filename`, `mail-subject`
-
-Query multiple MISP instances for events containing an observable.
-
-</details>
-
-<details>
-<summary><strong>NERD</strong> <code>v1.1</code> [Free] - NERD</summary>
-
-**Vendor:** [NERD](vendors/NERD/overview)
-**Data Types:** `ip`
-
-Get Reputation score and other basic information from Network Entity Reputation Database (NERD)
-
-</details>
-
-<details>
-<summary><strong>ONYPHE ASM</strong> <code>v1.1</code> [Free] - ONYPHE</summary>
-
-**Vendor:** [ONYPHE](vendors/Onyphe/overview)
-**Data Types:** `ip`, `domain`, `fqdn`, `hash`
-
-Manage an attack surface from The Hive using ONYPHE riskscan category
-
-</details>
-
-<details>
-<summary><strong>ONYPHE Ctiscan</strong> <code>v1.0</code> [Free] - ONYPHE</summary>
-
-**Vendor:** [ONYPHE](vendors/Onyphe/overview)
-**Data Types:** `ip`, `domain`, `fqdn`, `hash`, `autonomous-system`, `other`
-
-Query ONYPHE Ctiscan threat hunting data for open services (takes ip, domain, fqdn, autonomous-system or hash.)
-
-</details>
-
-<details>
-<summary><strong>ONYPHE Search</strong> <code>v1.1</code> [Free] - ONYPHE</summary>
-
-**Vendor:** [ONYPHE](vendors/Onyphe/overview)
-**Data Types:** `ip`, `domain`, `fqdn`, `hash`
-
-Retrieve results from ONYPHE Search API for a given ip, domain, fqdn or hash (sha256 TLS fingerprint) from specified category
-
-</details>
-
-<details>
-<summary><strong>ONYPHE Summary API</strong> <code>v1.2</code> [Free] - ONYPHE</summary>
-
-**Vendor:** [ONYPHE](vendors/Onyphe/overview)
-**Data Types:** `ip`, `domain`, `fqdn`
-
-Retrieve summary information Onyphe has for given ip, domain, or fqdn.
-
-</details>
-
-<details>
-<summary><strong>ONYPHE Vulnscan</strong> <code>v1.1</code> [Free] - ONYPHE</summary>
-
-**Vendor:** [ONYPHE](vendors/Onyphe/overview)
-**Data Types:** `ip`, `domain`, `fqdn`, `hash`
-
-Retrieve vulnerability data from ONYPHE vulnscan category for a given ip, domain, fqdn or hash (sha256 TLS fingerprint)
-
-</details>
-
-<details>
-<summary><strong>OpenCVE</strong> <code>v1.0</code> [Free] - OpenCVE</summary>
-
-**Vendor:** [OpenCVE](vendors/OpenCVE/overview)
-**Data Types:** `cve`
-
-Enrich a CVE with OpenCVE data: CVSS metrics, CISA KEV status, EPSS score, CWE weaknesses and affected vendors/products.
-
-</details>
-
-<details>
-<summary><strong>PhishingInitiative Lookup</strong> <code>v2.0</code> [Free] - PhishingInitiative</summary>
-
-**Vendor:** [PhishingInitiative](vendors/PhishingInitiative/overview)
-**Data Types:** `url`
-
-Use Phishing Initiative to check if a URL is a verified phishing site.
-
-</details>
-
-<details>
-<summary><strong>PhishingInitiative Scan</strong> <code>v1.0</code> [Free] - PhishingInitiative</summary>
-
-**Vendor:** [PhishingInitiative](vendors/PhishingInitiative/overview)
-**Data Types:** `url`
-
-Use Phishing Initiative to scan a URL.
-
-</details>
-
-<details>
-<summary><strong>PhishTank CheckURL</strong> <code>v2.1</code> [Free] - PhishTank</summary>
-
-**Vendor:** [PhishTank](vendors/PhishTank/overview)
-**Data Types:** `url`
-
-Use PhishTank to check if a URL is a verified phishing site.
-
-</details>
-
-<details>
-<summary><strong>RDAP</strong> <code>v1.0</code> [Free] - RDAP</summary>
-
-**Vendor:** [RDAP](vendors/RDAP/overview)
-**Data Types:** `domain`, `ip`
-
-Look up domain and IP registration data over RDAP, the IETF successor to WHOIS. No API key required.
-
-</details>
-
-<details>
-<summary><strong>ScanMalware</strong> <code>v1.0</code> [Free] - ScanMalware</summary>
-
-**Vendor:** [ScanMalware](vendors/ScanMalware/overview)
-**Data Types:** `domain`, `fqdn`, `url`, `ip`
-
-Look up a domain, URL or IP in the ScanMalware archive of sandboxed URL scans: scan statistics, the scans in which it was observed, and the scanner's risk verdict. No API key required.
-
-</details>
-
-<details>
-<summary><strong>Shodan DNSResolve</strong> <code>v1.0</code> [Free] - Shodan</summary>
-
-**Vendor:** [Shodan](vendors/Shodan/overview)
-**Data Types:** `domain`, `fqdn`
-
-Retrieve domain resolutions on Shodan.
-
-</details>
-
-<details>
-<summary><strong>Shodan Host</strong> <code>v1.0</code> [Free] - Shodan</summary>
-
-**Vendor:** [Shodan](vendors/Shodan/overview)
-**Data Types:** `ip`
-
-Retrieve key Shodan information on an IP address.
-
-</details>
-
-<details>
-<summary><strong>Shodan Host History</strong> <code>v1.0</code> [Free] - Shodan</summary>
-
-**Vendor:** [Shodan](vendors/Shodan/overview)
-**Data Types:** `ip`
-
-Retrieve Shodan history scan results  for an IP address.
-
-</details>
-
-<details>
-<summary><strong>Shodan InfoDomain</strong> <code>v1.0</code> [Free] - Shodan</summary>
-
-**Vendor:** [Shodan](vendors/Shodan/overview)
-**Data Types:** `domain`, `fqdn`
-
-Retrieve key Shodan information on a domain.
-
-</details>
-
-<details>
-<summary><strong>Shodan ReverseDNS</strong> <code>v1.0</code> [Free] - Shodan</summary>
-
-**Vendor:** [Shodan](vendors/Shodan/overview)
-**Data Types:** `ip`
-
-Retrieve ip reverse DNS resolutions on Shodan.
-
-</details>
-
-<details>
-<summary><strong>Shodan Search</strong> <code>v2.0</code> [Free] - Shodan</summary>
-
-**Vendor:** [Shodan](vendors/Shodan/overview)
-**Data Types:** `other`
-
-Search query on Shodan
-
-</details>
-
-<details>
-<summary><strong>Splunk Search Domain FQDN</strong> <code>v3.0</code> [Free] - Splunk</summary>
-
-**Vendor:** [Splunk](vendors/Splunk/overview)
-**Data Types:** `domain`, `fqdn`
-
-Execute a savedsearch on a Splunk instance with a domain or a FQDN as argument
-
-</details>
-
-<details>
-<summary><strong>Splunk Search File Filename</strong> <code>v3.0</code> [Free] - Splunk</summary>
-
-**Vendor:** [Splunk](vendors/Splunk/overview)
-**Data Types:** `file`, `filename`
-
-Execute a savedsearch on a Splunk instance with a file/filename as argument
-
-</details>
-
-<details>
-<summary><strong>Splunk Search Hash</strong> <code>v3.0</code> [Free] - Splunk</summary>
-
-**Vendor:** [Splunk](vendors/Splunk/overview)
-**Data Types:** `hash`
-
-Execute a savedsearch on a Splunk instance with a hash as argument
-
-</details>
-
-<details>
-<summary><strong>Splunk Search IP</strong> <code>v3.0</code> [Free] - Splunk</summary>
-
-**Vendor:** [Splunk](vendors/Splunk/overview)
-**Data Types:** `ip`
-
-Execute a savedsearch on a Splunk instance with an IP as argument
-
-</details>
-
-<details>
-<summary><strong>Splunk Search Mail Email</strong> <code>v3.0</code> [Free] - Splunk</summary>
-
-**Vendor:** [Splunk](vendors/Splunk/overview)
-**Data Types:** `mail`, `email`
-
-Execute a savedsearch on a Splunk instance with a mail/email as argument
-
-</details>
-
-<details>
-<summary><strong>Splunk Search Mail Subject</strong> <code>v3.0</code> [Free] - Splunk</summary>
-
-**Vendor:** [Splunk](vendors/Splunk/overview)
-**Data Types:** `mail_subject`, `mail-subject`
-
-Execute a savedsearch on a Splunk instance with a mail subject as argument
-
-</details>
-
-<details>
-<summary><strong>Splunk Search Other</strong> <code>v3.0</code> [Free] - Splunk</summary>
-
-**Vendor:** [Splunk](vendors/Splunk/overview)
-**Data Types:** `other`
-
-Execute a savedsearch on a Splunk instance with an unidentified data as argument
-
-</details>
-
-<details>
-<summary><strong>Splunk Search Registry</strong> <code>v3.0</code> [Free] - Splunk</summary>
-
-**Vendor:** [Splunk](vendors/Splunk/overview)
-**Data Types:** `registry`
-
-Execute a savedsearch on a Splunk instance with a registry data as argument
-
-</details>
-
-<details>
-<summary><strong>Splunk Search URL URI Path</strong> <code>v3.0</code> [Free] - Splunk</summary>
-
-**Vendor:** [Splunk](vendors/Splunk/overview)
-**Data Types:** `url`, `uri_path`
-
-Execute a savedsearch on a Splunk instance with an URL or a URI path as argument
-
-</details>
-
-<details>
-<summary><strong>Splunk Search User</strong> <code>v3.0</code> [Free] - Splunk</summary>
-
-**Vendor:** [Splunk](vendors/Splunk/overview)
-**Data Types:** `other`
-
-Execute a savedsearch on a Splunk instance with a user ID as argument
-
-</details>
-
-<details>
-<summary><strong>Splunk Search User Agent</strong> <code>v3.0</code> [Free] - Splunk</summary>
-
-**Vendor:** [Splunk](vendors/Splunk/overview)
-**Data Types:** `user-agent`
-
-Execute a savedsearch on a Splunk instance with a user agent as argument
-
-</details>
-
-<details>
-<summary><strong>ThreatFox</strong> <code>v1.0</code> [Free] - ThreatFox</summary>
-
-**Vendor:** [ThreatFox](vendors/ThreatFox/overview)
-**Data Types:** `ip`, `domain`, `fqdn`, `url`, `hash`
-
-Check an IP, domain, URL or hash against ThreatFox (abuse.ch), a free platform for sharing indicators of compromise associated with malware.
-
-</details>
-
-<details>
-<summary><strong>TorBlutmagie</strong> <code>v1.0</code> [Free] - TorBlutmagie</summary>
-
-**Vendor:** [TorBlutmagie](vendors/TorBlutmagie/overview)
-**Data Types:** `ip`, `domain`, `fqdn`
-
-Query https://torstatus.rueckgr.at/query_export.php/Tor_query_EXPORT.csv (formerly TorBlutmagie) for TOR exit nodes IP addresses or names.
-
-</details>
-
-<details>
-<summary><strong>Triage</strong> <code>v2.0</code> [Free] - Triage</summary>
-
-**Vendor:** [Triage](vendors/Triage/overview)
-**Data Types:** `ip`, `url`, `file`
-
-Submit artifacts to the Recorded Future Triage sandbox service. This analyzer requires a paid subscription for the Private and Recorded Future sandboxes.
-
-</details>
-
-<details>
-<summary><strong>UrlDNA New Scan</strong> <code>v0.1.0</code> [Free] - urlDNA.io</summary>
-
-**Vendor:** [urlDNA.io](vendors/urlDNA.io/overview)
-**Data Types:** `url`
-
-Perform a new scan on urlDNA.io
-
-</details>
-
-<details>
-<summary><strong>UrlDNA Search</strong> <code>v0.1.0</code> [Free] - urlDNA.io</summary>
-
-**Vendor:** [urlDNA.io](vendors/urlDNA.io/overview)
-**Data Types:** `ip`, `domain`, `url`
-
-Perform a search on urlDNA.io for IPs, domains or URLs
-
-</details>
-
-<details>
-<summary><strong>URLhaus</strong> <code>v2.0</code> [Free] - URLhaus</summary>
-
-**Vendor:** [URLhaus](vendors/URLhaus/overview)
-**Data Types:** `domain`, `fqdn`, `url`, `hash`, `ip`
-
-Search domains, IPs, URLs or hashes on URLhaus.
-
-</details>
-
-<details>
-<summary><strong>Urlscan.io Scan</strong> <code>v0.2.0</code> [Free] - URLScan.io</summary>
-
-**Vendor:** [URLScan.io](vendors/Urlscan.io/overview)
-**Data Types:** `url`, `domain`, `fqdn`
-
-Scan URLs on urlscan.io
-
-</details>
-
-<details>
-<summary><strong>Urlscan.io Search</strong> <code>v0.2.0</code> [Free] - URLScan.io</summary>
-
-**Vendor:** [URLScan.io](vendors/Urlscan.io/overview)
-**Data Types:** `ip`, `domain`, `hash`, `fqdn`, `url`
-
-Search IPs, domains, hashes or URLs on urlscan.io
-
-</details>
-
-<details>
-<summary><strong>Vulners CVE</strong> <code>v1.0</code> [Free] - Vulners</summary>
-
-**Vendor:** [Vulners](vendors/Vulners/overview)
-**Data Types:** `cve`
-
-Get information about CVE from powerful Vulners database.
-
-</details>
-
-<details>
-<summary><strong>Vulners IOC</strong> <code>v1.0</code> [Free] - Vulners</summary>
-
-**Vendor:** [Vulners](vendors/Vulners/overview)
-**Data Types:** `url`, `domain`, `ip`
-
-Get information from the RST Threat Feed, which integrated with Vulners, for a domain, url or an IP address.
-
-</details>
-
-<details>
-<summary><strong>XposedOrNot BreachAnalytics</strong> <code>v1.0</code> [Free] - XposedOrNot</summary>
-
-**Vendor:** [XposedOrNot](vendors/XposedOrNot/overview)
-**Data Types:** `mail`
-
-Detailed XposedOrNot breach analytics for an email address: per-breach detail (date, records, exposed data classes, password-storage risk), first/latest exposure and overall risk. Free, no API key required.
-
-</details>
-
-<details>
-<summary><strong>XposedOrNot CheckEmail</strong> <code>v1.0</code> [Free] - XposedOrNot</summary>
-
-**Vendor:** [XposedOrNot](vendors/XposedOrNot/overview)
-**Data Types:** `mail`
-
-Fast check of an email address against the XposedOrNot data-breach database. Returns the list of breaches the address appears in. Free, no API key required.
-
-</details>
-
-## Responders
-
-### Local Responders
-
-<details>
-<summary><strong>DevTools Echo Responder</strong> <code>v1.0</code> [Local] - Test</summary>
-
-**Vendor:** [Test](vendors/Test/overview)
-**Data Types:** `thehive:case`, `thehive:alert`, `thehive:case_artifact`, `thehive:case_task`, `thehive:case_task_log`
-
-Development utility that simply echoes the input received by the responder.
-
-</details>
-
-<details>
-<summary><strong>Test</strong> <code>v1.0</code> [Local] - Test</summary>
-
-**Vendor:** [Test](vendors/Test/overview)
-**Data Types:** `thehive:case`, `thehive:alert`, `thehive:case_artifact`, `thehive:case_task`, `thehive:case_task_log`
-
-test
-
-</details>
-
-### Free Subscription Responders
-
-<details>
-<summary><strong>AbuseIPDB Report</strong> <code>v1.0</code> [Free] - AbuseIPDB</summary>
-
-**Vendor:** [AbuseIPDB](vendors/AbuseIPDB/overview)
-**Data Types:** `thehive:case_artifact`
-
-Report an IP address to AbuseIPDB for abuse tracking and community sharing. Please, make sure to use the correct category in your Cortex responder configuration.
-
-</details>
-
-<details>
-<summary><strong>ElasticSecurity AlertStatusSync</strong> <code>v1.0</code> [Free] - Elasticsearch</summary>
-
-**Vendor:** [Elasticsearch](vendors/Elasticsearch/overview)
-**Data Types:** `thehive:case`, `thehive:alert`
-
-Sync TheHive case/alert status back to the corresponding Elastic Security detection alert(s), including a closing reason
-
-</details>
-
-<details>
-<summary><strong>Jupyter Run Notebook Responder</strong> <code>v1.0</code> [Free] - Jupyter</summary>
-
-**Vendor:** [Jupyter](vendors/Jupyter/overview)
-**Data Types:** `thehive:case`, `thehive:case_artifact`, `thehive:alert`, `thehive:case_task`, `thehive:case_task_log`
-
-Execute a parameterized notebook in Jupyter
-
-</details>
-
-<details>
-<summary><strong>MSDefenderOffice365 allow</strong> <code>v1.0</code> [Free] - Microsoft Defender for Office 365</summary>
-
-**Vendor:** [Microsoft Defender for Office 365](vendors/MSDefenderOffice365/overview)
-**Data Types:** `thehive:case_artifact`
-
-Add entries to the Tenant Allow/Block List in the Microsoft 365 Defender
-
-</details>
-
-<details>
-<summary><strong>MSDefenderOffice365 block</strong> <code>v1.0</code> [Free] - Microsoft Defender for Office 365</summary>
-
-**Vendor:** [Microsoft Defender for Office 365](vendors/MSDefenderOffice365/overview)
-**Data Types:** `thehive:case_artifact`
-
-Add entries to the Tenant Allow/Block List in the Microsoft 365 Defender
-
-</details>
-
-<details>
-<summary><strong>MSDefenderOffice365 disallow</strong> <code>v1.0</code> [Free] - Microsoft Defender for Office 365</summary>
-
-**Vendor:** [Microsoft Defender for Office 365](vendors/MSDefenderOffice365/overview)
-**Data Types:** `thehive:case_artifact`
-
-Remove allow entries from the Tenant Allow/Block List in the Microsoft 365 Defender
-
-</details>
-
-<details>
-<summary><strong>MSDefenderOffice365 unblock</strong> <code>v1.0</code> [Free] - Microsoft Defender for Office 365</summary>
-
-**Vendor:** [Microsoft Defender for Office 365](vendors/MSDefenderOffice365/overview)
-**Data Types:** `thehive:case_artifact`
-
-Remove block entries from the Tenant Allow/Block List in the Microsoft 365 Defender
-
-</details>
-
-<details>
-<summary><strong>n8n</strong> <code>v1.0</code> [Free] - n8n</summary>
-
-**Vendor:** [n8n](vendors/n8n/overview)
-**Data Types:** `thehive:case`, `thehive:alert`, `thehive:case_artifact`, `thehive:case_task`, `thehive:case_task_log`
-
-Send data to n8n via webhook
-
-</details>
-
-<details>
-<summary><strong>Slack CreateChannel</strong> <code>v1.0</code> [Free] - Slack</summary>
-
-**Vendor:** [Slack](vendors/Slack/overview)
-**Data Types:** `thehive:case`
-
-Creates a Slack channel for a TheHive case, invites participants, and optionally posts a case summary and description.
-
-</details>
-
-<details>
-<summary><strong>Slack SyncChannel</strong> <code>v1.0</code> [Free] - Slack</summary>
-
-**Vendor:** [Slack](vendors/Slack/overview)
-**Data Types:** `thehive:case`
-
-Syncs Slack channel conversations to TheHive task logs. Imports messages chronologically with file attachments for traceability.
-
-</details>
-
-<details>
-<summary><strong>SplunkES NotableStatusSync</strong> <code>v1.0</code> [Free] - Splunk</summary>
-
-**Vendor:** [Splunk](vendors/Splunk/overview)
-**Data Types:** `thehive:case`, `thehive:alert`
-
-Sync TheHive case/alert status back to the corresponding Splunk Enterprise Security notable event(s)
-
-</details>
-
-<details>
-<summary><strong>Telegram</strong> <code>v1.0</code> [Free] - Telegram</summary>
-
-**Vendor:** [Telegram](vendors/Telegram/overview)
-**Data Types:** `thehive:case`
-
-Send a message to Telegram with information from TheHive case
-
-</details>
+- **Telegram** `v1.0` - Send a message to Telegram with information from TheHive case
+    - **Data types:** `thehive:case`
 
 ---
 

@@ -2,13 +2,20 @@
 
 ## Statistics
 
-- **Total Vendors:** 206
-- **Total Analyzers:** 288
+- **Total Vendors:** 208
+- **Total Analyzers:** 293
 - **Total Responders:** 163
 - **Total Functions:** 7
 - **Total External Integrations:** 12
-- **Total Integrations:** 497
+- **Total Integrations:** 502
 
 ## Changes
 
-No changes detected.
+### Added Vendors (2)
+
+- `TweetFeed`
+- `VPNDetection`
+
+### Updated Vendors (1)
+
+- **JAMFProtect**: 3 -> 6 (+3)

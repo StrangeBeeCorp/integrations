@@ -2,6 +2,13 @@
 
 ### Enrich observables with intelligence
 
+#### [MetaDefenderCore Scan v1.0](https://github.com/TheHive-Project/Cortex-Analyzers/blob/master/analyzers/MetaDefender)
+Scan a file with MetaDefender Core
+
+- **Author:** Davide Arcuri and Andrea Garavaglia, LDO-CERT
+- **License:** AGPL-V3
+- **Data Types:** `file`
+
 #### [MetaDefenderCloud GetReport v1.0](https://github.com/TheHive-Project/Cortex-Analyzers/blob/master/analyzers/MetaDefender)
 Get the latest MetaDefender Cloud report for hash.
 
@@ -9,12 +16,12 @@ Get the latest MetaDefender Cloud report for hash.
 - **License:** AGPL-V3
 - **Data Types:** `hash`
 
-#### [MetaDefenderCloud Reputation v1.0](https://github.com/TheHive-Project/Cortex-Analyzers/blob/master/analyzers/MetaDefender)
-Get the latest MetaDefender Cloud reputation report .
+#### [MetaDefenderCore GetReport v1.0](https://github.com/TheHive-Project/Cortex-Analyzers/blob/master/analyzers/MetaDefender)
+Get the latest MetaDefender Core report for hash.
 
 - **Author:** Davide Arcuri and Andrea Garavaglia, LDO-CERT
 - **License:** AGPL-V3
-- **Data Types:** `ip`, `url`, `domain`
+- **Data Types:** `hash`
 
 #### [MetaDefenderCloud Scan v1.0](https://github.com/TheHive-Project/Cortex-Analyzers/blob/master/analyzers/MetaDefender)
 Scan a file with MetaDefender Cloud
@@ -23,16 +30,9 @@ Scan a file with MetaDefender Cloud
 - **License:** AGPL-V3
 - **Data Types:** `file`
 
-#### [MetaDefenderCore Scan v1.0](https://github.com/TheHive-Project/Cortex-Analyzers/blob/master/analyzers/MetaDefender)
-Scan a file with MetaDefender Core
+#### [MetaDefenderCloud Reputation v1.0](https://github.com/TheHive-Project/Cortex-Analyzers/blob/master/analyzers/MetaDefender)
+Get the latest MetaDefender Cloud reputation report .
 
 - **Author:** Davide Arcuri and Andrea Garavaglia, LDO-CERT
 - **License:** AGPL-V3
-- **Data Types:** `file`
-
-#### [MetaDefenderCore GetReport v1.0](https://github.com/TheHive-Project/Cortex-Analyzers/blob/master/analyzers/MetaDefender)
-Get the latest MetaDefender Core report for hash.
-
-- **Author:** Davide Arcuri and Andrea Garavaglia, LDO-CERT
-- **License:** AGPL-V3
-- **Data Types:** `hash`
+- **Data Types:** `ip`, `url`, `domain`
