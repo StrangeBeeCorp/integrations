@@ -7,21 +7,7 @@ Execute a savedsearch on a Splunk instance with an IP as argument
 
 - **Author:** Unit777, LetMeR00t
 - **License:** AGPL-V3
-- **Data Types:** `user-agent`
-
-#### [Splunk Search Mail Subject v3.0](https://github.com/TheHive-Project/Cortex-Analyzers/blob/master/analyzers/Splunk)
-Execute a savedsearch on a Splunk instance with a mail subject as argument
-
-- **Author:** Unit777, LetMeR00t
-- **License:** AGPL-V3
-- **Data Types:** `mail_subject`, `mail-subject`
-
-#### [Splunk Search Other v3.0](https://github.com/TheHive-Project/Cortex-Analyzers/blob/master/analyzers/Splunk)
-Execute a savedsearch on a Splunk instance with an unidentified data as argument
-
-- **Author:** Unit777, LetMeR00t
-- **License:** AGPL-V3
-- **Data Types:** `other`
+- **Data Types:** `ip`
 
 #### [Splunk Search Mail Email v3.0](https://github.com/TheHive-Project/Cortex-Analyzers/blob/master/analyzers/Splunk)
 Execute a savedsearch on a Splunk instance with a mail/email as argument
@@ -35,28 +21,7 @@ Execute a savedsearch on a Splunk instance with a registry data as argument
 
 - **Author:** Unit777, LetMeR00t
 - **License:** AGPL-V3
-- **Data Types:** `url`, `uri_path`
-
-#### [Splunk Search Domain FQDN v3.0](https://github.com/TheHive-Project/Cortex-Analyzers/blob/master/analyzers/Splunk)
-Execute a savedsearch on a Splunk instance with a domain or a FQDN as argument
-
-- **Author:** Unit777, LetMeR00t
-- **License:** AGPL-V3
-- **Data Types:** `domain`, `fqdn`
-
-#### [Splunk Search IP v3.0](https://github.com/TheHive-Project/Cortex-Analyzers/blob/master/analyzers/Splunk)
-Execute a savedsearch on a Splunk instance with an IP as argument
-
-- **Author:** Unit777, LetMeR00t
-- **License:** AGPL-V3
-- **Data Types:** `ip`
-
-#### [Splunk Search Hash v3.0](https://github.com/TheHive-Project/Cortex-Analyzers/blob/master/analyzers/Splunk)
-Execute a savedsearch on a Splunk instance with a hash as argument
-
-- **Author:** Unit777, LetMeR00t
-- **License:** AGPL-V3
-- **Data Types:** `hash`
+- **Data Types:** `registry`
 
 #### [Splunk Search User v3.0](https://github.com/TheHive-Project/Cortex-Analyzers/blob/master/analyzers/Splunk)
 Execute a savedsearch on a Splunk instance with a user ID as argument
@@ -65,19 +30,26 @@ Execute a savedsearch on a Splunk instance with a user ID as argument
 - **License:** AGPL-V3
 - **Data Types:** `other`
 
-#### [Splunk Search File Filename v3.0](https://github.com/TheHive-Project/Cortex-Analyzers/blob/master/analyzers/Splunk)
-Execute a savedsearch on a Splunk instance with a file/filename as argument
+#### [Splunk Search Other v3.0](https://github.com/TheHive-Project/Cortex-Analyzers/blob/master/analyzers/Splunk)
+Execute a savedsearch on a Splunk instance with an unidentified data as argument
 
 - **Author:** Unit777, LetMeR00t
 - **License:** AGPL-V3
-- **Data Types:** `file`, `filename`
+- **Data Types:** `other`
 
-#### [Splunk Search Registry v3.0](https://github.com/TheHive-Project/Cortex-Analyzers/blob/master/analyzers/Splunk)
-Execute a savedsearch on a Splunk instance with a registry data as argument
+#### [Splunk Search URL URI Path v3.0](https://github.com/TheHive-Project/Cortex-Analyzers/blob/master/analyzers/Splunk)
+Execute a savedsearch on a Splunk instance with an URL or a URI path as argument
 
 - **Author:** Unit777, LetMeR00t
 - **License:** AGPL-V3
-- **Data Types:** `registry`
+- **Data Types:** `url`, `uri_path`
+
+#### [Splunk Search Domain FQDN v3.0](https://github.com/TheHive-Project/Cortex-Analyzers/blob/master/analyzers/Splunk)
+Execute a savedsearch on a Splunk instance with a domain or a FQDN as argument
+
+- **Author:** Unit777, LetMeR00t
+- **License:** AGPL-V3
+- **Data Types:** `domain`, `fqdn`
 
 #### [Splunk Search File Filename v3.0](https://github.com/TheHive-Project/Cortex-Analyzers/blob/master/analyzers/Splunk)
 Execute a savedsearch on a Splunk instance with a file/filename as argument

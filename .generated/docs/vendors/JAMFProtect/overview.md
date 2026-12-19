@@ -9,15 +9,15 @@ Get the JAMF Protect compliance scorecard (pass/fail/disabled technical controls
 - **License:** AGPL-V3
 - **Data Types:** `hostname`, `fqdn`
 
-#### [JAMFProtect ComputerReport v1.0](https://github.com/TheHive-Project/Cortex-Analyzers/blob/master/analyzers/JAMFProtect)
-Get the JAMF Protect computer/device report (OS, agent version, connection status, plan, full disk access, ...) for a hostname
+#### [JAMFProtect GetAlerts v1.0](https://github.com/TheHive-Project/Cortex-Analyzers/blob/master/analyzers/JAMFProtect)
+Get recent JAMF Protect alerts (analytics matches, device control events, ...) for a hostname
 
 - **Author:** Fabien Bloume, StrangeBee
 - **License:** AGPL-V3
 - **Data Types:** `hostname`, `fqdn`
 
-#### [JAMFProtect GetAlerts v1.0](https://github.com/TheHive-Project/Cortex-Analyzers/blob/master/analyzers/JAMFProtect)
-Get recent JAMF Protect alerts (analytics matches, device control events, ...) for a hostname
+#### [JAMFProtect ComputerReport v1.0](https://github.com/TheHive-Project/Cortex-Analyzers/blob/master/analyzers/JAMFProtect)
+Get the JAMF Protect computer/device report (OS, agent version, connection status, plan, full disk access, ...) for a hostname
 
 - **Author:** Fabien Bloume, StrangeBee
 - **License:** AGPL-V3
@@ -29,15 +29,15 @@ Get recent JAMF Protect alerts (analytics matches, device control events, ...) f
 
 ### Trigger automated responses
 
-#### [JAMFProtect addHashtoPreventList v1.0](https://github.com/TheHive-Project/Cortex-Analyzers/blob/master/responders/JAMFProtect)
-Add IOC to JAMF Protect - creates a custom prevent list for a hash
+#### [JAMFProtect removeHashfromPreventList v1.0](https://github.com/TheHive-Project/Cortex-Analyzers/blob/master/responders/JAMFProtect)
+Remove IOC on JAMF Protect - removes associated custom prevent list(s) containing the hash
 
 - **Author:** Fabien Bloume, StrangeBee
 - **License:** AGPL-V3
 - **Data Types:** `thehive:case_artifact`
 
-#### [JAMFProtect removeHashfromPreventList v1.0](https://github.com/TheHive-Project/Cortex-Analyzers/blob/master/responders/JAMFProtect)
-Remove IOC on JAMF Protect - removes associated custom prevent list(s) containing the hash
+#### [JAMFProtect addHashtoPreventList v1.0](https://github.com/TheHive-Project/Cortex-Analyzers/blob/master/responders/JAMFProtect)
+Add IOC to JAMF Protect - creates a custom prevent list for a hash
 
 - **Author:** Fabien Bloume, StrangeBee
 - **License:** AGPL-V3

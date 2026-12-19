@@ -11,11 +11,4 @@
 
 ## Changes
 
-### Added Vendors (2)
-
-- `TweetFeed`
-- `VPNDetection`
-
-### Updated Vendors (1)
-
-- **JAMFProtect**: 3 -> 6 (+3)
+No changes detected.
