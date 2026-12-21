@@ -8,7 +8,15 @@
   "logo": {},
   "useCases": [],
   "notifier": false,
-  "flow": {},
+  "flow": {
+    "id": "wazuh",
+    "description": "Investigate and respond on Wazuh-monitored agents, including active response and file integrity monitoring.",
+    "examples": [
+      "Run an active response such as firewall-drop on an agent from a TheHive case",
+      "Add the file integrity monitoring findings of an agent to a case",
+      "Restart an agent or assign it to a quarantine group during containment"
+    ]
+  },
   "workflows": [],
   "externalIntegrations": [],
   "displayOnWebsite": true,
@@ -48,8 +56,8 @@
     "totalUseCases": 0,
     "totalExternalIntegrations": 0,
     "totalNotifiers": 0,
-    "totalFlow": 0,
+    "totalFlow": 1,
     "totalWorkflows": 0,
-    "total": 1
+    "total": 2
   }
 }

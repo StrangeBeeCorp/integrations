@@ -14,7 +14,13 @@ logo:
   github_url: https://github.com/StrangeBeeCorp/integrations/blob/main/integrations/vendors/MSTeams/assets/logo.svg
 useCases: []
 notifier: true
-flow: {}
+flow:
+  id: microsoft_teams
+  description: Notify and coordinate with people in Microsoft Teams during an incident.
+  examples:
+  - Post a message in the SOC channel when a critical case is created
+  - Create a dedicated channel per major incident and add the responders
+  - Communicate with your users during an investigation
 workflows: []
 externalIntegrations: []
 displayOnWebsite: true
@@ -36,6 +42,6 @@ stats:
   totalUseCases: 0
   totalExternalIntegrations: 0
   totalNotifiers: 1
-  totalFlow: 0
+  totalFlow: 1
   totalWorkflows: 0
-  total: 1
+  total: 2

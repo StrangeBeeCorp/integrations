@@ -2,12 +2,19 @@
 
 ### Enrich observables with intelligence
 
-#### [MSEntraID GetSignInsByIP v1.0](https://github.com/TheHive-Project/Cortex-Analyzers/blob/master/analyzers/MSEntraID)
-Pull all Microsoft Entra ID sign ins across the tenant that originated from a given IP address, within the specified amount of time.
+#### [MSEntraID GetUserInfo v1.0](https://github.com/TheHive-Project/Cortex-Analyzers/blob/master/analyzers/MSEntraID)
+Get information about the user from Microsoft Entra ID, using mail or user identifier (UPN/sAMAccountName/employeeId)
 
-- **Author:** 3lina, StrangeBee
+- **Author:** Fabien Bloume, StrangeBee
 - **License:** AGPL-V3
-- **Data Types:** `ip`
+- **Data Types:** `mail`, `other`, `user`, `username`
+
+#### [MSEntraID GetManagedDevicesInfo v1.0](https://github.com/TheHive-Project/Cortex-Analyzers/blob/master/analyzers/MSEntraID)
+Get Microsoft Intune Managed Device(s) Details from hostname or mail
+
+- **Author:** Fabien Bloume, StrangeBee
+- **License:** AGPL-V3
+- **Data Types:** `mail`, `hostname`
 
 #### [MSEntraID GetDirectoryAuditLogs v1.0](https://github.com/TheHive-Project/Cortex-Analyzers/blob/master/analyzers/MSEntraID)
 Pull Microsoft Entra ID directory audit logs for a user within the specified timeframe.
@@ -23,20 +30,6 @@ Retrieve Microsoft Entra ID Identity Protection risk information for a user: cur
 - **License:** AGPL-V3
 - **Data Types:** `mail`
 
-#### [MSEntraID GetDirectoryRoles v1.0](https://github.com/TheHive-Project/Cortex-Analyzers/blob/master/analyzers/MSEntraID)
-List the Microsoft Entra ID directory roles (built-in admin roles) directly assigned to a user, to help prioritize investigations involving privileged accounts.
-
-- **Author:** 3lina, StrangeBee
-- **License:** AGPL-V3
-- **Data Types:** `mail`
-
-#### [MSEntraID GetManagedDevicesInfo v1.0](https://github.com/TheHive-Project/Cortex-Analyzers/blob/master/analyzers/MSEntraID)
-Get Microsoft Intune Managed Device(s) Details from hostname or mail
-
-- **Author:** Fabien Bloume, StrangeBee
-- **License:** AGPL-V3
-- **Data Types:** `mail`, `hostname`
-
 #### [MSEntraID GetSignIns v1.0](https://github.com/TheHive-Project/Cortex-Analyzers/blob/master/analyzers/MSEntraID)
 Pull all Microsoft Entra ID sign ins for a user within the specified amount of time.
 
@@ -44,25 +37,25 @@ Pull all Microsoft Entra ID sign ins for a user within the specified amount of t
 - **License:** AGPL-V3
 - **Data Types:** `mail`
 
-#### [MSEntraID GetUserInfo v1.0](https://github.com/TheHive-Project/Cortex-Analyzers/blob/master/analyzers/MSEntraID)
-Get information about the user from Microsoft Entra ID, using mail or user identifier (UPN/sAMAccountName/employeeId)
+#### [MSEntraID GetSignInsByIP v1.0](https://github.com/TheHive-Project/Cortex-Analyzers/blob/master/analyzers/MSEntraID)
+Pull all Microsoft Entra ID sign ins across the tenant that originated from a given IP address, within the specified amount of time.
 
-- **Author:** Fabien Bloume, StrangeBee
+- **Author:** 3lina, StrangeBee
 - **License:** AGPL-V3
-- **Data Types:** `mail`, `other`, `user`, `username`
+- **Data Types:** `ip`
+
+#### [MSEntraID GetDirectoryRoles v1.0](https://github.com/TheHive-Project/Cortex-Analyzers/blob/master/analyzers/MSEntraID)
+List the Microsoft Entra ID directory roles (built-in admin roles) directly assigned to a user, to help prioritize investigations involving privileged accounts.
+
+- **Author:** 3lina, StrangeBee
+- **License:** AGPL-V3
+- **Data Types:** `mail`
 
 ---
 
 ## Responders (5)
 
 ### Trigger automated responses
-
-#### [MSEntraID disableUser v1.0](https://github.com/TheHive-Project/Cortex-Analyzers/blob/master/responders/MSEntraID)
-Disable user in Microsoft Entra ID for a User Principal Name. (mail)
-
-- **Author:** nusatanra-self, StrangeBee
-- **License:** AGPL-V3
-- **Data Types:** `thehive:case_artifact`
 
 #### [MSEntraID ForcePasswordReset v1.0](https://github.com/TheHive-Project/Cortex-Analyzers/blob/master/responders/MSEntraID)
 Force password reset at next login for a User Principal Name. (mail)
@@ -78,6 +71,13 @@ Force password reset at next login with MFA verification before password change 
 - **License:** AGPL-V3
 - **Data Types:** `thehive:case_artifact`
 
+#### [MSEntraID enableUser v1.0](https://github.com/TheHive-Project/Cortex-Analyzers/blob/master/responders/MSEntraID)
+Enable user in Microsoft Entra ID for a User Principal Name. (mail)
+
+- **Author:** nusatanra-self, StrangeBee
+- **License:** AGPL-V3
+- **Data Types:** `thehive:case_artifact`
+
 #### [MSEntraID revokeSignInSessions v1.1](https://github.com/TheHive-Project/Cortex-Analyzers/blob/master/responders/MSEntraID)
 Invalidates all the refresh tokens issued to applications for a Microsoft Entra ID user (as well as session cookies in a user's browser)
 
@@ -85,8 +85,8 @@ Invalidates all the refresh tokens issued to applications for a Microsoft Entra 
 - **License:** AGPL-V3
 - **Data Types:** `thehive:case_artifact`
 
-#### [MSEntraID enableUser v1.0](https://github.com/TheHive-Project/Cortex-Analyzers/blob/master/responders/MSEntraID)
-Enable user in Microsoft Entra ID for a User Principal Name. (mail)
+#### [MSEntraID disableUser v1.0](https://github.com/TheHive-Project/Cortex-Analyzers/blob/master/responders/MSEntraID)
+Disable user in Microsoft Entra ID for a User Principal Name. (mail)
 
 - **Author:** nusatanra-self, StrangeBee
 - **License:** AGPL-V3

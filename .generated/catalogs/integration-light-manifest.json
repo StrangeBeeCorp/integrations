@@ -3347,9 +3347,9 @@
       "totalUseCases": 0,
       "totalExternalIntegrations": 0,
       "totalNotifiers": 1,
-      "totalFlow": 0,
+      "totalFlow": 1,
       "totalWorkflows": 0,
-      "total": 1
+      "total": 2
     }
   },
   "n8n": {
@@ -3610,9 +3610,9 @@
       "totalUseCases": 0,
       "totalExternalIntegrations": 0,
       "totalNotifiers": 0,
-      "totalFlow": 0,
+      "totalFlow": 1,
       "totalWorkflows": 0,
-      "total": 4
+      "total": 5
     }
   },
   "OpenCVE": {
@@ -5514,9 +5514,9 @@
       "totalUseCases": 0,
       "totalExternalIntegrations": 0,
       "totalNotifiers": 0,
-      "totalFlow": 0,
+      "totalFlow": 1,
       "totalWorkflows": 0,
-      "total": 1
+      "total": 2
     }
   },
   "WOT": {

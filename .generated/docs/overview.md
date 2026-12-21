@@ -28,10 +28,10 @@ This catalog contains integrations that help you integrate TheHive with your exi
 - **Total Responders:** 163
 - **Total Functions:** 7
 - **Total Notifiers:** 8
-- **Total TheHive Flow nodes:** 13
+- **Total TheHive Flow nodes:** 16
 - **Total Workflows:** 6
 - **Total External Integrations:** 12
-- **Total Integrations:** 502
+- **Total Integrations:** 505
 
 ## Vendors by Category
 
@@ -75,7 +75,7 @@ This catalog contains integrations that help you integrate TheHive with your exi
 **[Mattermost](vendors/Mattermost/overview.md)** (1 integrations)
   Mattermost is an open-source messaging platform for team collaboration, offering channels, direct...
 
-**[Microsoft Teams](vendors/MSTeams/overview.md)** (1 integrations)
+**[Microsoft Teams](vendors/MSTeams/overview.md)** (2 integrations)
   Microsoft Teams is a collaboration platform that combines chat, video meetings, file storage, and...
 
 **[Request Tracker (RT4)](vendors/RT4/overview.md)** (1 integrations)
@@ -223,7 +223,7 @@ This catalog contains integrations that help you integrate TheHive with your exi
 **[Splunk](vendors/Splunk/overview.md)** (16 integrations)
   Splunk is a leading SIEM platform that aggregates, indexes, and analyzes machine data from across...
 
-**[Wazuh](vendors/Wazuh/overview.md)** (1 integrations)
+**[Wazuh](vendors/Wazuh/overview.md)** (2 integrations)
   Open-source security monitoring platform for threat detection, integrity monitoring, incident res...
 
 
@@ -299,7 +299,7 @@ This catalog contains integrations that help you integrate TheHive with your exi
 **[MISP](vendors/MISP/overview.md)** (1 integrations)
   MISP is an open-source threat intelligence platform for sharing, storing and correlating Indicato...
 
-**[OpenCTI](vendors/OpenCTI/overview.md)** (4 integrations)
+**[OpenCTI](vendors/OpenCTI/overview.md)** (5 integrations)
   Open-source cyber threat intelligence platform for structuring, storing, and visualizing threat d...
 
 **[Recorded Future](vendors/RecordedFuture/overview.md)** (3 integrations)
@@ -718,7 +718,7 @@ This catalog contains integrations that help you integrate TheHive with your exi
 - **[Microsoft Entra ID](vendors/MSEntraID/overview.md)** - *Identity & Access Management* - 7 analyzers, 5 responders, TheHive Flow node
 - **[Microsoft Exchange Online](vendors/MSExchangeOnline/overview.md)** - *Email Security* - 1 analyzers, 1 responders
 - **[Microsoft Sentinel](vendors/MSSentinel/overview.md)** - *SIEM & Analytics* - 1 functions, TheHive Flow node
-- **[Microsoft Teams](vendors/MSTeams/overview.md)** - *Collaboration* - notifier
+- **[Microsoft Teams](vendors/MSTeams/overview.md)** - *Collaboration* - notifier, TheHive Flow node
 - **[MineMeld](vendors/Minemeld/overview.md)** - *Uncategorized* - 1 responders
 - **[MISP](vendors/MISP/overview.md)** - *Threat Intelligence* - 1 analyzers
 - **[MISP Warning Lists](vendors/MISPWarningLists/overview.md)** - *Uncategorized* - 1 analyzers
@@ -733,7 +733,7 @@ This catalog contains integrations that help you integrate TheHive with your exi
 - **[Okta](vendors/Okta/overview.md)** - *Identity & Access Management* - 1 analyzers
 - **[ONYPHE](vendors/Onyphe/overview.md)** - *Attack Surface Intelligence* - 5 analyzers
 - **[ONYPHEActiveScan](vendors/ONYPHEActiveScan/overview.md)** - *Uncategorized* - 1 analyzers
-- **[OpenCTI](vendors/OpenCTI/overview.md)** - *Threat Intelligence* - 4 analyzers
+- **[OpenCTI](vendors/OpenCTI/overview.md)** - *Threat Intelligence* - 4 analyzers, TheHive Flow node
 - **[OpenCVE](vendors/OpenCVE/overview.md)** - *Vulnerability Management* - 1 analyzers
 - **[OrionMalware](vendors/OrionMalware/overview.md)** - *Uncategorized* - 1 analyzers
 - **[OVHcloud](vendors/OvhCloud/overview.md)** - *Cloud Infrastructure* - 1 analyzers, 2 responders
@@ -803,7 +803,7 @@ This catalog contains integrations that help you integrate TheHive with your exi
 - **[VPNDetection](vendors/VPNDetection/overview.md)** - *Uncategorized* - 1 analyzers
 - **[Vulners](vendors/Vulners/overview.md)** - *Uncategorized* - 2 analyzers
 - **[Watcher](vendors/Watcher/overview.md)** - *Uncategorized* - 1 analyzers, 4 responders
-- **[Wazuh](vendors/Wazuh/overview.md)** - *SIEM & Analytics* - 1 responders
+- **[Wazuh](vendors/Wazuh/overview.md)** - *SIEM & Analytics* - 1 responders, TheHive Flow node
 - **[Webhook](vendors/Webhook/overview.md)** - *SOAR & Automation* - notifier
 - **[WOT](vendors/WOT/overview.md)** - *Uncategorized* - 1 analyzers
 - **[XposedOrNot](vendors/XposedOrNot/overview.md)** - *Uncategorized* - 2 analyzers
