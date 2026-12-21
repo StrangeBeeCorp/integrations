@@ -195,7 +195,7 @@ Flags the case it is invoked for. Works as a Notifier on a Case event such as a 
 
 ### Airtable
 
-**Vendor:** [Airtable](vendors/Airtable/overview)
+**Vendor:** [Airtable](vendors/Airtable/overview.md)
 
 #### [alertFromAirtable](functions/airtable-alertfromairtable.md) `v1.0.0`
 **Kind:** `function`
@@ -208,7 +208,7 @@ This function creates alerts from data coming from a Airtable database. It check
 
 ### JAMFProtect
 
-**Vendor:** [JAMFProtect](vendors/JAMFProtect/overview)
+**Vendor:** [JAMFProtect](vendors/JAMFProtect/overview.md)
 
 #### [createAlertFromJAMFProtect](functions/jamfprotect-createalertfromjamfprotect.md) `v1.0.0`
 **Kind:** `function`
@@ -221,7 +221,7 @@ Ingests alerts from JAMF Protect. Extracts analytic details, host and user infor
 
 ### Jira Cloud
 
-**Vendor:** [Jira Cloud](vendors/JIRA/overview)
+**Vendor:** [Jira Cloud](vendors/JIRA/overview.md)
 
 #### [alertFromJIRA](functions/jira-cloud-alertfromjira.md) `v1.0.0`
 **Kind:** `function`
@@ -234,7 +234,7 @@ This function creates alerts from JIRA issues. It checks if the alert already ex
 
 ### Microsoft Sentinel
 
-**Vendor:** [Microsoft Sentinel](vendors/MSSentinel/overview)
+**Vendor:** [Microsoft Sentinel](vendors/MSSentinel/overview.md)
 
 #### [alertfeeder_ingestSentinelIncidents](functions/microsoft-sentinel-alertfeeder_ingestsentinelincidents.md) `v1.0.0`
 **Kind:** `function`
@@ -247,7 +247,7 @@ Polls Microsoft Sentinel/Defender alerts from the Microsoft Graph Security API (
 
 ### Proofpoint
 
-**Vendor:** [Proofpoint](vendors/Proofpoint/overview)
+**Vendor:** [Proofpoint](vendors/Proofpoint/overview.md)
 
 #### [alertFeeder_ProofPoint_clicksPermitted](functions/proofpoint-alertfeeder_proofpoint_clickspermitted.md) `v1.0.0`
 **Kind:** `function`
@@ -267,7 +267,7 @@ Ingests ProofPoint messageDelivered alerts in TheHive
 
 ### Splunk
 
-**Vendor:** [Splunk](vendors/Splunk/overview)
+**Vendor:** [Splunk](vendors/Splunk/overview.md)
 
 #### [createAlertFromSplunk](functions/splunk-createalertfromsplunk.md) `v1.0.0`
 **Kind:** `function`

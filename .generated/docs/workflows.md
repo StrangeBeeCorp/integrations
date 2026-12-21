@@ -14,7 +14,6 @@ Ready-to-use workflows for TheHive Flow. Import the file into your instance, the
 
 Automatically analyzes command-line activity in TheHive alerts to extract indicators of compromise (IOCs), including IP addresses, URLs, domains and file hashes. It decodes Base64-encoded PowerShell commands and adds extracted indicators as observables for further investigation.
 
-- **Maintained by:** StrangeBee
 - **Author:** [StrangeBee](https://strangebee.com)
 - **Use cases:** Investigation & analysis
 - **Steps:** 15
@@ -30,7 +29,6 @@ Automatically analyzes command-line activity in TheHive alerts to extract indica
 
 Automatically retrieves vulnerability information from the CIRCL CVE database for specified vendors and products. It creates detailed TheHive alerts containing affected software versions, technical descriptions, vulnerability details, references and recommended remediation actions.
 
-- **Maintained by:** StrangeBee
 - **Author:** [StrangeBee](https://strangebee.com)
 - **Use cases:** Vulnerability management
 - **Steps:** 8
@@ -44,7 +42,6 @@ Automatically retrieves vulnerability information from the CIRCL CVE database fo
 
 Automatically processes suspicious email alerts, extracts key email details and identifies related incidents. It groups matching alerts into existing cases or creates new ones in TheHive, helping security teams track and investigate potential email campaigns.
 
-- **Maintained by:** StrangeBee
 - **Author:** [StrangeBee](https://strangebee.com)
 - **Use cases:** Phishing & email analysis, Alert triage
 - **Steps:** 22
@@ -58,7 +55,6 @@ Automatically processes suspicious email alerts, extracts key email details and 
 
 Automatically creates Jira issues from new TheHive alerts and synchronizes comments between both platforms. It prevents duplicate updates, keeps incident discussions aligned and closes Jira issues when the corresponding alerts are resolved.
 
-- **Maintained by:** StrangeBee
 - **Author:** [StrangeBee](https://strangebee.com)
 - **Use cases:** Ticketing & ITSM
 - **Steps:** 15
@@ -72,7 +68,6 @@ Automatically creates Jira issues from new TheHive alerts and synchronizes comme
 
 Automatically processes Elasticsearch security alerts in TheHive and enriches IP addresses and file hashes with threat intelligence from Recorded Future. It identifies high-risk indicators, escalates critical alerts into cases and documents malicious findings to streamline incident investigation.
 
-- **Maintained by:** StrangeBee
 - **Author:** [StrangeBee](https://strangebee.com)
 - **Use cases:** Alert triage, Threat intelligence enrichment
 - **Steps:** 14
@@ -86,7 +81,6 @@ Automatically processes Elasticsearch security alerts in TheHive and enriches IP
 
 TheHive Flow's Slack Alert Manager workflow automates alert monitoring and response tracking through Slack. It processes reactions, comments and thread replies to update alert statuses, ensuring timely follow-ups and efficient incident management.
 
-- **Maintained by:** StrangeBee
 - **Author:** [StrangeBee](https://strangebee.com)
 - **Use cases:** Alert triage, Notification & collaboration
 - **Steps:** 23

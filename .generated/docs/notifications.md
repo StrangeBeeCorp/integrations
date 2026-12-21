@@ -1,6 +1,6 @@
-# TheHive Notification Filters
+# TheHive Notifications
 
-Ready-to-use notification filters for TheHive.
+Ready-to-use FilteredEvent triggers for TheHive notifications.
 
 ## Summary
 

@@ -4,7 +4,7 @@ Auto-generated catalog of TheHive and Cortex integrations.
 
 ## About This Catalog
 
-This catalog contains integrations built by StrangeBee and the community to help you integrate TheHive with your existing tools. Use them directly or as inspiration for your own.
+This catalog contains integrations that help you integrate TheHive with your existing tools. Use them directly or as inspiration for your own.
 
 **Don't see what you need?** You can build your own:
 
@@ -13,13 +13,11 @@ This catalog contains integrations built by StrangeBee and the community to help
 - **Functions** - custom workflow logic
 - **Custom tools** - whatever your setup requires
 
-Built something useful? Contributions are welcome!
-
 ## Browse the Catalogs
 
 - **[Functions](functions.md)** - Example functions and feeders for TheHive
-- **[Workflows](workflows.md)** - Ready-to-use workflows for TheHive Flow
-- **[Notification Filters](notifications.md)** - Ready-to-use notification filters for TheHive
+- **[TheHive Flow Workflows](workflows.md)** - Ready-to-use workflows for TheHive Flow
+- **[Notifications](notifications.md)** - Ready-to-use FilteredEvent triggers for TheHive notifications
 - **[External Integrations](external-integrations.md)** - Integrations built and hosted outside this repository
 - **[Free & Local Integrations](free-local.md)** - Analyzers and responders that are free to use or run locally
 
