@@ -233,14 +233,13 @@ def generate_catalog_index(all_manifests: Dict, unique_workflows: int = None,
         "# Integration Catalog", "",
         "Auto-generated catalog of TheHive and Cortex integrations.", "",
         "## About This Catalog", "",
-        "This catalog contains integrations built by StrangeBee and the community to help you "
-        "integrate TheHive with your existing tools. Use them directly or as inspiration for your own.", "",
+        "This catalog contains integrations that help you integrate TheHive with your existing tools. "
+        "Use them directly or as inspiration for your own.", "",
         "**Don't see what you need?** You can build your own:", "",
         "- **Analyzers** - enrich observables with external data",
         "- **Responders** - automate actions on external systems",
         "- **Functions** - custom workflow logic",
         "- **Custom tools** - whatever your setup requires", "",
-        "Built something useful? Contributions are welcome!", "",
     ]
 
     # Links to the other catalog pages, as (title, file, description)
@@ -336,7 +335,7 @@ def generate_external_integrations_markdown(catalog: Dict) -> str:
                 lines.extend([item['description'], ""])
             vendor = item['vendor']
             if item.get('vendorId'):
-                vendor = f"[{vendor}](vendors/{item['vendorId']}/overview)"
+                vendor = f"[{vendor}](vendors/{item['vendorId']}/overview.md)"
             lines.append(f"- **Vendor:** {vendor}")
             if item.get('type'):
                 lines.append(f"- **Type:** `{item['type']}`")
@@ -445,7 +444,7 @@ def generate_functions_catalog(all_manifests: Dict) -> str:
         for vname in sorted(vendor_functions):
             vdata = vendor_functions[vname]
             lines.extend([f"### {vname}", "",
-                          f"**Vendor:** [{vname}](vendors/{vdata['vendor_id']}/overview)", ""])
+                          f"**Vendor:** [{vname}](vendors/{vdata['vendor_id']}/overview.md)", ""])
             for func in sorted(vdata['functions'], key=lambda x: x.get('name', '').lower()):
                 safe_name = f"{vname.lower().replace(' ', '-')}-{func['name'].replace(' ', '-').replace('/', '-').lower()}"
                 lines.append(f"#### [{func['name']}](functions/{safe_name}.md) `v{func.get('version', 'N/A')}`")
@@ -541,8 +540,8 @@ def generate_notifications_documentation(notifications: Dict) -> str:
     tested += sum(1 for vn in notifications['vendors'].values() for n in vn if n.get('status') == 'tested')
 
     lines = [
-        "# TheHive Notification Filters", "",
-        "Ready-to-use notification filters for TheHive.", "",
+        "# TheHive Notifications", "",
+        "Ready-to-use FilteredEvent triggers for TheHive notifications.", "",
         "## Summary", "",
         f"- **Total Notifications:** {total_generic + total_vendor}",
         f"- **Generic Notifications:** {total_generic}",
@@ -573,8 +572,6 @@ def _render_workflow(workflow: Dict, heading_level: str = "###") -> List[str]:
     lines = [f"{heading_level} {workflow.get('name', 'Workflow')}", ""]
     if workflow.get('description'):
         lines.extend([workflow['description'], ""])
-    labels = {'strangebee': 'StrangeBee', 'partner': 'Partner', 'community': 'Community'}
-    lines.append(f"- **Maintained by:** {labels.get(workflow.get('maintainer'), 'Community')}")
     authors = [f"[{a['name']}]({a['url']})" if a.get('url') else a['name'] for a in workflow.get('author') or []]
     if authors:
         lines.append(f"- **Author:** {', '.join(authors)}")
@@ -675,7 +672,7 @@ def generate_free_local_integrations(all_manifests: Dict) -> str:
         for item in items:
             by_vendor.setdefault(item['vendor_id'], []).append(item)
         for vendor_id, vendor_items in sorted(by_vendor.items(), key=lambda x: x[1][0]['vendor'].lower()):
-            lines.extend([f"### [{vendor_items[0]['vendor']}](vendors/{vendor_id}/overview)", ""])
+            lines.extend([f"### [{vendor_items[0]['vendor']}](vendors/{vendor_id}/overview.md)", ""])
             for item in sorted(vendor_items, key=lambda x: x.get('name', '').lower()):
                 entry = f"- **{item.get('name', 'Unknown')}** `v{item.get('version', 'N/A')}`"
                 if item.get('description'):
@@ -791,7 +788,7 @@ def main():
     if wf_catalog.get('workflows'):
         with open(docs_path / 'workflows.md', 'w', encoding='utf-8') as f:
             f.write(generate_workflows_documentation(wf_catalog))
-        catalog_pages.append(("Workflows", "workflows.md", "Ready-to-use workflows for TheHive Flow"))
+        catalog_pages.append(("TheHive Flow Workflows", "workflows.md", "Ready-to-use workflows for TheHive Flow"))
         print(f"> Workflows docs written ({len(wf_catalog['workflows'])} workflows)")
 
     # Notifications
@@ -800,7 +797,7 @@ def main():
     if total_notifs > 0:
         with open(docs_path / 'notifications.md', 'w', encoding='utf-8') as f:
             f.write(generate_notifications_documentation(notifications))
-        catalog_pages.append(("Notification Filters", "notifications.md", "Ready-to-use notification filters for TheHive"))
+        catalog_pages.append(("Notifications", "notifications.md", "Ready-to-use FilteredEvent triggers for TheHive notifications"))
         print(f"> Notifications docs written ({total_notifs} filters)")
 
     # External integrations docs
