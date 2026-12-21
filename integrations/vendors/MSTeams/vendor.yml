@@ -5,3 +5,10 @@ category: Collaboration
 homepage: "https://www.microsoft.com/en-us/microsoft-teams"
 notifier: true
 visibility: 50
+flow:
+  id: microsoft_teams
+  description: "Notify and coordinate with people in Microsoft Teams during an incident."
+  examples:
+    - "Post a message in the SOC channel when a critical case is created"
+    - "Create a dedicated channel per major incident and add the responders"
+    - "Communicate with your users during an investigation"

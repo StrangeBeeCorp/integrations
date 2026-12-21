@@ -4,3 +4,10 @@ description: "Open-source security monitoring platform for threat detection, int
 category: SIEM & Analytics
 homepage: "https://wazuh.com"
 visibility: 100
+flow:
+  id: wazuh
+  description: "Investigate and respond on Wazuh-monitored agents, including active response and file integrity monitoring."
+  examples:
+    - "Run an active response such as firewall-drop on an agent from a TheHive case"
+    - "Add the file integrity monitoring findings of an agent to a case"
+    - "Restart an agent or assign it to a quarantine group during containment"

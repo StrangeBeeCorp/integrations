@@ -4,3 +4,10 @@ description: "Open-source cyber threat intelligence platform for structuring, st
 category: Threat Intelligence
 homepage: "https://filigran.io/platforms/opencti/"
 visibility: 100
+flow:
+  id: opencti
+  description: "Look up threat intelligence in OpenCTI and push observables, indicators and sightings back."
+  examples:
+    - "Look up the observables of a TheHive alert in OpenCTI and add the related threat context"
+    - "Push the IOCs of a closed case to OpenCTI as indicators with their relationships"
+    - "Record a sighting in OpenCTI when a known indicator appears in a TheHive alert"
