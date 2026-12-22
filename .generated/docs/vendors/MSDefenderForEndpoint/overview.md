@@ -22,55 +22,6 @@ Look up a device (by IP or hostname/FQDN) in Microsoft Defender for Endpoint: ri
 
 ### Trigger automated responses
 
-#### [MSDefenderForEndpoint-PushIOC-Allowed v1.0](https://github.com/TheHive-Project/Cortex-Analyzers/blob/master/responders/MSDefenderForEndpoint)
-Push IOC to Defender client. Allowed mode
-
-- **Author:** Vito Piserchia
-- **License:** AGPL-V3
-- **Data Types:** `thehive:case_artifact`
-
-#### [MSDefenderForEndpoint-RestrictAppExecution v1.0](https://github.com/TheHive-Project/Cortex-Analyzers/blob/master/responders/MSDefenderForEndpoint)
-Restrict execution of all applications on the device except a predefined set
-
-- **Author:** Keijo Korte, Louis-Maximilien Dupouy
-- **License:** AGPL-V3
-- **Data Types:** `thehive:case_artifact`
-
-#### [MSDefenderForEndpoint-UnRestrictAppExecution v1.0](https://github.com/TheHive-Project/Cortex-Analyzers/blob/master/responders/MSDefenderForEndpoint)
-Enable execution of any application on the device
-
-- **Author:** Keijo Korte, Louis-Maximilien Dupouy
-- **License:** AGPL-V3
-- **Data Types:** `thehive:case_artifact`
-
-#### [MSDefenderForEndpoint-PushIOC-BlockAndRemediate v1.0](https://github.com/TheHive-Project/Cortex-Analyzers/blob/master/responders/MSDefenderForEndpoint)
-Push IOC to Defender client. Block and Remediate mode
-
-- **Author:** Vito Piserchia
-- **License:** AGPL-V3
-- **Data Types:** `thehive:case_artifact`
-
-#### [MSDefenderForEndpoint-PushIOC-Block v2.1](https://github.com/TheHive-Project/Cortex-Analyzers/blob/master/responders/MSDefenderForEndpoint)
-Push IOC to Defender client. Block mode
-
-- **Author:** Keijo Korte, Louis-Maximilien Dupouy, Vito Piserchia
-- **License:** AGPL-V3
-- **Data Types:** `thehive:case_artifact`
-
-#### [MSDefenderForEndpoint-AutoInvestigation v1.0](https://github.com/TheHive-Project/Cortex-Analyzers/blob/master/responders/MSDefenderForEndpoint)
-Start an automated investigation on a device
-
-- **Author:** Keijo Korte, Louis-Maximilien Dupouy
-- **License:** AGPL-V3
-- **Data Types:** `thehive:case_artifact`
-
-#### [MSDefenderForEndpoint-UnisolateMachine v1.0](https://github.com/TheHive-Project/Cortex-Analyzers/blob/master/responders/MSDefenderForEndpoint)
-Unisolate machine with Microsoft Defender for Endpoints
-
-- **Author:** Keijo Korte
-- **License:** AGPL-V3
-- **Data Types:** `thehive:case_artifact`
-
 #### [MSDefenderForEndpoint-FullVirusScan v1.0](https://github.com/TheHive-Project/Cortex-Analyzers/blob/master/responders/MSDefenderForEndpoint)
 Run full virus scan to machine with Microsoft Defender for Endpoints
 
@@ -85,10 +36,10 @@ Push IOC to Defender client. Warn mode (Microsoft Defender for Cloud only)
 - **License:** AGPL-V3
 - **Data Types:** `thehive:case_artifact`
 
-#### [MSDefenderForEndpoint-IsolateMachine v1.0](https://github.com/TheHive-Project/Cortex-Analyzers/blob/master/responders/MSDefenderForEndpoint)
-Isolate machine with Microsoft Defender for Endpoints
+#### [MSDefenderForEndpoint-PushIOC-BlockAndRemediate v1.0](https://github.com/TheHive-Project/Cortex-Analyzers/blob/master/responders/MSDefenderForEndpoint)
+Push IOC to Defender client. Block and Remediate mode
 
-- **Author:** Keijo Korte
+- **Author:** Vito Piserchia
 - **License:** AGPL-V3
 - **Data Types:** `thehive:case_artifact`
 
@@ -99,10 +50,59 @@ Stop execution of a file and delete it on every machine where it was seen (SHA1 
 - **License:** AGPL-V3
 - **Data Types:** `thehive:case_artifact`
 
+#### [MSDefenderForEndpoint-AutoInvestigation v1.0](https://github.com/TheHive-Project/Cortex-Analyzers/blob/master/responders/MSDefenderForEndpoint)
+Start an automated investigation on a device
+
+- **Author:** Keijo Korte, Louis-Maximilien Dupouy
+- **License:** AGPL-V3
+- **Data Types:** `thehive:case_artifact`
+
+#### [MSDefenderForEndpoint-PushIOC-Block v2.1](https://github.com/TheHive-Project/Cortex-Analyzers/blob/master/responders/MSDefenderForEndpoint)
+Push IOC to Defender client. Block mode
+
+- **Author:** Keijo Korte, Louis-Maximilien Dupouy, Vito Piserchia
+- **License:** AGPL-V3
+- **Data Types:** `thehive:case_artifact`
+
+#### [MSDefenderForEndpoint-PushIOC-Allowed v1.0](https://github.com/TheHive-Project/Cortex-Analyzers/blob/master/responders/MSDefenderForEndpoint)
+Push IOC to Defender client. Allowed mode
+
+- **Author:** Vito Piserchia
+- **License:** AGPL-V3
+- **Data Types:** `thehive:case_artifact`
+
 #### [MSDefenderForEndpoint-PushIOC-Audit v1.0](https://github.com/TheHive-Project/Cortex-Analyzers/blob/master/responders/MSDefenderForEndpoint)
 Push IOC to Defender client. Audit mode
 
 - **Author:** Vito Piserchia
+- **License:** AGPL-V3
+- **Data Types:** `thehive:case_artifact`
+
+#### [MSDefenderForEndpoint-RestrictAppExecution v1.0](https://github.com/TheHive-Project/Cortex-Analyzers/blob/master/responders/MSDefenderForEndpoint)
+Restrict execution of all applications on the device except a predefined set
+
+- **Author:** Keijo Korte, Louis-Maximilien Dupouy
+- **License:** AGPL-V3
+- **Data Types:** `thehive:case_artifact`
+
+#### [MSDefenderForEndpoint-IsolateMachine v1.0](https://github.com/TheHive-Project/Cortex-Analyzers/blob/master/responders/MSDefenderForEndpoint)
+Isolate machine with Microsoft Defender for Endpoints
+
+- **Author:** Keijo Korte
+- **License:** AGPL-V3
+- **Data Types:** `thehive:case_artifact`
+
+#### [MSDefenderForEndpoint-UnRestrictAppExecution v1.0](https://github.com/TheHive-Project/Cortex-Analyzers/blob/master/responders/MSDefenderForEndpoint)
+Enable execution of any application on the device
+
+- **Author:** Keijo Korte, Louis-Maximilien Dupouy
+- **License:** AGPL-V3
+- **Data Types:** `thehive:case_artifact`
+
+#### [MSDefenderForEndpoint-UnisolateMachine v1.0](https://github.com/TheHive-Project/Cortex-Analyzers/blob/master/responders/MSDefenderForEndpoint)
+Unisolate machine with Microsoft Defender for Endpoints
+
+- **Author:** Keijo Korte
 - **License:** AGPL-V3
 - **Data Types:** `thehive:case_artifact`
 

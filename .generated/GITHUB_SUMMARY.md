@@ -11,8 +11,4 @@
 
 ## Changes
 
-### Updated Vendors (3)
-
-- **Wazuh**: 1 -> 2 (+1)
-- **OpenCTI**: 4 -> 5 (+1)
-- **Microsoft Teams**: 1 -> 2 (+1)
+No changes detected.
