@@ -1,10 +1,10 @@
 {
   "metadata": {
     "description": "Vendors sorted by visibility tier (high, medium, low), then alphabetically",
-    "totalVendors": 208,
+    "totalVendors": 211,
     "highCount": 22,
     "mediumCount": 7,
-    "lowCount": 179
+    "lowCount": 182
   },
   "high": [
     {
@@ -5602,6 +5602,62 @@
       }
     },
     {
+      "id": "CrtName",
+      "name": "CrtName",
+      "description": "",
+      "category": "",
+      "tags": [],
+      "homepage": "",
+      "logo": {},
+      "useCases": [],
+      "notifier": false,
+      "flow": {},
+      "workflows": [],
+      "externalIntegrations": [],
+      "displayOnWebsite": true,
+      "visibility": 100,
+      "analyzersTagline": "",
+      "analyzerDisplayName": "",
+      "registration_required": false,
+      "subscription_required": false,
+      "free_subscription": true,
+      "vendor_internal_page_content_url": "https://raw.githubusercontent.com/StrangeBeeCorp/integrations/refs/heads/main/.generated/docs/vendors/CrtName/overview.md",
+      "integrations": {
+        "analyzers": [
+          {
+            "name": "CrtName",
+            "version": "1.0",
+            "author": "Fabien Bloume, StrangeBee",
+            "license": "AGPL-V3",
+            "description": "List the subdomains of a domain seen in Certificate Transparency logs, with their first-seen dates, using crt.name.",
+            "dataTypes": [
+              "domain",
+              "fqdn",
+              "url"
+            ],
+            "file": ".upstream/cortex/analyzers/CrtName/CrtName.json",
+            "url": "https://raw.githubusercontent.com/StrangeBeeCorp/integrations/refs/heads/main/.upstream/cortex/analyzers/CrtName/CrtName.json",
+            "github_url": "https://github.com/StrangeBeeCorp/integrations/blob/main/.upstream/cortex/analyzers/CrtName/CrtName.json",
+            "upstream_url": "https://github.com/TheHive-Project/Cortex-Analyzers/blob/master/analyzers/CrtName",
+            "integration_type": null
+          }
+        ],
+        "responders": [],
+        "functions": []
+      },
+      "stats": {
+        "totalAnalyzers": 1,
+        "totalResponders": 0,
+        "totalFunctions": 0,
+        "totalUseCases": 0,
+        "totalExternalIntegrations": 0,
+        "totalNotifiers": 0,
+        "totalFlow": 0,
+        "totalWorkflows": 0,
+        "total": 1
+      }
+    },
+    {
       "id": "Crtsh",
       "name": "Crtsh",
       "description": "",
@@ -8611,6 +8667,64 @@
             "url": "https://raw.githubusercontent.com/StrangeBeeCorp/integrations/refs/heads/main/.upstream/cortex/analyzers/HIBP/HIBP_Query.json",
             "github_url": "https://github.com/StrangeBeeCorp/integrations/blob/main/.upstream/cortex/analyzers/HIBP/HIBP_Query.json",
             "upstream_url": "https://github.com/TheHive-Project/Cortex-Analyzers/blob/master/analyzers/HIBP",
+            "integration_type": null
+          }
+        ],
+        "responders": [],
+        "functions": []
+      },
+      "stats": {
+        "totalAnalyzers": 1,
+        "totalResponders": 0,
+        "totalFunctions": 0,
+        "totalUseCases": 0,
+        "totalExternalIntegrations": 0,
+        "totalNotifiers": 0,
+        "totalFlow": 0,
+        "totalWorkflows": 0,
+        "total": 1
+      }
+    },
+    {
+      "id": "HudsonRockCavalier",
+      "name": "HudsonRockCavalier",
+      "description": "",
+      "category": "",
+      "tags": [],
+      "homepage": "",
+      "logo": {},
+      "useCases": [],
+      "notifier": false,
+      "flow": {},
+      "workflows": [],
+      "externalIntegrations": [],
+      "displayOnWebsite": true,
+      "visibility": 100,
+      "analyzersTagline": "",
+      "analyzerDisplayName": "",
+      "registration_required": false,
+      "subscription_required": false,
+      "free_subscription": true,
+      "vendor_internal_page_content_url": "https://raw.githubusercontent.com/StrangeBeeCorp/integrations/refs/heads/main/.generated/docs/vendors/HudsonRockCavalier/overview.md",
+      "integrations": {
+        "analyzers": [
+          {
+            "name": "HudsonRockCavalier",
+            "version": "1.0",
+            "author": "Fabien Bloume, StrangeBee",
+            "license": "AGPL-V3",
+            "description": "Check whether an email, username, IP address or domain appears in infostealer logs, using Hudson Rock Cavalier.",
+            "dataTypes": [
+              "mail",
+              "domain",
+              "fqdn",
+              "ip",
+              "other"
+            ],
+            "file": ".upstream/cortex/analyzers/HudsonRockCavalier/HudsonRockCavalier.json",
+            "url": "https://raw.githubusercontent.com/StrangeBeeCorp/integrations/refs/heads/main/.upstream/cortex/analyzers/HudsonRockCavalier/HudsonRockCavalier.json",
+            "github_url": "https://github.com/StrangeBeeCorp/integrations/blob/main/.upstream/cortex/analyzers/HudsonRockCavalier/HudsonRockCavalier.json",
+            "upstream_url": "https://github.com/TheHive-Project/Cortex-Analyzers/blob/master/analyzers/HudsonRockCavalier",
             "integration_type": null
           }
         ],
@@ -15352,6 +15466,61 @@
             "url": "https://raw.githubusercontent.com/StrangeBeeCorp/integrations/refs/heads/main/.upstream/cortex/analyzers/TorProject/TorProject.json",
             "github_url": "https://github.com/StrangeBeeCorp/integrations/blob/main/.upstream/cortex/analyzers/TorProject/TorProject.json",
             "upstream_url": "https://github.com/TheHive-Project/Cortex-Analyzers/blob/master/analyzers/TorProject",
+            "integration_type": null
+          }
+        ],
+        "responders": [],
+        "functions": []
+      },
+      "stats": {
+        "totalAnalyzers": 1,
+        "totalResponders": 0,
+        "totalFunctions": 0,
+        "totalUseCases": 0,
+        "totalExternalIntegrations": 0,
+        "totalNotifiers": 0,
+        "totalFlow": 0,
+        "totalWorkflows": 0,
+        "total": 1
+      }
+    },
+    {
+      "id": "Tranco",
+      "name": "Tranco",
+      "description": "",
+      "category": "",
+      "tags": [],
+      "homepage": "",
+      "logo": {},
+      "useCases": [],
+      "notifier": false,
+      "flow": {},
+      "workflows": [],
+      "externalIntegrations": [],
+      "displayOnWebsite": true,
+      "visibility": 100,
+      "analyzersTagline": "",
+      "analyzerDisplayName": "",
+      "registration_required": false,
+      "subscription_required": false,
+      "free_subscription": true,
+      "vendor_internal_page_content_url": "https://raw.githubusercontent.com/StrangeBeeCorp/integrations/refs/heads/main/.generated/docs/vendors/Tranco/overview.md",
+      "integrations": {
+        "analyzers": [
+          {
+            "name": "Tranco",
+            "version": "1.0",
+            "author": "Fabien Bloume, StrangeBee",
+            "license": "AGPL-V3",
+            "description": "Get the popularity rank of a domain in the Tranco top 1 million list.",
+            "dataTypes": [
+              "domain",
+              "fqdn"
+            ],
+            "file": ".upstream/cortex/analyzers/Tranco/Tranco.json",
+            "url": "https://raw.githubusercontent.com/StrangeBeeCorp/integrations/refs/heads/main/.upstream/cortex/analyzers/Tranco/Tranco.json",
+            "github_url": "https://github.com/StrangeBeeCorp/integrations/blob/main/.upstream/cortex/analyzers/Tranco/Tranco.json",
+            "upstream_url": "https://github.com/TheHive-Project/Cortex-Analyzers/blob/master/analyzers/Tranco",
             "integration_type": null
           }
         ],

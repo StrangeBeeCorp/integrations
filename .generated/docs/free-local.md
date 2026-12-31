@@ -4,9 +4,9 @@ Integrations that are either free to use or run locally without external depende
 
 ## Summary
 
-- **Total Analyzers:** 86 (14 local, 72 free)
+- **Total Analyzers:** 89 (14 local, 75 free)
 - **Total Responders:** 14 (2 local, 12 free)
-- **Total Integrations:** 100
+- **Total Integrations:** 103
 
 ## Local Analyzers
 
@@ -123,6 +123,11 @@ Call an external service whose vendor offers a free subscription tier.
 - **Crowdsec Analyzer** `v1.1` - Query Crowdsec API
     - **Data types:** `ip`
 
+### [CrtName](vendors/CrtName/overview.md)
+
+- **CrtName** `v1.0` - List the subdomains of a domain seen in Certificate Transparency logs, with their first-seen dates, using crt.name.
+    - **Data types:** `domain`, `fqdn`, `url`
+
 ### [Crtsh](vendors/Crtsh/overview.md)
 
 - **Crt sh Transparency Logs** `v1.0` - Query domains against the certificate transparency lists available at crt.sh.
@@ -169,6 +174,11 @@ Call an external service whose vendor offers a free subscription tier.
     - **Data types:** `hash`
 - **Hashdd Status** `v2.0` - Determine whether a hash is good or bad.
     - **Data types:** `hash`
+
+### [HudsonRockCavalier](vendors/HudsonRockCavalier/overview.md)
+
+- **HudsonRockCavalier** `v1.0` - Check whether an email, username, IP address or domain appears in infostealer logs, using Hudson Rock Cavalier.
+    - **Data types:** `mail`, `domain`, `fqdn`, `ip`, `other`
 
 ### [Hunter.io](vendors/Hunterio/overview.md)
 
@@ -321,6 +331,11 @@ Call an external service whose vendor offers a free subscription tier.
 
 - **TorBlutmagie** `v1.0` - Query https://torstatus.rueckgr.at/query_export.php/Tor_query_EXPORT.csv (formerly TorBlutmagie) for TOR exit nodes IP addresses or names.
     - **Data types:** `ip`, `domain`, `fqdn`
+
+### [Tranco](vendors/Tranco/overview.md)
+
+- **Tranco** `v1.0` - Get the popularity rank of a domain in the Tranco top 1 million list.
+    - **Data types:** `domain`, `fqdn`
 
 ### [Triage](vendors/Triage/overview.md)
 

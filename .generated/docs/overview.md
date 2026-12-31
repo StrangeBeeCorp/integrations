@@ -23,15 +23,15 @@ This catalog contains integrations that help you integrate TheHive with your exi
 
 ## Summary Statistics
 
-- **Total Vendors:** 208
-- **Total Analyzers:** 293
+- **Total Vendors:** 211
+- **Total Analyzers:** 296
 - **Total Responders:** 163
 - **Total Functions:** 7
 - **Total Notifiers:** 8
 - **Total TheHive Flow nodes:** 16
 - **Total Workflows:** 6
 - **Total External Integrations:** 12
-- **Total Integrations:** 505
+- **Total Integrations:** 508
 
 ## Vendors by Category
 
@@ -358,6 +358,8 @@ This catalog contains integrations that help you integrate TheHive with your exi
 
 **[ClusterHawk](vendors/ClusterHawk/overview.md)** (1 integrations)
 
+**[CrtName](vendors/CrtName/overview.md)** (1 integrations)
+
 **[Crtsh](vendors/Crtsh/overview.md)** (1 integrations)
 
 **[CyberChef](vendors/CyberChef/overview.md)** (3 integrations)
@@ -405,6 +407,8 @@ This catalog contains integrations that help you integrate TheHive with your exi
 **[GoogleDNS](vendors/GoogleDNS/overview.md)** (1 integrations)
 
 **[Hashdd](vendors/Hashdd/overview.md)** (2 integrations)
+
+**[HudsonRockCavalier](vendors/HudsonRockCavalier/overview.md)** (1 integrations)
 
 **[Inoitsu](vendors/Inoitsu/overview.md)** (1 integrations)
 
@@ -515,6 +519,8 @@ This catalog contains integrations that help you integrate TheHive with your exi
 **[TorBlutmagie](vendors/TorBlutmagie/overview.md)** (1 integrations)
 
 **[TorProject](vendors/TorProject/overview.md)** (1 integrations)
+
+**[Tranco](vendors/Tranco/overview.md)** (1 integrations)
 
 **[Triage](vendors/Triage/overview.md)** (1 integrations)
 
@@ -641,6 +647,7 @@ This catalog contains integrations that help you integrate TheHive with your exi
 - **[ClusterHawk](vendors/ClusterHawk/overview.md)** - *Uncategorized* - 1 analyzers
 - **[CrowdSec](vendors/Crowdsec/overview.md)** - *Threat Intelligence* - 1 analyzers
 - **[CrowdStrike Falcon](vendors/CrowdstrikeFalcon/overview.md)** - *EDR* - 11 analyzers, 9 responders, TheHive Flow node, 1 external
+- **[CrtName](vendors/CrtName/overview.md)** - *Uncategorized* - 1 analyzers
 - **[Crtsh](vendors/Crtsh/overview.md)** - *Uncategorized* - 1 analyzers
 - **[Cuckoo Sandbox](vendors/CuckooSandbox/overview.md)** - *Malware Analysis* - 2 analyzers
 - **[CyberChef](vendors/CyberChef/overview.md)** - *Uncategorized* - 3 analyzers
@@ -680,6 +687,7 @@ This catalog contains integrations that help you integrate TheHive with your exi
 - **[Hashdd](vendors/Hashdd/overview.md)** - *Uncategorized* - 2 analyzers
 - **[Have I Been Pwned](vendors/HIBP/overview.md)** - *Breach Intelligence* - 1 analyzers
 - **[HTTP Request](vendors/HttpRequest/overview.md)** - *SOAR & Automation* - notifier
+- **[HudsonRockCavalier](vendors/HudsonRockCavalier/overview.md)** - *Uncategorized* - 1 analyzers
 - **[Hunter.io](vendors/Hunterio/overview.md)** - *OSINT & Enrichment* - 1 analyzers
 - **[Hybrid Analysis](vendors/HybridAnalysis/overview.md)** - *Malware Analysis* - 1 analyzers
 - **[IBM QRadar](vendors/IBMQRadar/overview.md)** - *SIEM & Analytics* - 1 responders
@@ -787,6 +795,7 @@ This catalog contains integrations that help you integrate TheHive with your exi
 - **[Tines](vendors/Tines/overview.md)** - *SOAR & Automation* - 1 external
 - **[TorBlutmagie](vendors/TorBlutmagie/overview.md)** - *Uncategorized* - 1 analyzers
 - **[TorProject](vendors/TorProject/overview.md)** - *Uncategorized* - 1 analyzers
+- **[Tranco](vendors/Tranco/overview.md)** - *Uncategorized* - 1 analyzers
 - **[Triage](vendors/Triage/overview.md)** - *Uncategorized* - 1 analyzers
 - **[TweetFeed](vendors/TweetFeed/overview.md)** - *Uncategorized* - 1 analyzers
 - **[UnshortenLink](vendors/UnshortenLink/overview.md)** - *Uncategorized* - 1 analyzers

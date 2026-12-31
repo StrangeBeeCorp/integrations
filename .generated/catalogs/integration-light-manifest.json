@@ -1007,6 +1007,33 @@
       "total": 22
     }
   },
+  "CrtName": {
+    "id": "CrtName",
+    "name": "CrtName",
+    "description": "",
+    "category": [],
+    "tags": [],
+    "homepage": "",
+    "logo_url": "",
+    "visibility": 100,
+    "subscription": {
+      "required": false,
+      "free": true,
+      "paid": false
+    },
+    "vendor_internal_page_content_url": "https://raw.githubusercontent.com/StrangeBeeCorp/integrations/refs/heads/main/.generated/docs/vendors/CrtName/overview.md",
+    "stats": {
+      "totalAnalyzers": 1,
+      "totalResponders": 0,
+      "totalFunctions": 0,
+      "totalUseCases": 0,
+      "totalExternalIntegrations": 0,
+      "totalNotifiers": 0,
+      "totalFlow": 0,
+      "totalWorkflows": 0,
+      "total": 1
+    }
+  },
   "Crtsh": {
     "id": "Crtsh",
     "name": "Crtsh",
@@ -2023,6 +2050,33 @@
       "paid": true
     },
     "vendor_internal_page_content_url": "https://raw.githubusercontent.com/StrangeBeeCorp/integrations/refs/heads/main/.generated/docs/vendors/HIBP/overview.md",
+    "stats": {
+      "totalAnalyzers": 1,
+      "totalResponders": 0,
+      "totalFunctions": 0,
+      "totalUseCases": 0,
+      "totalExternalIntegrations": 0,
+      "totalNotifiers": 0,
+      "totalFlow": 0,
+      "totalWorkflows": 0,
+      "total": 1
+    }
+  },
+  "HudsonRockCavalier": {
+    "id": "HudsonRockCavalier",
+    "name": "HudsonRockCavalier",
+    "description": "",
+    "category": [],
+    "tags": [],
+    "homepage": "",
+    "logo_url": "",
+    "visibility": 100,
+    "subscription": {
+      "required": false,
+      "free": true,
+      "paid": false
+    },
+    "vendor_internal_page_content_url": "https://raw.githubusercontent.com/StrangeBeeCorp/integrations/refs/heads/main/.generated/docs/vendors/HudsonRockCavalier/overview.md",
     "stats": {
       "totalAnalyzers": 1,
       "totalResponders": 0,
@@ -5008,6 +5062,33 @@
       "paid": false
     },
     "vendor_internal_page_content_url": "https://raw.githubusercontent.com/StrangeBeeCorp/integrations/refs/heads/main/.generated/docs/vendors/TorProject/overview.md",
+    "stats": {
+      "totalAnalyzers": 1,
+      "totalResponders": 0,
+      "totalFunctions": 0,
+      "totalUseCases": 0,
+      "totalExternalIntegrations": 0,
+      "totalNotifiers": 0,
+      "totalFlow": 0,
+      "totalWorkflows": 0,
+      "total": 1
+    }
+  },
+  "Tranco": {
+    "id": "Tranco",
+    "name": "Tranco",
+    "description": "",
+    "category": [],
+    "tags": [],
+    "homepage": "",
+    "logo_url": "",
+    "visibility": 100,
+    "subscription": {
+      "required": false,
+      "free": true,
+      "paid": false
+    },
+    "vendor_internal_page_content_url": "https://raw.githubusercontent.com/StrangeBeeCorp/integrations/refs/heads/main/.generated/docs/vendors/Tranco/overview.md",
     "stats": {
       "totalAnalyzers": 1,
       "totalResponders": 0,
