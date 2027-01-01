@@ -2,6 +2,20 @@
 
 ### Enrich observables with intelligence
 
+#### [GTI ScanURL v1.0](https://github.com/TheHive-Project/Cortex-Analyzers/blob/master/analyzers/GoogleThreatIntelligence)
+Get the latest Google Threat Intelligence report for a URL that was submitted to Google Threat Intelligence for scanning
+
+- **Author:** Google
+- **License:** AGPL-V3
+- **Data Types:** `url`
+
+#### [GTI ScanFile v1.0](https://github.com/TheHive-Project/Cortex-Analyzers/blob/master/analyzers/GoogleThreatIntelligence)
+Get the latest Google Threat Intelligence report for a file that was submitted to Google Threat Intelligence for scanning
+
+- **Author:** Google
+- **License:** AGPL-V3
+- **Data Types:** `file`
+
 #### [GTI ScanPrivateFile v1.0](https://github.com/TheHive-Project/Cortex-Analyzers/blob/master/analyzers/GoogleThreatIntelligence)
 Get the latest Google Threat Intelligence report for a file that was privately submitted to Google Threat Intelligence for scanning
 
@@ -22,17 +36,3 @@ Get the latest Google Threat Intelligence report for a URL that was privately su
 - **Author:** Google
 - **License:** AGPL-V3
 - **Data Types:** `url`
-
-#### [GTI ScanURL v1.0](https://github.com/TheHive-Project/Cortex-Analyzers/blob/master/analyzers/GoogleThreatIntelligence)
-Get the latest Google Threat Intelligence report for a URL that was submitted to Google Threat Intelligence for scanning
-
-- **Author:** Google
-- **License:** AGPL-V3
-- **Data Types:** `url`
-
-#### [GTI ScanFile v1.0](https://github.com/TheHive-Project/Cortex-Analyzers/blob/master/analyzers/GoogleThreatIntelligence)
-Get the latest Google Threat Intelligence report for a file that was submitted to Google Threat Intelligence for scanning
-
-- **Author:** Google
-- **License:** AGPL-V3
-- **Data Types:** `file`

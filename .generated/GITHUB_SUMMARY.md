@@ -11,8 +11,4 @@
 
 ## Changes
 
-### Added Vendors (3)
-
-- `CrtName`
-- `HudsonRockCavalier`
-- `Tranco`
+No changes detected.

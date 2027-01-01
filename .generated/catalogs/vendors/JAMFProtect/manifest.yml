@@ -23,17 +23,18 @@ free_subscription: false
 vendor_internal_page_content_url: https://raw.githubusercontent.com/StrangeBeeCorp/integrations/refs/heads/main/.generated/docs/vendors/JAMFProtect/overview.md
 integrations:
   analyzers:
-  - name: JAMFProtect ComplianceReport
+  - name: JAMFProtect ComputerReport
     version: '1.0'
     author: Fabien Bloume, StrangeBee
     license: AGPL-V3
-    description: Get the JAMF Protect compliance scorecard (pass/fail/disabled technical controls) for a hostname
+    description: Get the JAMF Protect computer/device report (OS, agent version, connection status, plan, full disk access,
+      ...) for a hostname
     dataTypes:
     - hostname
     - fqdn
-    file: .upstream/cortex/analyzers/JAMFProtect/JAMFProtect_ComplianceReport.json
-    url: https://raw.githubusercontent.com/StrangeBeeCorp/integrations/refs/heads/main/.upstream/cortex/analyzers/JAMFProtect/JAMFProtect_ComplianceReport.json
-    github_url: https://github.com/StrangeBeeCorp/integrations/blob/main/.upstream/cortex/analyzers/JAMFProtect/JAMFProtect_ComplianceReport.json
+    file: .upstream/cortex/analyzers/JAMFProtect/JAMFProtect_ComputerReport.json
+    url: https://raw.githubusercontent.com/StrangeBeeCorp/integrations/refs/heads/main/.upstream/cortex/analyzers/JAMFProtect/JAMFProtect_ComputerReport.json
+    github_url: https://github.com/StrangeBeeCorp/integrations/blob/main/.upstream/cortex/analyzers/JAMFProtect/JAMFProtect_ComputerReport.json
     upstream_url: https://github.com/TheHive-Project/Cortex-Analyzers/blob/master/analyzers/JAMFProtect
     integration_type: external_api
   - name: JAMFProtect GetAlerts
@@ -49,18 +50,17 @@ integrations:
     github_url: https://github.com/StrangeBeeCorp/integrations/blob/main/.upstream/cortex/analyzers/JAMFProtect/JAMFProtect_GetAlerts.json
     upstream_url: https://github.com/TheHive-Project/Cortex-Analyzers/blob/master/analyzers/JAMFProtect
     integration_type: external_api
-  - name: JAMFProtect ComputerReport
+  - name: JAMFProtect ComplianceReport
     version: '1.0'
     author: Fabien Bloume, StrangeBee
     license: AGPL-V3
-    description: Get the JAMF Protect computer/device report (OS, agent version, connection status, plan, full disk access,
-      ...) for a hostname
+    description: Get the JAMF Protect compliance scorecard (pass/fail/disabled technical controls) for a hostname
     dataTypes:
     - hostname
     - fqdn
-    file: .upstream/cortex/analyzers/JAMFProtect/JAMFProtect_ComputerReport.json
-    url: https://raw.githubusercontent.com/StrangeBeeCorp/integrations/refs/heads/main/.upstream/cortex/analyzers/JAMFProtect/JAMFProtect_ComputerReport.json
-    github_url: https://github.com/StrangeBeeCorp/integrations/blob/main/.upstream/cortex/analyzers/JAMFProtect/JAMFProtect_ComputerReport.json
+    file: .upstream/cortex/analyzers/JAMFProtect/JAMFProtect_ComplianceReport.json
+    url: https://raw.githubusercontent.com/StrangeBeeCorp/integrations/refs/heads/main/.upstream/cortex/analyzers/JAMFProtect/JAMFProtect_ComplianceReport.json
+    github_url: https://github.com/StrangeBeeCorp/integrations/blob/main/.upstream/cortex/analyzers/JAMFProtect/JAMFProtect_ComplianceReport.json
     upstream_url: https://github.com/TheHive-Project/Cortex-Analyzers/blob/master/analyzers/JAMFProtect
     integration_type: external_api
   responders:
